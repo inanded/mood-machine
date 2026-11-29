@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session10">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html" class="here">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" class="here" aria-current="page" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 10</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session10">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#read-brand-new-faces">Read Brand-New Faces</a></li><li><a href="#which-moods-fool-it">Which Moods Fool It?</a></li><li><a href="#draw-your-own-faces">Draw Your Own Faces</a></li><li><a href="#upside-down">Upside Down</a></li><li><a href="#should-machines-read-real-emotions">Should Machines Read Real Emotions?</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session10-starter.ipynb" download>session10-starter.ipynb</a> <a href="downloads/drawings/happy_high.png" download>happy_high.png</a> <a href="downloads/drawings/happy_low.png" download>happy_low.png</a> <a href="downloads/drawings/sad_high.png" download>sad_high.png</a> <a href="downloads/drawings/sad_low.png" download>sad_low.png</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session10-starter.ipynb" download>session10-starter.ipynb</a> <a href="downloads/drawings/happy_high.png" download>happy_high.png</a> <a href="downloads/drawings/happy_low.png" download>happy_low.png</a> <a href="downloads/drawings/sad_high.png" download>sad_high.png</a> <a href="downloads/drawings/sad_low.png" download>sad_low.png</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s10_0.jpg" src="videos/s10_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s10_0.jpg" src="videos/s10_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -34,7 +35,7 @@
 </ul>
 <div class="box do">
 <p><span class="lbl">Do this first</span></p>
-<p>Put <strong>session10-starter.ipynb</strong> and the four drawings in the same folder as <strong>mood_machine.pth</strong> from Session 8. Run the first cell <strong>straight away</strong>. It loads your saved Mood Machine. If it can't find the file, it trains a new one, which takes a few minutes.</p>
+<p>Put <strong>session10-starter.ipynb</strong> and the four drawings in the same folder as <strong>mood_machine.pth</strong> from Session 8. Run the first cell <strong>straight away</strong>. It draws the 3,000 test faces (about 15 seconds) and loads your saved Mood Machine. If it can't find the file, it draws the training faces and trains a new one, which takes a few minutes.</p>
 </div>
 <h2 id="read-brand-new-faces">Read Brand-New Faces</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s10_1.jpg" src="videos/s10_1.mp4"></video></div>
@@ -73,7 +74,7 @@ Most common mix-ups:
 
 <div class="box think">
 <p><span class="lbl">Think</span></p>
-<p>Look at a Happy face and a Winking face from Session 2. Why do you think the Mood Machine mixes them up so often? Why are Sleepy and Laughing so easy?</p>
+<p>Look at a Happy face and a Winking face from Session 1 (or the faces in section 1 above). Why do you think the Mood Machine mixes them up so often? Why are Sleepy and Laughing so easy?</p>
 </div>
 <details>
 <summary>One explanation</summary>
@@ -127,7 +128,7 @@ Most common mix-ups:
 <details>
 <summary>What we got</summary>
 <div>
-<p>86.7% upright, 11.8% upside down: no better than guessing. You can read an upside-down smile easily. The Mood Machine can't, because every pixel has moved.</p>
+<p>86.7% upright, around 10–12% upside down (11.8% in our run): no better than guessing. You can read an upside-down smile easily. The Mood Machine can't, because every pixel has moved.</p>
 <p>This is true of machine learning in general: a model is only reliable on data like the data it learned from. A self-driving system trained only in sunny weather, or a medical model trained on one hospital's scanner, can fail in the same way.</p>
 </div>
 </details>

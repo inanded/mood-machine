@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session6">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html" class="here">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" class="here" aria-current="page" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 6</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session6">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#where-the-faces-come-from-seeds">Where the Faces Come From: Seeds</a></li><li><a href="#a-dataset">A Dataset</a></li><li><a href="#getting-pictures-ready">Getting Pictures Ready</a></li><li><a href="#batches-and-epochs">Batches and Epochs</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session6-starter.ipynb" download>session6-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session6-starter.ipynb" download>session6-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s6_0.jpg" src="videos/s6_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s6_0.jpg" src="videos/s6_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -78,6 +79,12 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 1</strong>. The first cell makes two lists from seed 42: they're identical. Seed 43 gives a different list. Then check that <code>make_face(42)</code> gives the same face twice. In the YOUR TURN cell, work out the mood of seed 123 before you check.</p>
 </div>
+<details>
+<summary>Check: seed 123</summary>
+<div>
+<p>123 ÷ 10 leaves remainder 3, and <code>CLASSES[3]</code> is <strong>Surprised</strong>.</p>
+</div>
+</details>
 <div class="box key">
 <p><span class="lbl">Key idea</span></p>
 <p>Seeds make the whole project <strong>repeatable</strong>. Everyone in the class trains on exactly the same faces and is tested on exactly the same faces, so results can be compared fairly.</p>
@@ -110,7 +117,7 @@
 <p>We make two datasets that are never mixed:</p>
 <ul>
 <li><strong>Training faces</strong>: 12,000, from seeds 0 to 11,999. The Mood Machine learns from these.</li>
-<li><strong>Test faces</strong>: 3,000, from seed 1,000,000. They're kept back and only used to mark it.</li>
+<li><strong>Test faces</strong>: 3,000, from seeds 1,000,000 to 1,002,999. They're kept back and only used to mark it.</li>
 </ul>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
@@ -147,12 +154,18 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 3</strong>. Then do the YOUR TURN cell: what do 0, 0.25 and 1 become after Normalize?</p>
 </div>
+<details>
+<summary>Check: Normalize</summary>
+<div>
+<p>0 becomes <strong>−1.0</strong>, 0.25 becomes <strong>−0.5</strong>, and 1 becomes <strong>1.0</strong>.</p>
+</div>
+</details>
 <h2 id="batches-and-epochs">Batches and Epochs</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s6_4.jpg" src="videos/s6_4.mp4"></video></div>
 
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run the first cell of <strong>section 4</strong> now. It draws all 15,000 faces, which takes about a minute.</p>
+<p>Run the first cell of <strong>section 4</strong> now. It draws all 15,000 faces (about a minute) and prints the shape of one batch: <code>(64, 3, 32, 32)</code>.</p>
 </div>
 <p>A <strong>DataLoader</strong> hands the faces to the network in <strong>batches</strong> of 64. The network looks at a whole batch, works out the average loss, and takes one step downhill. Learning from one face at a time would be slow and jumpy. Averaging over 64 gives a steadier direction.</p>
 <p>For the training faces, the DataLoader also <strong>shuffles</strong> them into a new order every time, so the network can't learn anything from the order.</p>
@@ -161,7 +174,7 @@
 
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run the rest of <strong>section 4</strong>. One batch has shape <code>(64, 3, 32, 32)</code>. In the CHANGE ONE THING cell, predict how many batches there will be with batches of 100, then run it and try other sizes. In the FINISH THE LINE cell, turn shuffling on. Then do the last YOUR TURN cell: count the faces of each mood.</p>
+<p>Run the rest of <strong>section 4</strong>. In the CHANGE ONE THING cell, predict how many batches there will be with batches of 100, then run it and try other sizes. In the FINISH THE LINE cell, turn shuffling on. Then do the last YOUR TURN cell: count the faces of each mood.</p>
 </div>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
@@ -176,9 +189,9 @@
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> A neural network is trained to recognise handwritten digits. Explain why the data is split into a training set and a test set. <span class="marks">2 points</span></p>
-<p><strong>2.</strong> Give <strong>one</strong> reason why pixel values are scaled before training. <span class="marks">1 point</span></p>
-<p><strong>3.</strong> Explain what is meant by an epoch. <span class="marks">1 point</span></p>
+<p><strong>1.</strong> A neural network is trained to recognise handwritten digits. Explain why the data is split into a training set and a test set. <span class="marks">2 marks</span></p>
+<p><strong>2.</strong> Give <strong>one</strong> reason why pixel values are scaled before training. <span class="marks">1 mark</span></p>
+<p><strong>3.</strong> Explain what is meant by an epoch. <span class="marks">1 mark</span></p>
 </div>
 <details>
 <summary>What a full answer includes</summary>

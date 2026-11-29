@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="olympiad">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html" class="here">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html" class="here" aria-current="page">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Going further</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-olympiad">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#what-the-olympiads-are">What the Olympiads Are</a></li><li><a href="#what-you-ve-already-done">What You've Already Done</a></li><li><a href="#a-network-that-sees-shapes">A Network That Sees Shapes</a></li><li><a href="#augmentation">Augmentation</a></li><li><a href="#beyond-accuracy">Beyond Accuracy</a></li><li><a href="#try-a-real-olympiad-task">Try a Real Olympiad Task</a></li><li><a href="#next-ideas-to-learn">Next Ideas to Learn</a></li><li><a href="#resources">Resources</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/olympiad-cnn-starter.ipynb" download>olympiad-cnn-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/olympiad-cnn-starter.ipynb" download>olympiad-cnn-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/o_0.jpg" src="videos/o_0.mp4"></video><p style="margin:8px 0 0">A short introduction. The sections with a notebook each have their own video. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/o_0.jpg" src="videos/o_0.mp4"></video><p style="margin:8px 0 0">A short introduction. The sections that use the notebook each have their own video. Captions are built in.</p></div>
 
 <h2 id="what-the-olympiads-are">What the Olympiads Are</h2>
 <p>The <strong>International Olympiad in Artificial Intelligence (IOAI)</strong> is the AI version of the maths and informatics olympiads, for school students. It started in Bulgaria in 2024. The 2026 Olympiad, in Astana, Kazakhstan, had about 500 students from more than 100 countries and territories.</p>
@@ -89,14 +90,21 @@
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_1.jpg" src="videos/o_1.mp4"></video></div>
 
 <p>In Session 7, Flatten unrolled each face into one long list, and MoodNet was never told which pixels were next to each other. A <strong>convolutional neural network (CNN)</strong> keeps the picture as a picture.</p>
-<p>A <strong>convolutional layer</strong> slides a small grid of weights, called a <strong>filter</strong>, across the image. At every position it multiplies and adds, just like a neuron, and writes one number into a new image. The same 9 weights are used at every position, so a filter that finds the edge of a mouth finds it anywhere in the picture.</p>
+<p>A <strong>convolutional layer</strong> slides a small grid of weights, called a <strong>filter</strong>, across the image. At every position it multiplies and adds, just like a neuron, and writes one number into a new image. For a greyscale image a 3 × 3 filter has 9 weights (for a 3-channel RGB colour image in MoodCNN, each filter has 3 × 3 × 3 = 27 weights plus a bias). The same weights are used at every position, so a filter that finds the edge of a mouth finds it anywhere in the picture.</p>
 <figure style="max-width:520px"><img src="assets/img/oly_5.png" alt="A face and the same face after a filter: bright and dark lines show where the picture changes from top to bottom"><figcaption>A filter set by hand. It responds where the picture changes from dark to light going down: the edges of the face, eyes and mouth.</figcaption></figure>
 
 <p>In a CNN the filters aren't set by hand. They're learned, like any other weights. After each convolutional layer, <strong>max pooling</strong> keeps the biggest value in each 2 by 2 square, halving the width and height. The network ends with Flatten and Linear layers, as MoodNet did.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Open <strong>olympiad-cnn-starter.ipynb</strong> and run the first cell straight away. Run <strong>sections 1 to 4</strong>. In section 2, do the YOUR TURN cell: change the filter so it finds edges from left to right.</p>
+<p>Save <strong>olympiad-cnn-starter.ipynb</strong> in your <strong>mood-machine</strong> folder (alongside <code>emoji_faces.py</code>), open it and run the first cell straight away. Run <strong>sections 1 to 4</strong>. In section 2, do the YOUR TURN cell: change the filter so it finds edges from left to right.</p>
 </div>
+<details>
+<summary>Check: left-to-right filter</summary>
+<div>
+<p>Swap the rows and columns so each row is <code>[-1.0, 0.0, 1.0]</code>. Now vertical edges (the sides of the face and eyes) light up instead of horizontal ones:</p>
+<figure style="max-width:260px"><img src="assets/img/oly_6.png" alt="The face after a left-to-right edge filter, highlighting vertical edges on the left and right sides"></figure>
+</div>
+</details>
 <pre class="out">MoodNet:  820,874 numbers to learn   validation 81.2 %
 MoodCNN:  136,874 numbers to learn   validation 95.8 %</pre>
 
@@ -106,11 +114,15 @@ MoodCNN:  136,874 numbers to learn   validation 95.8 %</pre>
 
 <p>Turn the faces upside down, and the CNN fails as badly as MoodNet did in Session 10: <strong>9.7%</strong>. It has never seen an upside-down face.</p>
 <p><strong>Augmentation</strong> changes the training pictures as training goes on, so the model sees more variety without needing new data. In section 5, about half of every batch is turned upside down before the network sees it.</p>
+<div class="box do">
+<p><span class="lbl">In your notebook</span></p>
+<p>Run <strong>section 5</strong> to train MoodCNN with augmentation and compare upright and upside-down scores.</p>
+</div>
 <pre class="out">                          upright    upside down
 MoodCNN                   95.8 %     9.7 %
 MoodCNN + augmentation    88.3 %     91.2 %</pre>
 
-<p>Upside-down faces jump from 9.7% to 91.2%. Upright faces drop a little, because the same filters now have to handle both. The YOUR TURN cell lets you win some of that back, for example by training for longer.</p>
+<p>Upside-down faces jump from 9.7% to 91.2%. Upright faces drop a little, because the same filters now have to handle both. In the final YOUR TURN cell (after section 6) you can win some of that back, for example by training for longer.</p>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
 <p>Which augmentations would help a model that reads real photos of faces? Which would harm it?</p>
@@ -142,7 +154,7 @@ Winking   precision 0.93   recall 0.48   F1 0.64</pre>
 <p>Run <strong>section 6</strong>. Then use the last YOUR TURN cell to improve MoodCNN. Change one thing at a time and compare on the validation faces, as in Session 11.</p>
 </div>
 <h2 id="try-a-real-olympiad-task">Try a Real Olympiad Task</h2>
-<p>When you've finished this page's notebook, try <strong><a href="ioai-task.html">Double Agent Faces</a></strong>. It's a task from the 2026 International Olympiad in AI, rebuilt so it runs on a school laptop. You use MoodNet and MoodCNN, the same rules and scoring as the real contest, and a set of levels and hints to get you started.</p>
+<p>When you've finished this page's notebook, try <strong><a href="ioai-task.html">Double Agent Faces</a></strong>. It's a task from the 2026 International Olympiad in AI, rebuilt so it runs on a school laptop. You use MoodNet and MoodCNN, adapted rules with the same kind of scoring formula as the real contest, and a set of levels and hints to get you started.</p>
 <h2 id="next-ideas-to-learn">Next Ideas to Learn</h2>
 <p>These are on the IOAI syllabus but not in the notebook. Each is worth a few evenings with the resources below.</p>
 <p><strong>Classical machine learning.</strong> Before neural networks, and still often the right choice for tables of data: <strong>k-nearest neighbours</strong> (label a new example by its closest training examples), <strong>decision trees</strong> and <strong>random forests</strong> (a series of yes/no questions), <strong>k-means</strong> (find groups without labels: unsupervised learning) and <strong>PCA</strong> (squash many features into a few). Python's scikit-learn library has all of them, in a few lines each. It isn't installed on the school PCs, so ask your teacher if you'd like it.</p>
@@ -154,7 +166,8 @@ Winking   precision 0.93   recall 0.48   F1 0.64</pre>
 <ul>
 <li><a href="https://ioai-official.org/wp-content/uploads/2025/10/Syllabus.pdf">IOAI syllabus</a>: the official list of topics</li>
 <li><a href="https://ioai-official.org/resources/">IOAI educational resources</a>: courses and past national olympiad problems</li>
-<li><a href="https://github.com/IOAI-official/IOAI-2025">IOAI 2025 tasks and solutions</a>: real olympiad problems, with data, to try yourself</li>
+<li><a href="https://github.com/IOAI-official/IOAI-2026">IOAI 2026 tasks and solutions</a>: real olympiad problems from 2026, including the original Double Agent Dilemma</li>
+<li><a href="https://github.com/IOAI-official/IOAI-2025">IOAI 2025 tasks and solutions</a>: real olympiad problems from 2025, with data, to try yourself</li>
 <li><a href="https://ukoai.org">UK Olympiad in AI</a>: dates and how to enter</li>
 <li><a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a>: the official guides, including CNNs and fine-tuning</li>
 <li><a href="https://www.3blue1brown.com/topics/neural-networks">3Blue1Brown: Neural networks</a>: visual explanations of back propagation, attention and transformers</li>

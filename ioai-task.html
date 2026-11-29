@@ -8,22 +8,23 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="ioai-task">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html" class="here">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html" class="here" aria-current="page">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Going further</div>
   <h1>Olympiad Task: Double Agent Faces</h1>
-  <p class="lede">A real olympiad task, rebuilt for the Mood Machine. It's adapted from Double Agent Dilemma, set on Day 2 of the International Olympiad in AI in Astana in 2026. You use the two models you already know, MoodNet and MoodCNN, and the same rules and scoring as the real task.</p>
+  <p class="lede">A real olympiad task, rebuilt for the Mood Machine. It's adapted from Double Agent Dilemma, set on Day 2 of the International Olympiad in AI in Astana in 2026. You use the two models you already know, MoodNet and MoodCNN, with adapted rules and the same kind of scoring formula as the real task.</p>
   <div class="pills"><span class="pill">Optional extension</span><span class="pill">Three sessions</span><span class="pill">Notebook: double-agent-starter.ipynb</span></div>
 </div></div>
 <div class="page with-toc p-ioai-task">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#the-task">The Task</a></li><li><a href="#what-you-need-first">What You Need First</a></li><li><a href="#before-you-start-the-new-idea">Before You Start: The New Idea</a></li><li><a href="#how-the-notebook-helps-you">How the Notebook Helps You</a></li><li><a href="#warm-up-one-face-by-hand">Warm-Up: One Face by Hand</a></li><li><a href="#levels-and-hints">Levels and Hints</a></li><li><a href="#when-something-goes-wrong">When Something Goes Wrong</a></li><li><a href="#contest">Contest</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#credits">Credits</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/double-agent-faces.zip" download>double-agent-faces.zip</a></div>
+  <main id="main"><div class="dl"><a href="downloads/double-agent-faces.zip" download>double-agent-faces.zip</a></div>
 
-<p>The zip holds four files. Keep them together in one folder:</p>
+<p>Download the zip and <strong>extract (unzip)</strong> its folder inside your <strong>mood-machine</strong> folder so Jupyter can open it (don't try to run the notebook from inside the zip). Keep all four files together in that folder:</p>
 <ul>
 <li><code>double-agent-starter.ipynb</code>, your notebook</li>
 <li><code>emoji_faces.py</code>, which draws the faces</li>
@@ -46,8 +47,8 @@
 <li><strong>Type B</strong>: after the change, Agent C is still right, but Agent M is wrong.</li>
 </ul>
 <p>The changes should be so small that a person can't see them. Smaller changes score more.</p>
-<p><img src="assets/img/dad_example.png" alt="A sleepy face before and after two tiny changes. In Type A, Agent M still says Sleepy but Agent C now says Sad. In Type B, Agent C still says Sleepy but Agent M now says Neutral. The changes, shown 20 times stronger, are speckled for Type A and smooth blobs for Type B." style="max-width:780px;width:100%"></p>
-<p>Both changed faces look the same as the original. The middle pictures show each change 20 times stronger. The change that fools the CNN is a speckled texture. The change that fools MoodNet is a set of smooth blobs. The two networks have learned to look at different things.</p>
+<figure><img src="assets/img/dad_example.png" alt="A sleepy face before and after two tiny changes. In Type A, Agent M still says Sleepy but Agent C now says Sad. In Type B, Agent C still says Sleepy but Agent M now says Neutral. The changes, shown 20 times stronger, are speckled for Type A and smooth blobs for Type B." style="max-width:780px;width:100%"><figcaption>Both changed faces look like the original. The middle pictures show each change 20 times stronger: speckled texture fools MoodCNN (Type A), while smooth blobs fool MoodNet (Type B).</figcaption></figure>
+<p>The two networks have learned to look at different things.</p>
 <h3>The Faces</h3>
 <table>
 <thead>
@@ -79,14 +80,14 @@
 <h3>The Rules</h3>
 <ul>
 <li>Use the two agents as they are. Don't train them or change their weights.</li>
-<li>Each change has the same shape as a face, <code>3 x 32 x 32</code>, and is added to the picture <strong>before</strong> <code>prepare</code> (the Normalize step). Colour values are then kept between 0 and 1.</li>
+<li>Each change has the same shape as a face, <code>3 × 32 × 32</code>, and is added to the picture <strong>before</strong> <code>prepare</code> (the Normalize step). Colour values are then kept between 0 and 1.</li>
 <li>Your method must handle all 100 contest faces, both types, in 5 minutes. The contest cell checks this.</li>
 <li>Your method has to work on any face. Don't tune it by hand for one face.</li>
 </ul>
 <h3>The Score</h3>
 <p>The <strong>pure score</strong> is the fraction of the 200 changes that work. The <strong>size</strong> of a change is how much a typical colour value moved, in brightness steps out of 255. The <strong>penalty factor</strong> shrinks your score as the average size grows:</p>
-<p><code>penalty = 1.5 - 1 / (1 + e^(-0.2 x size))</code></p>
-<p><code>final score = pure score x penalty</code></p>
+<p><code>penalty = 1.5 − 1 / (1 + e^(−0.2 × average size))</code></p>
+<p><code>final score = pure score × penalty</code></p>
 <table>
 <thead>
 <tr>
@@ -160,16 +161,22 @@
 
 <p>The first part is small when the agent you <code>keep</code> is sure of the right mood. The minus sign means the second part <em>helps</em> when the agent you <code>fool</code> is far from the right mood. Going downhill does both at once.</p>
 <h2 id="how-the-notebook-helps-you">How the Notebook Helps You</h2>
-<p>Every level follows the same pattern, so you never start from an empty cell:</p>
+<p>Levels 1 to 4 follow a similar scaffolded pattern (before Level 5 opens up for your own ideas):</p>
 <ol>
-<li><strong>Try it on one face.</strong> A cell does the idea by hand on a single face, so you can see what happens before you write a function.</li>
-<li><strong>Write the function.</strong> You get a comment guide, or the outline with a few gaps (<code>______</code>) to fill in.</li>
-<li><strong>CHECK.</strong> <code>check(your_function)</code> tries it on 10 faces. It tells you if the function errors, returns the wrong shape, still returns no change, or is too slow, and it shows our numbers on the same 10 faces.</li>
+<li><strong>Try it on one face.</strong> Levels 1 to 3 start with a single-face cell so you can see the idea in action before writing a function.</li>
+<li><strong>Write the function.</strong> You get a comment guide, or an outline with a few gaps (<code>______</code>) to fill in.</li>
+<li><strong>CHECK.</strong> <code>check(your_function)</code> tries it on 10 faces. It tells you if the function errors, returns the wrong shape, forgets <code>.detach()</code>, leaves one type failing, returns no change, or is too slow, and shows our numbers on the same 10 faces.</li>
 <li><strong>Score it</strong> on all 100 practice faces, and write the result in the Experiment Log.</li>
 </ol>
-<p>The cells are labelled as in the sessions: <strong>PREDICT</strong>, <strong>CHANGE ONE THING</strong>, <strong>FINISH THE LINES</strong> and <strong>WRITE IT YOURSELF</strong>.</p>
+<p>The cells are labelled as in the sessions: <strong>PREDICT</strong>, <strong>CHANGE ONE THING</strong>, <strong>FINISH THE LINES</strong>, <strong>WRITE IT YOURSELF</strong> and <strong>YOUR TURN</strong>.</p>
 <h2 id="warm-up-one-face-by-hand">Warm-Up: One Face by Hand</h2>
-<p>Section 3 of the notebook adds random speckles to one face. Small speckles fool nobody. Big ones can split the agents, but at size 77 out of 255 anyone can see them. Random changes don't work, so you need a method that chooses which pixels to change.</p>
+<p>Section 3 of the notebook adds random speckles to one face. Predict what will happen with small speckles, then try bigger ones in the CHANGE ONE THING cell.</p>
+<details>
+<summary>What you should see</summary>
+<div>
+<p>Small speckles fool nobody. Big ones can split the agents, but at size ~77 out of 255 anyone can see them. Random changes don't work, so you need a method that chooses which pixels to change.</p>
+</div>
+</details>
 <h2 id="levels-and-hints">Levels and Hints</h2>
 <p>Work through the levels in order. The scores are what our versions got on the practice faces, so you know if you're on track. Open "In plain English" if you're not sure what the code has to do. Open a hint only when you're stuck, one at a time.</p>
 <h3>Level 1: Cover a Square (about 0.54)</h3>
@@ -209,12 +216,19 @@
 <span class="k">return</span> <span class="n">best</span>
 </code></pre></div>
 
+<p>Remember to indent these lines by 4 spaces inside <code>def cover_square(...):</code>.</p>
 </div>
 </details>
 </div>
 </details>
 <h3>Level 2: Let the Gradients Choose (about 0.61, then 0.68)</h3>
-<p>First watch the gradients work on one face, step by step: Agent C changes its mind at step 26. Then fill in the four gaps in <code>nudge</code>, which does the same for any face and either type. Then use the CHANGE ONE THING cell to try a smaller learning rate with more steps.</p>
+<p>First predict how many steps it will take on one face, then run the step-by-step cell. Next, fill in the four gaps in <code>nudge</code> so it works for any face and either type. Finally, use the CHANGE ONE THING cell to try a smaller learning rate with more steps.</p>
+<details>
+<summary>What you should see on one face</summary>
+<div>
+<p>On <code>practice_faces[3]</code>, Agent C changes its mind at step 26 while Agent M stays right.</p>
+</div>
+</details>
 <details>
 <summary>In plain English</summary>
 <div>
@@ -235,7 +249,8 @@
 <ol>
 <li>The change has to learn, so it needs <code>requires_grad=True</code>.</li>
 <li>The loss is the <code>keep</code> cross-entropy <strong>minus</strong> the <code>fool</code> cross-entropy. The step-by-step cell above has the same line, with <code>agent_m</code> and <code>agent_c</code> in place of <code>keep</code> and <code>fool</code>.</li>
-<li>and 4. After <code>zero_grad()</code> come the same two steps as every training loop since Session 8.</li>
+<li>After <code>zero_grad()</code>, call <code>loss.backward()</code> to find the gradients.</li>
+<li>Then call <code>optimiser.step()</code> to update the change (the same training loop steps as Session 8).</li>
 </ol>
 <details>
 <summary>Hint 2: show the lines</summary>
@@ -246,6 +261,7 @@
 <span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
 </code></pre></div>
 
+<p>Keep each line at the same indentation as the starter outline.</p>
 </div>
 </details>
 </div>
@@ -254,8 +270,20 @@
 <p><span class="lbl">Think</span></p>
 <p>Why does a smaller learning rate with more steps give a better score, when it fools the agents no more often?</p>
 </div>
+<details>
+<summary>Answer</summary>
+<div>
+<p>A big learning rate jumps well past the decision boundary on the step that finally fools the agent, leaving a larger change than needed. Smaller steps creep just across the boundary and stop immediately, producing a smaller average size and therefore a higher penalty factor.</p>
+</div>
+</details>
 <h3>Level 3: Make It Smaller (about 0.71)</h3>
-<p>When a change works, a fraction of it might work too. The PREDICT cell tests this on one face: half the change still works, and so does a quarter, but a tenth doesn't. <code>make_smaller</code> finds the smallest fraction that still works by halving the gap each time, the same way you'd guess a number between 1 and 100 in seven goes. Fill in its two gaps, then write <code>nudge_then_shrink</code> from the comment guide.</p>
+<p>When a change works, a fraction of it might work too. Predict first, then run the PREDICT cell to test fractions on one face. Next, fill in the two gaps in <code>make_smaller</code> — it finds the smallest working fraction by halving the gap each time, like guessing a number between 1 and 100 in seven goes — then write <code>nudge_then_shrink</code> from the comment guide.</p>
+<details>
+<summary>What you should see on one face</summary>
+<div>
+<p>Half of the change still works, and so does a quarter, while a tenth does not.</p>
+</div>
+</details>
 <details>
 <summary>In plain English</summary>
 <div>
@@ -317,7 +345,7 @@
 <details>
 <summary>Hint 1: the two losses</summary>
 <div>
-<p>When it works, you want a loss that is smallest when every number in the change is 0. Squaring makes every number positive, and adding them up gives one number: <code>(change ** 2).sum()</code>. When it doesn't work, use the same loss as <code>nudge</code>.</p>
+<p>When it works, you want a loss that is smallest when every number in the change is 0. Squaring makes every number positive, and adding them up gives one number: <code>(change ** 2).sum()</code>. (Don't use <code>size(change)</code> as the loss — <code>size()</code> calls <code>.item()</code> and returns an ordinary Python float, so <code>loss.backward()</code> would fail.) When it doesn't work, use the same loss as <code>nudge</code>.</p>
 <details>
 <summary>Hint 2: the ending</summary>
 <div>
@@ -326,7 +354,7 @@
 <span class="k">return</span> <span class="n">make_smaller</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span> <span class="n">mood</span><span class="p">,</span> <span class="n">keep</span><span class="p">,</span> <span class="n">fool</span><span class="p">,</span> <span class="n">best</span><span class="p">)</span>
 </code></pre></div>
 
-<p>Replace the last line of the outline with these three.</p>
+<p>Replace the last line of the outline with these three (indented by 4 spaces inside the function).</p>
 </div>
 </details>
 </div>
@@ -335,9 +363,10 @@
 <p>Our best is 0.844. Type A, fooling the CNN while keeping MoodNet right, is always the harder one. The notebook lists the faces where it fails: in our run, five of the seven were <strong>Cool</strong>, the face with sunglasses. Change one thing at a time, and write every attempt in the Experiment Log.</p>
 <ul>
 <li>Give Type A more steps or a different learning rate than Type B. Inside your function, <code>keep is agent_m</code> tells you it's Type A.</li>
-<li>Weight the loss: <code>2 * F.cross_entropy(keep(...))</code> protects the agent you keep; <code>2 * F.cross_entropy(fool(...))</code> pushes harder on the one you fool.</li>
-<li>Push the agent you fool towards one particular wrong mood. Its second-highest score is a good choice.</li>
-<li>Change only part of the picture, such as the middle of the face.</li>
+<li>Weight the loss: <code>2 * F.cross_entropy(keep(changed), right)</code> protects the agent you keep; <code>2 * F.cross_entropy(fool(changed), right)</code> pushes harder on the one you fool.</li>
+<li>Push the agent you fool towards one particular wrong mood (its second-highest score is a good choice) by using a <strong>plus</strong> sign: <code>+ F.cross_entropy(fool(changed), wrong)</code>.</li>
+<li>Change only part of the picture, such as the middle of the face, or clip unused change on pure-white pixels with <code>(picture + best).clamp(0, 1) - picture</code> before returning.</li>
+<li><strong>Speed tip:</strong> compute <code>keep(changed)</code> and <code>fool(changed)</code> once per step instead of calling <code>works()</code> as well — that nearly halves runtime and buys you more steps inside the 5-minute limit.</li>
 </ul>
 <p>Check the time as well as the score. A method that takes more than 5 minutes for 100 faces can't be entered.</p>
 <h2 id="when-something-goes-wrong">When Something Goes Wrong</h2>
@@ -384,6 +413,16 @@
 <td>Changes work but the size is huge</td>
 <td>the learning rate is too big, or the change isn't made smaller</td>
 <td>try <code>lr=0.002</code>, then add <code>make_smaller</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError: ... agent_m.pth</code></td>
+<td>the notebook was opened inside the zip, or without the other three files</td>
+<td>extract all four files from the zip into one folder inside <code>mood-machine</code>, then reopen from Jupyter</td>
+</tr>
+<tr>
+<td><code>AttributeError: 'float' object has no attribute 'backward'</code></td>
+<td>you used <code>size(change)</code> as the loss in Level 4 (<code>size()</code> returns a plain Python float)</td>
+<td>use a PyTorch tensor expression such as <code>(change ** 2).sum()</code></td>
 </tr>
 <tr>
 <td>Over the 5-minute limit</td>

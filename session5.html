@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session5">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html" class="here">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" class="here" aria-current="page" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 5</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session5">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#walking-downhill-in-the-fog">Walking Downhill in the Fog</a></li><li><a href="#watch-it-learn">Watch It Learn</a></li><li><a href="#where-the-gradients-come-from">Where the Gradients Come From</a></li><li><a href="#let-pytorch-do-the-calculus">Let PyTorch Do the Calculus</a></li><li><a href="#check-against-the-exact-answer">Check Against the Exact Answer</a></li><li><a href="#write-it-yourself">Write It Yourself</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session5-starter.ipynb" download>session5-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session5-starter.ipynb" download>session5-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s5_0.jpg" src="videos/s5_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s5_0.jpg" src="videos/s5_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -73,9 +74,9 @@
 
 <p>Your data (or the backup data) is already in the explorer. Change it to your own if you like.</p>
 <ol>
-<li>Press <strong>1 step</strong> five times. Each time, watch the line move, the red errors shrink and the loss fall. The <strong>Last step</strong> box shows the exact sum.</li>
-<li>Press <strong>100 steps</strong>. Then tick <em>Show the least-squares line</em> (see the last section on this page).</li>
-<li>Press <strong>0.01 slow</strong>, then <strong>100 steps</strong>, and compare how far the line gets.</li>
+<li>Press <strong>1 step</strong> five times. Each time, watch the line move, the red errors shrink and the loss fall. The <strong>Last step</strong> box shows the exact calculation.</li>
+<li>Press <strong>100 steps</strong>. Then tick <em>Show the least-squares line</em> (see Check Against the Exact Answer below).</li>
+<li>Press <strong>0.01 slow</strong>, then <strong>100 steps</strong>, and compare how far the line gets. Try <strong>0.35 wobbly</strong> too to see the line overshoot back and forth before settling.</li>
 <li>Press <strong>0.8 too big</strong>, then <strong>1 step</strong> a few times. Watch what happens.</li>
 </ol>
 <div data-widget="gd"></div>
@@ -94,7 +95,7 @@
 <ol>
 <li>The update takes away learning rate × gradient. Taking away a negative number makes the value bigger.</li>
 <li>Each step is learning rate × gradient. Near the bottom of the valley the ground is almost flat, so the gradient is small, and so is the step.</li>
-<li>Each step jumped right over the bottom of the valley and landed higher up the other side. Every step made it worse, so the loss grew and grew. A learning rate that's too big is one of the commonest reasons training fails.</li>
+<li>Each step jumped right over the bottom of the valley and landed higher up the other side. Every step made it worse, so the loss grew and grew. A learning rate that's too big is one of the most common reasons training fails.</li>
 </ol>
 </div>
 </details>
@@ -114,7 +115,7 @@
 </ul>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Put your own measurements in the first cell, then run <strong>section 1</strong>. It does exactly this step. Check it against the explorer after 1 step at learning rate 0.1.</p>
+<p>Put your own measurements in the first cell and run it, then run <strong>section 1</strong>. It does exactly this step. Check it against the explorer after 1 step at learning rate 0.1 (if you used your own measurements, paste them into the explorer too so they match).</p>
 </div>
 <h2 id="let-pytorch-do-the-calculus">Let PyTorch Do the Calculus</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_4.jpg" src="videos/s5_4.mp4"></video></div>
@@ -136,7 +137,7 @@
 </ul>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>sections 2 and 3</strong>. Watch the loss fall and <code>w</code> and <code>b</code> settle. Then do the YOUR TURN cell in <strong>section 5</strong>. Predict what a learning rate of 0.8 will do, then try learning rates 0.01, 0.3 and 0.8, and write one sentence about each. Run <strong>section 6</strong> to see gradients pile up.</p>
+<p>Run <strong>sections 2 and 3</strong>. Watch PyTorch find the same gradients, then watch the loss fall and <code>w</code> and <code>b</code> settle.</p>
 </div>
 <h2 id="check-against-the-exact-answer">Check Against the Exact Answer</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_5.jpg" src="videos/s5_5.mp4"></video></div>
@@ -144,7 +145,7 @@
 <p>For a straight line there's a formula, <strong>least squares</strong>, that gives the best <code>w</code> and <code>b</code> straight away. If gradient descent worked, it should land on the same values. With the backup data, both give <strong>w = 0.5771 and b = 0.0186</strong>.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 4</strong>. Then do the last YOUR TURN cell: predict the bounce from a 3 m drop.</p>
+<p>Run <strong>section 4</strong> to check against least squares. Then work through <strong>section 5</strong> (predict what <code>fit()</code> will print for 0.3 and 0.8, then try 0.01, 0.3 and 0.8 and write one sentence about each), <strong>section 6</strong> (to see gradients pile up), and the YOUR TURN cell below it: predict the bounce from a 3 m drop using <code>w_learned</code> and <code>b_learned</code>.</p>
 </div>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
@@ -184,6 +185,12 @@
 
 </div>
 </details>
+</div>
+</details>
+<details>
+<summary>Hint for step 2: learning rate</summary>
+<div>
+<p>Name it <code>learning_rate</code> so it matches the rest of the loop: <code>learning_rate = 0.1</code>.</p>
 </div>
 </details>
 <details>
@@ -247,11 +254,15 @@
 <tbody>
 <tr>
 <td><code>w</code> and <code>b</code> grow huge, or become <code>nan</code></td>
-<td>You forgot to wipe the gradients, or the learning rate is too big</td>
+<td>You forgot to wipe the gradients, the learning rate is too big, or you wrote <code>+</code> instead of <code>-</code></td>
 </tr>
 <tr>
 <td><code>w</code> and <code>b</code> never change</td>
-<td>The update is outside the loop, or you wrote <code>+</code> instead of <code>-</code></td>
+<td>The update lines are missing, <code>learning_rate</code> is <code>0</code>, or the update is outside the loop so it only ran once</td>
+</tr>
+<tr>
+<td><code>AttributeError: 'NoneType' object has no attribute 'zero_'</code></td>
+<td>You wrote <code>w = w - ...</code> instead of in-place <code>w -= ...</code> inside <code>with torch.no_grad():</code></td>
 </tr>
 <tr>
 <td><code>IndentationError</code></td>
@@ -267,8 +278,8 @@
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> A garden centre has records of each day's temperature and how many bags of compost it sold. Describe how regression could be used to predict sales from the weather forecast. <span class="marks">4 points</span></p>
-<p><strong>2.</strong> Explain what happens if the learning rate is too big. <span class="marks">2 points</span></p>
+<p><strong>1.</strong> A garden centre has records of each day's temperature and how many bags of compost it sold. Describe how regression could be used to predict sales from the weather forecast. <span class="marks">4 marks</span></p>
+<p><strong>2.</strong> Explain what happens if the learning rate is too big. <span class="marks">2 marks</span></p>
 </div>
 <details>
 <summary>What a full answer includes</summary>

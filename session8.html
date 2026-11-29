@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session8">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html" class="here">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" class="here" aria-current="page" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 8</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session8">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#scoring-a-guess-cross-entropy-loss">Scoring a Guess: Cross-Entropy Loss</a></li><li><a href="#changing-the-weights-the-optimiser">Changing the Weights: The Optimiser</a></li><li><a href="#the-training-loop">The Training Loop</a></li><li><a href="#train">Train!</a></li><li><a href="#save-it">Save It</a></li><li><a href="#stretch-write-the-loop-yourself">Stretch: Write the Loop Yourself</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session8-starter.ipynb" download>session8-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session8-starter.ipynb" download>session8-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s8_0.jpg" src="videos/s8_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s8_0.jpg" src="videos/s8_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -42,7 +43,7 @@
 <p>For the bounce line, the loss was the mean squared error. For picking one mood out of ten, we use <strong>cross-entropy loss</strong>. It works in two steps:</p>
 <ol>
 <li><strong>Softmax</strong> turns the 10 scores into 10 chances that add up to 100% (you met this in Session 7).</li>
-<li>The loss looks <strong>only at the chance given to the right mood</strong>, and works out <strong>−log(chance)</strong>.</li>
+<li>The loss looks <strong>only at the chance given to the right mood</strong>, and works out <strong>−log(chance)</strong> (the natural logarithm, <code>ln</code> — <code>math.log</code> in Python).</li>
 </ol>
 <p>You don't need to know logarithms in detail. What matters is the shape:</p>
 <table>
@@ -99,19 +100,38 @@
 <span class="n">optimiser</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 </code></pre></div>
 
-<p><code>model.parameters()</code> hands the optimiser all 820,874 weights and biases. <code>lr=0.001</code> is the learning rate.</p>
+<p><code>model.parameters()</code> hands the optimiser all 820,874 weights and biases. <code>lr=0.001</code> is the learning rate. Next you'll see the five-step loop that puts the loss and optimiser together, then compare plain gradient descent with Adam.</p>
+<h2 id="the-training-loop">The Training Loop</h2>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s8_3.jpg" src="videos/s8_3.mp4"></video></div>
+
+<p>For every batch of 64 faces, the loop does five steps:</p>
+<div class="hl"><pre><span></span><code><span class="n">guesses</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>            <span class="c1"># 1. make guesses</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">guesses</span><span class="p">,</span> <span class="n">moods</span><span class="p">)</span>    <span class="c1"># 2. how wrong were they?</span>
+<span class="n">optimiser</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>             <span class="c1"># 3. wipe old gradients</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                   <span class="c1"># 4. find new gradients (back propagation)</span>
+<span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                  <span class="c1"># 5. nudge the weights</span>
+</code></pre></div>
+
+<ol>
+<li><strong>Forward pass.</strong> The 64 faces go through MoodNet. Out come 64 sets of 10 scores.</li>
+<li><strong>Loss.</strong> Cross-entropy compares the scores with the right moods and averages over the batch.</li>
+<li><strong>Wipe the old gradients.</strong> Otherwise they pile up, as you saw in Session 5.</li>
+<li><strong>Back propagation.</strong> <code>loss.backward()</code> works backwards from the loss through every layer and finds the gradient for every weight and bias. In Session 9 you'll do this by hand.</li>
+<li><strong>Update.</strong> Adam moves every weight a small step downhill.</li>
+</ol>
+<p>The marking function, <code>check_accuracy</code>, runs the test faces through and counts how many guesses are right. It never changes a weight, so it has no <code>backward()</code> and no <code>step()</code>.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 2</strong>. In the FINISH THE LINES cell, fill in the three gaps: steps 3 to 5 of the training loop. Then run <strong>section 3</strong>. It trains two fresh MoodNets for one epoch each, from the same starting weights: one with plain gradient descent, one with Adam.</p>
+<p>Run the first cell of <strong>section 2</strong>, then in the FINISH THE LINES cell fill in the three gaps: steps 3 to 5 of the training loop. Then run <strong>section 3</strong>. It trains two fresh MoodNets for one epoch each, from the same starting weights: one with plain gradient descent, one with Adam.</p>
 </div>
 <pre class="out">plain gradient descent after one epoch: 15.2 %
 Adam after one epoch: 74.6 %</pre>
 
-<p>With the same learning rate, plain gradient descent barely moved. Adam was already at 75%.</p>
+<p>With the same learning rate (0.001), plain gradient descent barely moved while Adam reached 75%. (Plain gradient descent can train networks too, but it usually needs a much larger learning rate and careful tuning.)</p>
 <details>
 <summary>Hint for the FINISH THE LINES cell</summary>
 <div>
-<p>The three gaps are steps 3, 4 and 5 of the training loop: wipe, find, nudge. The method names are in the code under <strong>The Training Loop</strong> below.</p>
+<p>The three gaps are steps 3, 4 and 5 of the training loop: wipe, find, nudge. The method names are in the code above.</p>
 <details>
 <summary>Show the code</summary>
 <div>
@@ -134,25 +154,6 @@ Adam after one epoch: 74.6 %</pre>
 <p>After one epoch, 0.001 scored 74.6% and 0.01 scored 69.7%: a little worse. With 0.1 the steps are far too big, and the Mood Machine scored 10.0%: no better than guessing. Adam adjusts each weight's step size, but it can't rescue a learning rate that big.</p>
 </div>
 </details>
-<h2 id="the-training-loop">The Training Loop</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s8_3.jpg" src="videos/s8_3.mp4"></video></div>
-
-<p>For every batch of 64 faces, the loop does five steps:</p>
-<div class="hl"><pre><span></span><code><span class="n">guesses</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>            <span class="c1"># 1. make guesses</span>
-<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">guesses</span><span class="p">,</span> <span class="n">moods</span><span class="p">)</span>    <span class="c1"># 2. how wrong were they?</span>
-<span class="n">optimiser</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>             <span class="c1"># 3. wipe old gradients</span>
-<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                   <span class="c1"># 4. find new gradients (back propagation)</span>
-<span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                  <span class="c1"># 5. nudge the weights</span>
-</code></pre></div>
-
-<ol>
-<li><strong>Forward pass.</strong> The 64 faces go through MoodNet. Out come 64 sets of 10 scores.</li>
-<li><strong>Loss.</strong> Cross-entropy compares the scores with the right moods and averages over the batch.</li>
-<li><strong>Wipe the old gradients.</strong> Otherwise they pile up, as you saw in Session 5.</li>
-<li><strong>Back propagation.</strong> <code>loss.backward()</code> works backwards from the loss through every layer and finds the gradient for every weight and bias. In Session 9 you'll do this by hand.</li>
-<li><strong>Update.</strong> Adam moves every weight a small step downhill.</li>
-</ol>
-<p>The marking function, <code>check_accuracy</code>, runs the test faces through and counts how many guesses are right. It never changes a weight, so it has no <code>backward()</code> and no <code>step()</code>.</p>
 <h2 id="train">Train!</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s8_4.jpg" src="videos/s8_4.mp4"></video></div>
 
@@ -181,7 +182,7 @@ epoch 5  last batch loss 0.187  test accuracy 86.7 %</pre>
 <div>
 <ol>
 <li>At the start the network is very wrong, so the loss and the gradients are big, and each step makes a big difference. Near the bottom of the valley the slope is gentler.</li>
-<li>One batch is only 64 faces, and some batches are harder than others. The accuracy is measured over all 3,000 test faces, so it's much steadier.</li>
+<li>The last batch of 12,000 faces has only 32 faces (12,000 = 187 × 64 + 32 — half a normal batch), and some batches are harder than others. The accuracy is measured over all 3,000 test faces, so it's much steadier.</li>
 </ol>
 </div>
 </details>
@@ -195,8 +196,8 @@ epoch 5  last batch loss 0.187  test accuracy 86.7 %</pre>
 </div>
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> Describe what happens in <strong>one</strong> training step of the Mood Machine. <span class="marks">4 points</span></p>
-<p><strong>2.</strong> Explain why a network that is confident and wrong is given a large loss. <span class="marks">2 points</span></p>
+<p><strong>1.</strong> Describe what happens in <strong>one</strong> training step of the Mood Machine. <span class="marks">4 marks</span></p>
+<p><strong>2.</strong> Explain why a network that is confident and wrong is given a large loss. <span class="marks">2 marks</span></p>
 </div>
 <details>
 <summary>What a full answer includes</summary>
@@ -224,7 +225,7 @@ epoch 5  last batch loss 0.187  test accuracy 86.7 %</pre>
 <details>
 <summary>Hint for steps 1 to 3: the model, loss and optimiser</summary>
 <div>
-<p>Look at the first cell of <strong>section 4</strong>: you need the same three things, with new names. Training mode is one method call on the model.</p>
+<p>Look at the top setup cell (for <code>MoodNet</code>), <strong>section 4</strong> (for the loss and optimiser) and <strong>section 2</strong> (for training mode): you need the same things, with new names.</p>
 <details>
 <summary>Show the code</summary>
 <div>

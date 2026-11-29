@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="cheatsheet">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html" class="here">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html" class="here" aria-current="page">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Reference</div>
@@ -20,18 +21,19 @@
   <div class="pills"><span class="pill">Sessions 2 to 11</span></div>
 </div></div>
 <div class="page with-toc p-cheatsheet">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#tensors">Tensors</a></li><li><a href="#values-that-learn">Values That Learn</a></li><li><a href="#the-training-loop-one-value-at-a-time-session-5">The Training Loop: One Value at a Time (Session 5)</a></li><li><a href="#building-a-network-session-7">Building a Network (Session 7)</a></li><li><a href="#loss-optimiser-and-batches">Loss, Optimiser and Batches</a></li><li><a href="#the-training-loop-batches-sessions-8-and-11">The Training Loop: Batches (Sessions 8 and 11)</a></li><li><a href="#marking-saving-and-loading">Marking, Saving and Loading</a></li><li><a href="#three-piles-of-data">Three Piles of Data</a></li><li><a href="#when-something-goes-wrong">When Something Goes Wrong</a></li></ol></div></aside>
-  <main><h2 id="tensors">Tensors</h2>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#tensors">Tensors</a></li><li><a href="#values-that-learn">Values That Learn</a></li><li><a href="#the-training-loop-a-simple-line-session-5">The Training Loop: A Simple Line (Session 5)</a></li><li><a href="#building-a-network-session-7">Building a Network (Session 7)</a></li><li><a href="#loss-optimiser-and-batches">Loss, Optimiser and Batches</a></li><li><a href="#the-training-loop-batches-sessions-8-and-11">The Training Loop: Batches (Sessions 8 and 11)</a></li><li><a href="#marking-saving-and-loading">Marking, Saving and Loading</a></li><li><a href="#three-piles-of-data">Three Piles of Data</a></li><li><a href="#when-something-goes-wrong">When Something Goes Wrong</a></li></ol></div></aside>
+  <main id="main"><h2 id="tensors">Tensors</h2>
 
 <div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>   <span class="c1"># from a list: 2 rows, 3 columns</span>
-<span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>                    <span class="c1"># all zeros, shape (3, 4, 4)</span>
-<span class="n">t</span><span class="o">.</span><span class="n">shape</span>                                     <span class="c1"># torch.Size([2, 3])</span>
-<span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                                        <span class="c1"># first row (counting starts at 0)</span>
-<span class="n">t</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>                                     <span class="c1"># second column, every row</span>
-<span class="n">t</span> <span class="o">*</span> <span class="mf">0.5</span>                                     <span class="c1"># maths on every number at once</span>
-<span class="n">t</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span>                                  <span class="c1"># position of the biggest number</span>
-<span class="n">x</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>                                    <span class="c1"># one-number tensor to an ordinary number</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]])</span>  <span class="c1"># from a list: 2 rows, 3 columns</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>                              <span class="c1"># all zeros, shape (3, 4, 4)</span>
+<span class="n">t</span><span class="o">.</span><span class="n">shape</span>                                               <span class="c1"># torch.Size([2, 3])</span>
+<span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                                                  <span class="c1"># first row (counting starts at 0)</span>
+<span class="n">t</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>                                               <span class="c1"># second column, every row</span>
+<span class="n">t</span> <span class="o">*</span> <span class="mf">0.5</span>                                               <span class="c1"># maths on every number at once</span>
+<span class="n">z</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>                                    <span class="c1"># reorder (3, 4, 4) -&gt; (4, 4, 3) for plotting</span>
+<span class="n">t</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                                       <span class="c1"># position of the biggest number in each row</span>
+<span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>                                  <span class="c1"># one-number tensor to an ordinary Python number</span>
 </code></pre></div>
 
 <details>
@@ -39,12 +41,12 @@
 <div>
 <ol>
 <li>Bring in PyTorch with <code>import torch</code>. You only need this once, at the top of the notebook.</li>
-<li>Make a tensor from a list of numbers. A list of lists gives you rows and columns.</li>
+<li>Make a tensor from a list of numbers (a list of lists gives rows and columns), or fill a shape with zeros using <code>torch.zeros(3, 4, 4)</code>.</li>
 <li>Check its shape to see how many numbers it holds along each direction. A face is <code>(3, 32, 32)</code>: three colours, 32 rows, 32 columns.</li>
 <li>Pick out parts with square brackets. <code>[0]</code> is the first row. <code>[:, 1]</code> means "every row, column 1".</li>
-<li>Do maths on the whole tensor at once. There's no need for a loop.</li>
-<li>Use <code>argmax()</code> to find where the biggest number is. That's how a guess becomes a mood.</li>
-<li>Use <code>item()</code> when you want a plain Python number back, for printing or comparing.</li>
+<li>Do maths on the whole tensor at once. Use <code>permute(1, 2, 0)</code> before <code>plt.imshow</code> so colours come last.</li>
+<li>Use <code>argmax()</code> on a single list of scores, or <code>argmax(dim=1)</code> on a batch of rows, to turn scores into mood guesses.</li>
+<li>Use <code>item()</code> when you want a plain Python number back from a one-number tensor, for printing or indexing.</li>
 </ol>
 </div>
 </details>
@@ -66,12 +68,12 @@
 <li>Work out the loss, a single number that says how wrong you are.</li>
 <li>Call <code>loss.backward()</code>. PyTorch works backwards through the calculation and finds the gradient for every learning value.</li>
 <li>Read the gradient from <code>w.grad</code>. A positive gradient means making <code>w</code> bigger makes the loss bigger.</li>
-<li>Change <code>w</code> a little in the opposite direction to the gradient. Do it inside <code>torch.no_grad()</code> so PyTorch doesn't count the change as part of the next calculation.</li>
+<li>Change <code>w</code> in place (<code>-=</code>) in the opposite direction to the gradient. Do it inside <code>torch.no_grad()</code> so PyTorch doesn't record the update (without <code>no_grad()</code>, PyTorch stops with a <code>RuntimeError</code>).</li>
 <li>Wipe the gradient with <code>zero_()</code>. If you don't, the next gradient is added on top of this one.</li>
 </ol>
 </div>
 </details>
-<h2 id="the-training-loop-one-value-at-a-time-session-5">The Training Loop: One Value at a Time (Session 5)</h2>
+<h2 id="the-training-loop-a-simple-line-session-5">The Training Loop: A Simple Line (Session 5)</h2>
 
 <div class="hl"><pre><span></span><code><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># start both values at 0</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -120,6 +122,8 @@
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
+<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">accelerator</span><span class="o">.</span><span class="n">current_accelerator</span><span class="p">()</span> <span class="k">if</span> <span class="p">(</span><span class="nb">hasattr</span><span class="p">(</span><span class="n">torch</span><span class="p">,</span> <span class="s2">"accelerator"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">torch</span><span class="o">.</span><span class="n">accelerator</span><span class="o">.</span><span class="n">is_available</span><span class="p">())</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cpu"</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>               <span class="c1"># repeatable random starting weights</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">MoodNet</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>       <span class="c1"># build it and move it to the device</span>
 </code></pre></div>
 
@@ -154,7 +158,7 @@
 <div>
 <ol>
 <li>Choose the loss. <code>CrossEntropyLoss</code> is the one to use when the model picks one class out of several, like one mood out of ten.</li>
-<li>Make an optimiser and hand it all the model's weights with <code>model.parameters()</code>. It does the "step downhill" for every weight at once. Adam with a learning rate of 0.001 is a good place to start.</li>
+<li>Make an optimiser and hand it all the model's weights and biases with <code>model.parameters()</code>. It does the "step downhill" for every parameter at once. Adam with a learning rate of 0.001 is a good place to start.</li>
 <li>Wrap the faces in a <code>DataLoader</code>. It serves them in batches, here 64 at a time.</li>
 <li>Shuffle the training faces so each epoch sees them in a new order. You don't need to shuffle validation or test faces.</li>
 <li>Use <code>Subset</code> to take part of a dataset, for example to keep some faces back for validation.</li>
@@ -186,26 +190,29 @@
 <li>Find the new gradients with <code>loss.backward()</code>.</li>
 <li>Let the optimiser nudge every weight.</li>
 <li>Go back to step 2 until every batch has been used. That's one epoch.</li>
-<li>To train for several epochs, put the whole loop inside <code>for epoch in range(epochs):</code>, then check the accuracy after each one.</li>
+<li>To train for several epochs, put the whole block — <strong>including <code>model.train()</code></strong> — inside <code>for epoch in range(epochs):</code>, then check the accuracy after each epoch (checking switches to <code>model.eval()</code>, so putting <code>model.train()</code> inside the epoch loop switches training mode back on).</li>
 </ol>
 </div>
 </details>
 <h2 id="marking-saving-and-loading">Marking, Saving and Loading</h2>
 
-<div class="hl"><pre><span></span><code><span class="n">score</span> <span class="o">=</span> <span class="n">check_accuracy</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">)</span>                  <span class="c1"># percentage right</span>
-<span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="s2">"my_best.pth"</span><span class="p">)</span>              <span class="c1"># save the learned numbers</span>
-<span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"my_best.pth"</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>   <span class="c1"># put them back</span>
-<span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>                                               <span class="c1"># marking mode</span>
+<div class="hl"><pre><span></span><code><span class="c1"># check_accuracy is a helper function defined at the top of the Sessions 8, 10 and 11 notebooks</span>
+<span class="n">score</span> <span class="o">=</span> <span class="n">check_accuracy</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">)</span>                                                <span class="c1"># percentage right</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="s2">"my_best.pth"</span><span class="p">)</span>                                            <span class="c1"># save the learned numbers</span>
+<span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"my_best.pth"</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># put them back</span>
+<span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>                                                                             <span class="c1"># marking mode</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>                                                                    <span class="c1"># no gradients when guessing</span>
+    <span class="n">chances</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">face</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </code></pre></div>
 
 <details>
 <summary>In plain English</summary>
 <div>
 <ol>
-<li>Mark the model on faces it hasn't learned from, usually the validation faces, to get a percentage right.</li>
+<li>Mark the model on faces it hasn't learned from, usually the validation faces, using the notebook's <code>check_accuracy</code> helper.</li>
 <li>If that's your best score so far, save the model's learned numbers to a file.</li>
-<li>Later, build a model of the same shape and load the saved numbers into it.</li>
-<li>Switch to marking mode with <code>model.eval()</code> before you use it to make guesses.</li>
+<li>Later, build a model of the same shape and load the saved numbers into it (<code>map_location=device</code> makes sure it loads cleanly on CPU or GPU).</li>
+<li>Switch to marking mode with <code>model.eval()</code> and wrap guesses in <code>with torch.no_grad():</code> (using <code>unsqueeze(0)</code> for a single face).</li>
 </ol>
 </div>
 </details>
@@ -227,7 +234,7 @@
 <tr>
 <td>Validation</td>
 <td>compare settings and choose the best</td>
-<td>after every run</td>
+<td>after every run or epoch</td>
 </tr>
 <tr>
 <td>Test</td>
@@ -280,6 +287,16 @@
 <td>The loss never changes</td>
 <td><code>optimiser.step()</code> is missing, or outside the loop</td>
 <td>Put all five steps inside the loop</td>
+</tr>
+<tr>
+<td><code>a leaf Variable that requires grad is being used in an in-place operation</code></td>
+<td>You updated <code>w -= ...</code> outside <code>with torch.no_grad():</code></td>
+<td>Indent the update lines inside <code>with torch.no_grad():</code></td>
+</tr>
+<tr>
+<td><code>AttributeError: 'NoneType' object has no attribute 'zero_'</code></td>
+<td>You wrote <code>w = w - ...</code> instead of in-place <code>w -= ...</code></td>
+<td>Use <code>-=</code> inside <code>with torch.no_grad():</code> so <code>w</code> keeps tracking gradients</td>
 </tr>
 <tr>
 <td>Accuracy about 10%</td>

@@ -8,25 +8,25 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="setup">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html" class="here">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html" class="here" aria-current="page">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Do this in Session 2</div>
   <h1>Getting Started with Jupyter</h1>
   <p class="lede">You write and run all your code in Jupyter Notebook, which opens in your web browser. Step 1 is for Session 2 only. Steps 2 and 3 are how you start every lesson.</p>
-  
 </div></div>
 <div class="page with-toc p-setup">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#1-set-up-your-folder">1. Set Up Your Folder</a></li><li><a href="#2-start-jupyter">2. Start Jupyter</a></li><li><a href="#3-open-today-s-notebook">3. Open Today's Notebook</a></li><li><a href="#4-run-code">4. Run Code</a></li><li><a href="#5-when-you-see-a-red-box">5. When You See a Red Box</a></li><li><a href="#6-save-and-stop">6. Save and Stop</a></li></ol></div></aside>
-  <main><h2 id="1-set-up-your-folder">1. Set Up Your Folder</h2>
+  <main id="main"><h2 id="1-set-up-your-folder">1. Set Up Your Folder</h2>
 <p>All your work for the unit lives in one folder. You only do this once.</p>
 <ol>
 <li>Open File Explorer and go to <strong>Documents</strong>.</li>
 <li>Make a new folder called <strong>mood-machine</strong> (New, then Folder).</li>
-<li>Download these two files and move them into that folder. They are also in the class Team's Files.</li>
+<li>Download these two files and move them into that folder.</li>
 </ol>
 <div class="dl">
 <a href="downloads/emoji_faces.py" download>emoji_faces.py</a>
@@ -45,12 +45,22 @@
 <figure class="shot"><img src="assets/img/g03_home.jpg" alt="The Jupyter page listing the files in your folder"><figcaption>The Jupyter page lists the files in your mood-machine folder.</figcaption></figure>
 
 <p>If the browser doesn't open, look near the bottom of the black window for a line starting <strong>http://localhost:8888/tree?token=</strong>. Copy the whole line into your browser's address bar.</p>
-<p>If the black window closes straight away, or Windows shows a warning instead of the black window, tell your teacher.</p>
+<p>If your browser warns about downloading <code>Start Jupyter.bat</code>, choose <strong>Keep anyway</strong>. If Windows SmartScreen says "Windows protected your PC", click <strong>More info</strong> then <strong>Run anyway</strong> — or ask your teacher. If the black window shows an error message, read it or show your teacher.</p>
+<details>
+<summary>Working at home, or on Mac / Linux?</summary>
+<div>
+<p>Install Python 3 (3.11–3.13), then install the packages this unit uses in a terminal:</p>
+<div class="hl"><pre><span></span><code>pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install matplotlib pillow notebook
+</code></pre></div>
+<p>On macOS or Linux, omit the <code>--index-url ...</code> part, open a terminal inside your <code>mood-machine</code> folder, and run <code>python3 -m notebook</code> instead of <code>Start Jupyter.bat</code>.</p>
+</div>
+</details>
 <h2 id="3-open-today-s-notebook">3. Open Today's Notebook</h2>
 <p>A notebook is a file that holds your code and what it printed. Each session has a starter notebook with the code and tasks for that lesson.</p>
 <ol>
 <li>Download the starter notebook from the top of the session's page and move it into your mood-machine folder.</li>
-<li>On the Jupyter page, click the notebook's name to open it. It opens in a new tab.</li>
+<li>On the Jupyter page, click the notebook's name to open it (if you just moved the file in, click the refresh arrow at the top of the file list first). It opens in a new tab.</li>
 </ol>
 <p>You can also make a blank notebook: click <strong>New</strong> (top right), then <strong>Python 3 (ipykernel)</strong>. Click the word <strong>Untitled</strong> at the top to rename it. Type over the highlighted word only and keep <strong>.ipynb</strong> on the end, or Jupyter won't know the file is a notebook.</p>
 <figure class="shot" style="max-width:420px"><img src="assets/img/g04_new.jpg" alt="The New menu with Python 3 (ipykernel) at the top"><figcaption>The New menu. Python 3 (ipykernel) makes a blank notebook.</figcaption></figure>
@@ -58,14 +68,14 @@
 <h2 id="4-run-code">4. Run Code</h2>
 <p>Code goes in the grey boxes, called <strong>cells</strong>. Click a cell, then press <strong>Shift + Enter</strong> to run it. The output appears underneath and Jupyter moves to the next cell.</p>
 <p>Test that everything works by running this in any cell:</p>
-<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span><span class="p">,</span><span class="w"> </span><span class="nn">torchvision</span><span class="p">,</span><span class="w"> </span><span class="nn">matplotlib</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">emoji_faces</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_face</span><span class="p">,</span> <span class="n">CLASSES</span>
 <span class="n">picture</span><span class="p">,</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">make_face</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">picture</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">mood</span><span class="p">,</span> <span class="n">CLASSES</span><span class="p">[</span><span class="n">mood</span><span class="p">])</span>
 </code></pre></div>
 
-<p>You should see a version number starting with 2, then <strong>(32, 32) 7 Worried</strong>.</p>
+<p>You should see a PyTorch version number (2.6 or higher recommended; any 2.x works), then <strong>(32, 32) 7 Worried</strong>.</p>
 <figure class="shot"><img src="assets/img/g08_ran.jpg" alt="A notebook after running the test cell, showing the version number and (32, 32) 7 Worried"><figcaption>The test cell after running.</figcaption></figure>
 
 <p>The number in square brackets to the left of a cell, such as <strong>[1]</strong>, counts the cells in the order you ran them. While a cell is running it shows <strong>[*]</strong>: wait for it to change to a number before running the next one.</p>
@@ -88,7 +98,7 @@
 </tr>
 <tr>
 <td><code>NameError: name '...' is not defined</code></td>
-<td>You used a name before making it. Run the earlier cells first</td>
+<td>You used a name before making it (run earlier cells first), or left a <code>______</code> gap in a FINISH THE LINE cell</td>
 </tr>
 <tr>
 <td><code>SyntaxError</code></td>
@@ -112,7 +122,7 @@
 <li>Close the black window. That stops Jupyter.</li>
 </ol>
 <p><strong>Next lesson:</strong> double-click Start Jupyter again. If you want to go back to an old notebook, open it and choose <strong>Run</strong>, then <strong>Run All Cells</strong>. Python forgets everything when Jupyter stops, so this runs your code again.</p>
-  <div class="prevnext"><a class="pn prev" href="index.html"><small>Back</small>The Mood Machine</a><a class="pn next" href="session1.html"><small>Next</small>Can a Computer Read a Face?</a></div>
+  <div class="prevnext"><a class="pn prev" href="index.html"><small>Back</small>The Mood Machine</a><a class="pn next" href="session2.html"><small>Next</small>Session 2: Set Up and Tensors</a></div>
   </main>
 </div>
 <footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>

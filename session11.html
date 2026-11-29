@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session11">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html" class="here">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" class="here" aria-current="page" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 11</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session11">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#three-piles-of-faces">Three Piles of Faces</a></li><li><a href="#overfitting-in-action">Overfitting in Action</a></li><li><a href="#the-challenge">The Challenge</a></li><li><a href="#run-your-experiments">Run Your Experiments</a></li><li><a href="#mark-it-once">Mark It Once</a></li><li><a href="#harder-build-your-own-experiment">Harder: Build Your Own Experiment</a></li><li><a href="#share-and-explain">Share and Explain</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session11-starter.ipynb" download>session11-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session11-starter.ipynb" download>session11-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s11_0.jpg" src="videos/s11_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s11_0.jpg" src="videos/s11_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -66,7 +67,7 @@
 </tr>
 </tbody>
 </table>
-<p>Why not compare settings on the test faces? If you try 20 settings and keep the one with the best test score, you have chosen the settings that suit those 3,000 faces. Some of that score is luck, and the test faces have stopped being new. Your final score would look better than the Mood Machine is. The validation faces take the knocks instead, and the test faces stay untouched until the end.</p>
+<p>Why not compare settings on the test faces? In Session 8 we looked at the test faces while trying learning rates to keep things simple — but now that you're tuning settings properly, comparing on test faces would cheat. If you try 20 settings and keep the one with the best test score, you have chosen the settings that suit those 3,000 faces. Some of that score is luck, and the test faces have stopped being new. Your final score would look better than the Mood Machine is. The validation faces take the knocks instead, and the test faces stay untouched until the end.</p>
 <div class="box key">
 <p><span class="lbl">Key idea</span></p>
 <p>Training faces teach. Validation faces choose. Test faces judge, once.</p>
@@ -89,7 +90,7 @@ epoch 20  training 85.8 %   validation 63.5 %</pre>
 <h2 id="the-challenge">The Challenge</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s11_3.jpg" src="videos/s11_3.mp4"></video></div>
 
-<p><code>train_mood_machine</code> trains a new Mood Machine with the settings you choose and prints the training and validation scores.</p>
+<p><code>train_mood_machine</code> trains a new Mood Machine with the settings (also called <strong>hyperparameters</strong>) you choose and prints the training and validation scores.</p>
 <table>
 <thead>
 <tr>
@@ -133,7 +134,7 @@ epoch 20  training 85.8 %   validation 63.5 %</pre>
 <li>Record <strong>every</strong> run in a table, including the ones that made it worse.</li>
 <li>Each run takes about a minute, so predict the result before you run.</li>
 </ol>
-<p>There are two routes. <strong>Route A</strong> uses <code>train_mood_machine()</code>. <strong>Route B</strong> is harder: you write the whole experiment yourself (see the last section). Both routes finish by marking the test faces once.</p>
+<p>There are two routes. <strong>Route A</strong> uses <code>train_mood_machine()</code>. <strong>Route B</strong> is harder: you write the whole experiment yourself (see <a href="#harder-build-your-own-experiment">Harder: Build Your Own Experiment</a> below). Both routes finish by marking the test faces once.</p>
 <h2 id="run-your-experiments">Run Your Experiments</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s11_4.jpg" src="videos/s11_4.mp4"></video></div>
 
@@ -166,16 +167,16 @@ epoch 20  training 85.8 %   validation 63.5 %</pre>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s11_6.jpg" src="videos/s11_6.mp4"></video></div>
 
 <p>Route B replaces <code>train_mood_machine()</code> with code you write yourself, in <strong>section 5</strong>. Follow the comments. The <a href="cheatsheet.html">cheat sheet</a> has every pattern you need.</p>
-<p>Your experiment should also <strong>keep the best epoch</strong>. After every epoch, check the validation score. If it's the best so far, save the model. Then, if later epochs get worse, you still have the best one. This is called <strong>early stopping</strong>, and in our run it mattered: the score went up, dipped, then rose again.</p>
-<pre class="out">epoch 1  validation 70.6 %
-epoch 2  validation 81.2 %
+<p>Your experiment should also <strong>keep the best epoch</strong>. After every epoch, check the validation score. If it's the best so far, save the model. Then, if later epochs get worse, you still have the best one. This is a form of <strong>early stopping</strong> (saving the best checkpoint). In our run the score dipped on epoch 3 before rising to 86.0% on epoch 5 — saving the best checkpoint protected our 81.2% model through the dip, and on longer runs where overfitting pulls validation down at the end it prevents you losing your peak model.</p>
+<pre class="out">epoch 1  validation 70.6 %  (saved)
+epoch 2  validation 81.2 %  (saved)
 epoch 3  validation 79.0 %
-epoch 4  validation 85.2 %
-epoch 5  validation 86.0 %</pre>
+epoch 4  validation 85.2 %  (saved)
+epoch 5  validation 86.0 %  (saved)</pre>
 
-<p>When you've finished, run the <strong>CHECK</strong> cell. It loads your saved model and marks it on the validation faces. Then mark the test faces once, as in Route A.</p>
+<p>When you've finished, run the <strong>CHECK</strong> cell. It loads your saved model and marks it on the validation faces. Then run the final Route B test cell right below it <strong>once</strong> to mark the test faces.</p>
 <details>
-<summary>Hint for steps 1 and 2: the loader, model, loss and optimiser</summary>
+<summary>Hint for steps 1 to 3: the loader, model, loss, optimiser and best_val</summary>
 <div>
 <p>You need a <code>DataLoader</code> of <code>train_part</code> with <code>batch_size=64</code> and <code>shuffle=True</code>, then a MoodNet, a loss function and an optimiser, as in Session 8.</p>
 <details>
@@ -237,10 +238,10 @@ epoch 5  validation 86.0 %</pre>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> A system that spots plant diseases from photos scores 96% on its test set. When farmers use it with their own photos, it does much worse. Suggest <strong>two</strong> reasons why. <span class="marks">2 points</span></p>
-<p><strong>2.</strong> Explain the difference between machine learning and deep learning. <span class="marks">2 points</span></p>
-<p><strong>3.</strong> Explain why a model's settings are chosen using a validation set rather than the test set. <span class="marks">2 points</span></p>
-<p><strong>4.</strong> A heating system learns to save energy. It changes the settings and gets a score based on energy used and how comfortable people say they are. Which kind of learning is this? Explain why it suits the task. <span class="marks">3 points</span></p>
+<p><strong>1.</strong> A system that spots plant diseases from photos scores 96% on its test set. When farmers use it with their own photos, it does much worse. Suggest <strong>two</strong> reasons why. <span class="marks">2 marks</span></p>
+<p><strong>2.</strong> Explain the difference between machine learning and deep learning, and give <strong>one</strong> reason for using deep learning on image tasks. <span class="marks">3 marks</span></p>
+<p><strong>3.</strong> Explain why a model's settings are chosen using a validation set rather than the test set. <span class="marks">2 marks</span></p>
+<p><strong>4.</strong> A heating system learns to save energy. It changes the settings and gets a score based on energy used and how comfortable people say they are. Which kind of learning is this? Explain why it suits the task. <span class="marks">3 marks</span></p>
 </div>
 <details>
 <summary>What a full answer includes</summary>
@@ -249,12 +250,12 @@ epoch 5  validation 86.0 %</pre>
 <ul>
 <li>the farmers' photos are different from the training photos (lighting, angle, background, quality)</li>
 <li>the training photos didn't cover the conditions or plants found on real farms</li>
-<li>the model has overfitted to details of its training photos</li>
+<li>the model has overfitted to details of its training photos and fails to generalise</li>
 <li>the test photos came from the same place as the training photos, so the test didn't show the problem</li>
 </ul>
-<p><strong>2</strong> Machine learning: systems that learn from data instead of following rules a person wrote. Deep learning: a kind of machine learning that uses neural networks with many hidden layers.</p>
-<p><strong>3</strong> If settings are chosen because they score well on the test set, the settings have been tuned to those particular examples, so the test set is no longer unseen data. The final test score would then overestimate how well the model works on new data. Choosing on a validation set keeps the test set as a fair, unseen check.</p>
-<p><strong>4</strong> Reinforcement learning: the system takes actions and gets a reward (the score), not right answers. It suits the task because nobody knows the best setting for every situation, so it has to learn by trying, and it can keep adjusting as the weather and the building's use change.</p>
+<p><strong>2</strong> Machine learning: systems that learn from data instead of following rules a person wrote. Deep learning: a kind of machine learning that uses neural networks with many hidden layers. Reason for using deep learning on images: it automatically learns complex patterns and features directly from raw pixels without a person having to hand-design rules or features.</p>
+<p><strong>3</strong> If settings are chosen because they score well on the test set, the settings have been tuned to those particular examples, so the test set is no longer unseen data. The final test score would then overestimate how well the model generalises to new data. Choosing on a validation set keeps the test set as a fair, unseen check.</p>
+<p><strong>4</strong> Reinforcement learning: the heating system acts as an <strong>agent</strong> interacting with its <strong>environment</strong> (the building), choosing <strong>actions</strong> (changing settings) and receiving a <strong>reward</strong> or penalty (the score) rather than labelled right answers, to learn a <strong>policy</strong> that maximises long-term reward. It suits the task because nobody knows the best setting for every state/situation in advance, so it has to learn by trial and error and keep adapting as weather and occupancy change.</p>
 </div>
 </details>
   <div class="prevnext"><a class="pn prev" href="session10.html"><small>Back</small>Catch It Out</a><a class="pn next" href="glossary.html"><small>Next</small>Glossary</a></div>

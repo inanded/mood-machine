@@ -8,20 +8,19 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="glossary">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html" class="here">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html" class="here" aria-current="page">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
-  <div class="kicker">Key terms for topic 18.1</div>
+  <div class="kicker">Key terms for Topic 18.1</div>
   <h1>Glossary</h1>
   <p class="lede">The words you need for this unit, in the order you meet them.</p>
-  
 </div></div>
 <div class="page no-toc p-glossary">
-  
-  <main><table>
+  <main id="main"><table>
 <thead>
 <tr>
 <th>Term</th>
@@ -35,11 +34,11 @@
 </tr>
 <tr>
 <td>Machine learning (ML)</td>
-<td>AI that improves at a task by learning from data instead of following hand-written rules.</td>
+<td>AI that improves at a task by learning patterns from data instead of following hand-written rules.</td>
 </tr>
 <tr>
-<td>Deep learning</td>
-<td>Machine learning using artificial neural networks with many hidden layers.</td>
+<td>Label</td>
+<td>The right answer attached to a training or test example (such as the mood of a face).</td>
 </tr>
 <tr>
 <td>Supervised learning</td>
@@ -51,23 +50,35 @@
 </tr>
 <tr>
 <td>Regression</td>
-<td>Supervised learning that predicts a number, such as a bounce height.</td>
+<td>Supervised learning that predicts a continuous number, such as a bounce height.</td>
 </tr>
 <tr>
 <td>Unsupervised learning</td>
-<td>Learning from unlabelled data by finding structure, such as clusters.</td>
+<td>Learning from unlabelled data by finding structure or groups (clustering) by itself.</td>
 </tr>
 <tr>
 <td>Reinforcement learning</td>
 <td>An agent learns a policy by taking actions in an environment and receiving rewards or penalties.</td>
 </tr>
 <tr>
-<td>Agent, environment, reward, policy</td>
-<td>In reinforcement learning: the learner, the world it acts in, the feedback score, and its strategy for choosing actions.</td>
+<td>Agent, environment, state, action, reward, policy</td>
+<td>In reinforcement learning: the learner, the world it acts in, the current situation, a move it can choose, the feedback score (or penalty), and its strategy for choosing actions.</td>
+</tr>
+<tr>
+<td>Deep learning</td>
+<td>Machine learning using artificial neural networks with many hidden layers.</td>
+</tr>
+<tr>
+<td>Tensor</td>
+<td>A grid of numbers with any number of dimensions (Session 2).</td>
 </tr>
 <tr>
 <td>Artificial neural network</td>
-<td>Layers of connected nodes (neurons): an input layer, one or more hidden layers and an output layer.</td>
+<td>Layers of connected nodes (neurons): an input layer, one or more hidden layers and an output layer (Session 3).</td>
+</tr>
+<tr>
+<td>Hidden layer</td>
+<td>A layer of neurons between the input layer and the output layer that transforms the data into useful patterns.</td>
 </tr>
 <tr>
 <td>Neuron / node</td>
@@ -83,47 +94,27 @@
 </tr>
 <tr>
 <td>Activation function</td>
-<td>A function applied to a neuron's total, such as ReLU. It lets networks model relationships that are not straight lines.</td>
+<td>A non-linear function applied to a neuron's total, such as ReLU. It lets networks model relationships that are not straight lines.</td>
 </tr>
 <tr>
 <td>ReLU</td>
-<td>Rectified linear unit: outputs the total if it is positive, otherwise 0. The bend at 0 is what lets a network learn patterns that aren't straight lines.</td>
+<td>Rectified linear unit: outputs the total if it is positive, otherwise 0. The bend at 0 is what lets a network learn non-linear patterns.</td>
 </tr>
 <tr>
-<td>Tensor</td>
-<td>A grid of numbers with any number of dimensions.</td>
-</tr>
-<tr>
-<td>Seed</td>
-<td>The starting number for a random number generator. The same seed always gives the same "random" numbers, so results can be repeated.</td>
-</tr>
-<tr>
-<td>Dataset</td>
-<td>A numbered collection of examples, each a pair of input and right answer.</td>
-</tr>
-<tr>
-<td>Forward pass</td>
-<td>Sending inputs through the network, layer by layer, to get its output.</td>
+<td>Parameter</td>
+<td>Any adjustable number a model learns during training — its weights and biases (Session 4).</td>
 </tr>
 <tr>
 <td>Loss function</td>
-<td>A single number measuring how wrong the model's outputs are.</td>
+<td>A formula that compares a model's predictions with the right answers and outputs a single number (the loss) measuring how wrong the model is.</td>
 </tr>
 <tr>
 <td>Mean squared error (MSE)</td>
-<td>The mean of the squared differences between predictions and actual values.</td>
-</tr>
-<tr>
-<td>Softmax</td>
-<td>Turns a list of scores into chances that are all positive and add up to 1.</td>
-</tr>
-<tr>
-<td>Cross-entropy loss</td>
-<td>The loss used for classification: −log of the chance given to the right class. Close to 0 when the model is sure and right, large when it is sure and wrong.</td>
+<td>A regression loss function: the mean of the squared differences between predictions and actual values.</td>
 </tr>
 <tr>
 <td>Gradient</td>
-<td>How much the loss changes when a parameter changes, and in which direction.</td>
+<td>How much the loss changes when a parameter changes, and in which direction (Session 5).</td>
 </tr>
 <tr>
 <td>Gradient descent</td>
@@ -131,47 +122,75 @@
 </tr>
 <tr>
 <td>Learning rate</td>
-<td>The size of each gradient descent step.</td>
+<td>A multiplier that scales how big each gradient descent step is (step = learning rate × gradient).</td>
 </tr>
 <tr>
-<td>Optimiser</td>
-<td>The code that changes the weights using their gradients, such as plain gradient descent (SGD) or Adam.</td>
+<td>Extrapolation</td>
+<td>Predicting for inputs outside the range of the training data, where the model has no evidence.</td>
 </tr>
 <tr>
-<td>Adam</td>
-<td>An optimiser that builds up speed in directions the gradients keep pointing, and gives every weight its own step size.</td>
+<td>Seed</td>
+<td>The starting number for a random number generator. The same seed always gives the same "random" numbers, so results can be repeated (Session 6).</td>
 </tr>
 <tr>
-<td>Back propagation</td>
-<td>Working backwards from the loss through the network with the chain rule to find the gradient for every weight, so the weights can be adjusted to reduce the error.</td>
-</tr>
-<tr>
-<td>Chain rule</td>
-<td>The rule for differentiating a function of a function: multiply the rates of change along the path.</td>
-</tr>
-<tr>
-<td>Epoch</td>
-<td>One complete pass through the training data.</td>
+<td>Dataset</td>
+<td>A numbered collection of examples (in supervised learning, each example is a pair of input and label).</td>
 </tr>
 <tr>
 <td>Batch</td>
 <td>A group of examples processed together in one training step.</td>
 </tr>
 <tr>
-<td>Training set / test set</td>
-<td>Data the model learns from / data held back to check it works on examples it has not seen.</td>
+<td>Epoch</td>
+<td>One complete pass through all of the training data.</td>
+</tr>
+<tr>
+<td>Forward pass</td>
+<td>Sending inputs through the network, layer by layer, to get its output (Session 7).</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>Turns a list of scores into chances (probabilities) that are all positive and add up to 1.</td>
+</tr>
+<tr>
+<td>Cross-entropy loss</td>
+<td>The loss function used for classification: −ln (natural log) of the probability given to the right class. Close to 0 when sure and right, large when sure and wrong (Session 8).</td>
+</tr>
+<tr>
+<td>Optimiser</td>
+<td>The algorithm that updates a model's parameters using their gradients, such as plain gradient descent (SGD) or Adam.</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td>An optimiser that builds up speed in directions the gradients keep pointing, and gives every parameter its own step size.</td>
+</tr>
+<tr>
+<td>Back propagation</td>
+<td>Working backwards from the loss through the network with the chain rule to find the gradient for every weight and bias, so they can be adjusted to reduce the error (Session 9).</td>
+</tr>
+<tr>
+<td>Chain rule</td>
+<td>The rule for differentiating a function of a function: multiply the rates of change along the path.</td>
+</tr>
+<tr>
+<td>Dead neuron</td>
+<td>A ReLU neuron whose total is 0 or negative for every input, so its output and gradients stay 0 and it stops learning.</td>
+</tr>
+<tr>
+<td>Training / validation / test sets</td>
+<td>Three separate piles of data: the training set changes the weights, the validation set compares settings (hyperparameters), and the test set judges the final model once on unseen data (Session 11).</td>
 </tr>
 <tr>
 <td>Overfitting</td>
-<td>Fitting the training data so closely that performance on new data gets worse.</td>
+<td>Memorising details of the training data so closely that the model fails to generalise to new data (training score keeps rising while validation score stalls or falls).</td>
+</tr>
+<tr>
+<td>Early stopping</td>
+<td>Monitoring validation performance after each epoch and keeping the best checkpoint (or stopping when validation stops improving) to prevent overfitting.</td>
 </tr>
 <tr>
 <td>Confusion matrix</td>
-<td>A table of real classes against predicted classes, showing which mistakes a model makes.</td>
-</tr>
-<tr>
-<td>Extrapolation</td>
-<td>Predicting for inputs outside the range of the training data.</td>
+<td>A table of real classes against predicted classes, showing which mistakes a model makes (Olympiad extension).</td>
 </tr>
 </tbody>
 </table>

@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session1">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html" class="here">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" class="here" aria-current="page" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 1</div>
@@ -21,13 +22,14 @@
 </div></div>
 <div class="page with-toc p-session1">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#rules-or-examples">Rules or Examples?</a></li><li><a href="#a-picture-is-just-numbers">A Picture Is Just Numbers</a></li><li><a href="#three-ways-a-machine-can-learn">Three Ways a Machine Can Learn</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main><div class="video"><video controls preload="metadata" playsinline poster="videos/s1_0.jpg" src="videos/s1_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+  <main id="main"><div class="video"><video controls preload="metadata" playsinline poster="videos/s1_0.jpg" src="videos/s1_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video with built-in captions.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
 <li>explain why the Mood Machine learns from examples instead of following rules</li>
 <li>explain how a computer sees a colour picture as numbers</li>
-<li>say whether a task uses supervised, unsupervised or reinforcement learning</li>
+<li>say whether a task uses supervised, unsupervised or reinforcement learning, and why each is used</li>
+<li>explain what deep learning is and why it suits tasks like reading images</li>
 </ul>
 <h2 id="rules-or-examples">Rules or Examples?</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s1_1.jpg" src="videos/s1_1.mp4"></video></div>
@@ -57,7 +59,7 @@
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s1_2.jpg" src="videos/s1_2.mp4"></video></div>
 
 <p>To you, a picture is a face. To a computer, it's a grid of tiny squares called <strong>pixels</strong>. Every face in this project is 32 pixels wide and 32 pixels tall: 1,024 pixels.</p>
-<p>Each pixel's colour is a mix of three amounts of light: <strong>red</strong>, <strong>green</strong> and <strong>blue</strong>. Each amount is a number from 0 (none) to 1 (full).</p>
+<p>Each pixel's colour is a mix of three amounts of light: <strong>red</strong>, <strong>green</strong> and <strong>blue</strong>. Each amount is a number from 0 (none) to 1 (full). (Image files store whole numbers from 0 to 255; we scale them to 0 to 1 for the maths, as you'll see in Session 6.)</p>
 <table>
 <thead>
 <tr>
@@ -93,7 +95,7 @@
 <td>0</td>
 </tr>
 <tr>
-<td>Pink, like the face below</td>
+<td>Pink, like the Happy face above</td>
 <td>0.93</td>
 <td>0.58</td>
 <td>0.77</td>
@@ -103,7 +105,7 @@
 <p>So a colour picture is <strong>three grids</strong> of numbers, one for each colour. These are called <strong>colour channels</strong>.</p>
 <div class="box key">
 <p><span class="lbl">Key idea</span></p>
-<p>One face = 32 x 32 pixels x 3 colours = <strong>3,072 numbers</strong>. When the Mood Machine "looks at" a face, it does maths on 3,072 numbers. It never sees eyes or a mouth: only numbers in positions.</p>
+<p>One face = 32 × 32 pixels × 3 colours = <strong>3,072 numbers</strong>. When the Mood Machine "looks at" a face, it does maths on 3,072 numbers. It never sees eyes or a mouth: only numbers in positions.</p>
 </div>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
@@ -118,7 +120,7 @@
 <div>
 <ol>
 <li>0.5, 0.5, 0.5.</li>
-<li>100 x 50 x 3 = 15,000.</li>
+<li>100 × 50 × 3 = 15,000.</li>
 <li>Potentially almost all of them, because every number now describes a different spot on the face. This is one reason the Mood Machine finds some faces hard, as you'll see in Session 10.</li>
 </ol>
 </div>
@@ -143,12 +145,12 @@
 </tr>
 <tr>
 <td><strong>Unsupervised</strong></td>
-<td>No answers at all. The system finds patterns or groups by itself</td>
+<td>No answers at all. The system finds patterns or groups (clustering) by itself — useful when labels do not exist</td>
 <td>Sorting shoppers into groups that buy similar things</td>
 </tr>
 <tr>
 <td><strong>Reinforcement</strong></td>
-<td>No answers, but a score after each action</td>
+<td>No step-by-step answers, only a score after actions — useful for sequential decisions where rewards arrive later</td>
 <td>A program learning a game by playing it over and over</td>
 </tr>
 </tbody>
@@ -167,19 +169,21 @@
 
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> Explain the difference between normal programming and machine learning. Use the Mood Machine as your example. <span class="marks">2 points</span></p>
-<p><strong>2.</strong> A robot learns to walk by trying movements. It gets a point each time it moves forward without falling. Which kind of learning is this? Explain how you know. <span class="marks">2 points</span></p>
-<p><strong>3.</strong> A shop wants to sort its customers into groups with similar buying habits, without deciding the groups in advance. Which kind of learning should it use? Explain why. <span class="marks">2 points</span></p>
+<p><strong>1.</strong> Explain the difference between normal programming and machine learning. Use the Mood Machine as your example. <span class="marks">2 marks</span></p>
+<p><strong>2.</strong> A robot learns to walk by trying movements. It gets a point each time it moves forward without falling. Which kind of learning is this? Explain how you know. <span class="marks">2 marks</span></p>
+<p><strong>3.</strong> A shop wants to sort its customers into groups with similar buying habits, without deciding the groups in advance. Which kind of learning should it use? Explain why. <span class="marks">2 marks</span></p>
+<p><strong>4.</strong> What is deep learning, and give one reason for using it on tasks such as reading images? <span class="marks">2 marks</span></p>
 </div>
 <details>
 <summary>What a full answer includes</summary>
 <div>
 <p><strong>1</strong> In normal programming a person writes the rules, such as "if the mouth curves up, say Happy". In machine learning the computer works out its own rules from lots of labelled examples, such as thousands of faces with their moods.</p>
-<p><strong>2</strong> Reinforcement learning. The robot isn't given right answers. It takes actions and gets a reward (a point) for good ones.</p>
-<p><strong>3</strong> Unsupervised learning. There are no labels and the groups aren't known in advance, so the system has to find the groups itself.</p>
+<p><strong>2</strong> Reinforcement learning. The robot (agent) isn't given right answers; it takes actions in its environment and gets a reward (a point) for good ones.</p>
+<p><strong>3</strong> Unsupervised learning (clustering). There are no labels and the groups aren't known in advance, so the system has to find the groups itself.</p>
+<p><strong>4</strong> Deep learning is machine learning using neural networks with many hidden layers. It is used for unstructured, complex data like images, sound or text because it learns its own features automatically instead of needing hand-written rules.</p>
 </div>
 </details>
-  <div class="prevnext"><a class="pn prev" href="setup.html"><small>Back</small>Getting Started with Jupyter</a><a class="pn next" href="session2.html"><small>Next</small>Set Up and Tensors</a></div>
+  <div class="prevnext"><a class="pn prev" href="index.html"><small>Back</small>The Mood Machine</a><a class="pn next" href="session2.html"><small>Next</small>Set Up and Tensors</a></div>
   </main>
 </div>
 <footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>

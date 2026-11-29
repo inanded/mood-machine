@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session2">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html" class="here">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" class="here" aria-current="page" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 2</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session2">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#set-up-jupyter">Set Up Jupyter</a></li><li><a href="#making-tensors">Making Tensors</a></li><li><a href="#paint-a-tiny-picture">Paint a Tiny Picture</a></li><li><a href="#maths-on-tensors-and-batches">Maths on Tensors and Batches</a></li><li><a href="#meet-the-faces-and-find-the-biggest-score">Meet the Faces and Find the Biggest Score</a></li><li><a href="#exit-check">Exit Check</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session2-starter.ipynb" download>session2-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session2-starter.ipynb" download>session2-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s2_0.jpg" src="videos/s2_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s2_0.jpg" src="videos/s2_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -42,7 +43,7 @@
 </ol>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Click the first cell and press <strong>Shift + Enter</strong>. It should print a PyTorch version starting with 2.</p>
+<p>Click the first cell and press <strong>Shift + Enter</strong>. It should print a PyTorch version of 2.6 or higher.</p>
 </div>
 <h2 id="making-tensors">Making Tensors</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_2.jpg" src="videos/s2_2.mp4"></video></div>
@@ -80,6 +81,7 @@
 </tr>
 </tbody>
 </table>
+<p>PyTorch prints a shape like <code>(3)</code> as <code>torch.Size([3])</code>.</p>
 <p>Every tensor carries three facts you'll check again and again:</p>
 <ul>
 <li><strong>shape</strong>: how many numbers in each direction</li>
@@ -110,12 +112,18 @@
 <p>To draw a picture, its colour needs to be the <strong>last</strong> dimension, not the first. <code>picture.permute(1, 2, 0)</code> reorders the shape from <code>(3, 4, 4)</code> to <code>(4, 4, 3)</code>.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 2</strong>. In the CHANGE ONE THING cell, predict which part of the picture will change, then try changing each number in the painting line. In the YOUR TURN cell, make the bottom row white.</p>
+<p>Run <strong>section 2</strong>. In the CHANGE ONE THING cell (which starts from a fresh copy of <code>picture</code> each time), predict which part of the picture will change, then try changing each number in the painting line. In the YOUR TURN cell, make the bottom row white.</p>
 </div>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
-<p>What would <code>picture[2, 1, 3] = 1.0</code> change? Say which colour, which row and which column, then try it.</p>
+<p>Starting from the original <code>picture</code> (before the CHANGE ONE THING line), what would <code>picture[2, 1, 3] = 1.0</code> change? Say which colour, which row and which column, then try it on a fresh copy.</p>
 </div>
+<details>
+<summary>Answer</summary>
+<div>
+<p>Channel 2 is <strong>blue</strong>, row 1 is the <strong>second row down</strong>, and column 3 is the <strong>rightmost column</strong> (counting from 0). Because red is already 1.0 across the whole picture, adding blue turns that single pixel <strong>magenta</strong>.</p>
+</div>
+</details>
 <h2 id="maths-on-tensors-and-batches">Maths on Tensors and Batches</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_4.jpg" src="videos/s2_4.mp4"></video></div>
 
@@ -159,7 +167,7 @@
 </details>
 <div class="box stretch">
 <p><span class="lbl">Stretch</span></p>
-<p>Paint an 8 x 8 smiley face into a tensor: yellow background, two dark eyes and a dark mouth. Draw it with <code>plt.imshow(picture.permute(1, 2, 0))</code>. How many numbers does your face use?</p>
+<p>Paint an 8 × 8 smiley face into a new tensor called <code>smiley</code>: yellow background, two dark eyes and a dark mouth. Draw it with <code>plt.imshow(smiley.permute(1, 2, 0))</code>. How many numbers does your face use?</p>
 </div>
   <div class="prevnext"><a class="pn prev" href="session1.html"><small>Back</small>Can a Computer Read a Face?</a><a class="pn next" href="session3.html"><small>Next</small>Inside a Neuron</a></div>
   </main>

@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session3">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html" class="here">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" class="here" aria-current="page" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 3</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session3">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#the-shape-of-a-neural-network">The Shape of a Neural Network</a></li><li><a href="#what-one-neuron-does">What One Neuron Does</a></li><li><a href="#the-bias">The Bias</a></li><li><a href="#relu">ReLU</a></li><li><a href="#a-layer-of-neurons">A Layer of Neurons</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session3-starter.ipynb" download>session3-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session3-starter.ipynb" download>session3-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s3_0.jpg" src="videos/s3_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s3_0.jpg" src="videos/s3_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -49,7 +50,7 @@
 <ol>
 <li><strong>Multiply</strong> each input by the weight on its connection.</li>
 <li><strong>Add</strong> them all up, then add the neuron's <strong>bias</strong>.</li>
-<li>Put the total through the <strong>activation function</strong>. Ours is <strong>ReLU</strong>.</li>
+<li>Put the total through the <strong>activation function</strong>. Ours is <strong>ReLU</strong>. (Hidden neurons use ReLU; the final 10 output neurons skip it so mood scores can be negative.)</li>
 </ol>
 <p>Here's a neuron with two inputs, worked through:</p>
 <table>
@@ -63,7 +64,7 @@
 <tbody>
 <tr>
 <td>Multiply</td>
-<td>0.4 x 0.5 and −0.6 x 0.8</td>
+<td>0.4 × 0.5 and −0.6 × 0.8</td>
 <td>0.20 and −0.48</td>
 </tr>
 <tr>
@@ -88,7 +89,7 @@
 
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Before you run the neuron cell, type your PREDICT guess: will it switch on? Run it and check the notebook gives the same answer as the calculator. Then, in the CHANGE ONE THING cell, change one weight. Predict whether the output goes up or down before you run it.</p>
+<p>Run the top imports cell, then go to <strong>section 1</strong>. Before you run the neuron cell, type your PREDICT guess: will it switch on? Run it and check the notebook gives the same answer as the calculator. Then, in the CHANGE ONE THING cell, change one weight. Predict whether the output goes up or down before you run it.</p>
 </div>
 <h2 id="the-bias">The Bias</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_3.jpg" src="videos/s3_3.mp4"></video></div>
@@ -102,14 +103,14 @@
 <p>Without a bias, a neuron whose inputs are all 0 would always output 0, whatever its weights. The bias lets it respond even then. Like the weights, every bias is learned during training.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 2</strong> to see the same inputs with three different biases. Then do the YOUR TURN cell: find the smallest bias that switches this neuron on.</p>
+<p>Run <strong>section 2</strong> to see the same inputs with three different biases. Then do the YOUR TURN cell: find the smallest bias (to 2 decimal places) that switches this neuron on.</p>
 </div>
 <h2 id="relu">ReLU</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_4.jpg" src="videos/s3_4.mp4"></video></div>
 
 <p><strong>ReLU</strong> stands for <strong>rectified linear unit</strong>. Its rule is simple:</p>
 <ul>
-<li>If the total is <strong>negative</strong>, the output is <strong>0</strong>. The neuron stays switched off.</li>
+<li>If the total is <strong>0 or negative</strong>, the output is <strong>0</strong>. The neuron stays switched off.</li>
 <li>If the total is <strong>positive</strong>, it passes <strong>straight through</strong> unchanged.</li>
 </ul>
 <figure style="max-width:480px"><img src="assets/img/s3_relu.png" alt="Graph of ReLU: flat at zero for negative totals, then a straight diagonal line for positive totals"><figcaption>ReLU: flat at 0 for negative totals, a straight diagonal for positive ones.</figcaption></figure>
@@ -118,7 +119,7 @@
 <p>ReLU puts a bend in the line. With thousands of neurons each bending at a different point, the network can build up complicated shapes, like the difference between a smile and a frown. This is what lets a deep network learn things a straight line never could.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 3</strong>, then do the FINISH THE LINE cell: replace <code>______</code> so the total goes through ReLU. Then run <strong>section 4</strong>. In section 4, compare "two layers, no ReLU" with "one combined layer". They give the same answer. Then look at the answer with ReLU in between.</p>
+<p>Run the first cell of <strong>section 3</strong>, then do the FINISH THE LINE cell: replace <code>______</code> so the total goes through ReLU. Then run <strong>section 4</strong>. In section 4, compare "two layers, no ReLU" with "one combined layer". They give the same answer. Then look at the answer with ReLU in between.</p>
 </div>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
@@ -144,17 +145,17 @@
 </code></pre></div>
 
 <p><code>@</code> is <strong>matrix multiplication</strong>. For each row of <code>W</code>, it multiplies by the inputs and adds up: steps 1 and 2 for every neuron at once. <code>b</code> holds one bias per neuron.</p>
-<p>In practice, <code>nn.Linear(inputs, neurons)</code> makes the weights and biases for you, starting them at small random numbers. Each layer has <strong>one weight for every connection</strong> and <strong>one bias for every neuron</strong>. <code>nn.Linear(2, 3)</code> has 2 x 3 = 6 weights and 3 biases.</p>
+<p>In practice, <code>nn.Linear(inputs, neurons)</code> makes the weights and biases for you, starting them at small random numbers. Each layer has <strong>one weight for every connection</strong> and <strong>one bias for every neuron</strong>. <code>nn.Linear(2, 3)</code> has 2 × 3 = 6 weights and 3 biases.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 5</strong>. In the last YOUR TURN cell, work out how many numbers <code>nn.Linear(3072, 256)</code> has, then check.</p>
+<p>Run the first cell of <strong>section 5</strong>. In the last YOUR TURN cell, work out how many numbers <code>nn.Linear(3072, 256)</code> has, then replace <code>...</code> to check.</p>
 </div>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> Describe the structure of an artificial neural network. <span class="marks">3 points</span></p>
-<p><strong>2.</strong> A neuron has inputs 1 and 2, weights 0.5 and −0.5, and a bias of 0.2. Work out its output after ReLU. <span class="marks">2 points</span></p>
-<p><strong>3.</strong> Explain why a neural network uses an activation function such as ReLU. <span class="marks">2 points</span></p>
+<p><strong>1.</strong> Describe the structure of an artificial neural network. <span class="marks">3 marks</span></p>
+<p><strong>2.</strong> A neuron has inputs 1 and 2, weights 0.5 and −0.5, and a bias of 0.2. Work out its output after ReLU. <span class="marks">2 marks</span></p>
+<p><strong>3.</strong> Explain why a neural network uses an activation function such as ReLU. <span class="marks">2 marks</span></p>
 </div>
 <details>
 <summary>What a full answer includes</summary>
@@ -167,7 +168,7 @@
 <li>each neuron adds up its weighted inputs and a bias, then applies an activation function</li>
 <li>the output layer gives the answer, for example one score per category</li>
 </ul>
-<p><strong>2</strong> 1 x 0.5 + 2 x (−0.5) + 0.2 = −0.3. ReLU turns a negative total into 0, so the output is <strong>0</strong>.</p>
+<p><strong>2</strong> 1 × 0.5 + 2 × (−0.5) + 0.2 = −0.3. ReLU turns a negative total into 0, so the output is <strong>0</strong>.</p>
 <p><strong>3</strong> Without it, every layer only multiplies and adds, so any number of layers behaves like one straight-line calculation. The activation function adds a bend, so the network can learn complicated, non-linear patterns.</p>
 </div>
 </details>

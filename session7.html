@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session7">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html" class="here">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" class="here" aria-current="page" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 7</div>
@@ -21,7 +22,7 @@
 </div></div>
 <div class="page with-toc p-session7">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#flatten-from-picture-to-list">Flatten: From Picture to List</a></li><li><a href="#the-layers">The Layers</a></li><li><a href="#counting-the-numbers-to-learn">Counting the Numbers to Learn</a></li><li><a href="#scores-chances-and-a-guess">Scores, Chances and a Guess</a></li><li><a href="#before-training">Before Training</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session7-starter.ipynb" download>session7-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session7-starter.ipynb" download>session7-starter.ipynb</a></div>
 
 <div class="video"><video controls preload="metadata" playsinline poster="videos/s7_0.jpg" src="videos/s7_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
@@ -39,7 +40,7 @@
 <h2 id="flatten-from-picture-to-list">Flatten: From Picture to List</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s7_1.jpg" src="videos/s7_1.mp4"></video></div>
 
-<p>A face is a <code>(3, 32, 32)</code> tensor: three grids. The neurons in a Linear layer expect one long list of inputs. <strong>Flatten</strong> unrolls the grids into a single row of 3 x 32 x 32 = <strong>3,072</strong> numbers: all of the red grid, then all of the green, then all of the blue.</p>
+<p>A face is a <code>(3, 32, 32)</code> tensor: three grids. The neurons in a Linear layer expect one long list of inputs. <strong>Flatten</strong> unrolls the grids into a single row of 3 × 32 × 32 = <strong>3,072</strong> numbers: all of the red grid, then all of the green, then all of the blue.</p>
 <p>For a batch, it unrolls each face separately: <code>(64, 3, 32, 32)</code> becomes <code>(64, 3072)</code>.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
@@ -111,7 +112,7 @@
 </tr>
 </tbody>
 </table>
-<p>There's no ReLU after the output layer: the scores can be any size, positive or negative. Two hidden layers make MoodNet a small <strong>deep</strong> network.</p>
+<p>There's no ReLU after the output layer: the scores can be any size, positive or negative. Two hidden layers make MoodNet a small <strong>deep</strong> network (specifically, a <strong>multi-layer perceptron</strong>, or <strong>MLP</strong>).</p>
 <p><code>torch.manual_seed(1)</code> before building it sets the seed for the random starting weights, so everyone in the class starts from the same MoodNet.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
@@ -120,17 +121,11 @@
 <h2 id="counting-the-numbers-to-learn">Counting the Numbers to Learn</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s7_3.jpg" src="videos/s7_3.mp4"></video></div>
 
-<p>Each Linear layer has <strong>one weight for every connection</strong> (inputs x neurons) and <strong>one bias for every neuron</strong>.</p>
+<p>Each Linear layer has <strong>one weight for every connection</strong> (inputs × neurons) and <strong>one bias for every neuron</strong>.</p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
 <p>Work out each layer before you run the YOUR TURN cell that checks. Then work out how many numbers <code>MoodNet(hidden=512)</code> has, and run the CHANGE ONE THING cell to check. Finally, finish the line that makes the first layer.</p>
 </div>
-<details>
-<summary>Check: MoodNet(hidden=512)</summary>
-<div>
-<p>3,072 × 512 + 512 = 1,573,376 for the first layer, 512 × 128 + 128 = 65,664 for the second, and 1,290 for the output: <strong>1,640,330</strong> in all. Doubling the first hidden layer nearly doubles the whole network, because almost every number is in that first layer.</p>
-</div>
-</details>
 <details>
 <summary>Check your working</summary>
 <div>
@@ -146,19 +141,19 @@
 <tbody>
 <tr>
 <td>hidden1</td>
-<td>3,072 x 256 = 786,432</td>
+<td>3,072 × 256 = 786,432</td>
 <td>256</td>
 <td>786,688</td>
 </tr>
 <tr>
 <td>hidden2</td>
-<td>256 x 128 = 32,768</td>
+<td>256 × 128 = 32,768</td>
 <td>128</td>
 <td>32,896</td>
 </tr>
 <tr>
 <td>output</td>
-<td>128 x 10 = 1,280</td>
+<td>128 × 10 = 1,280</td>
 <td>10</td>
 <td>1,290</td>
 </tr>
@@ -171,6 +166,12 @@
 </tbody>
 </table>
 <p>96% of them are in the first layer, because every one of the 3,072 inputs connects to every one of its 256 neurons.</p>
+</div>
+</details>
+<details>
+<summary>Check: MoodNet(hidden=512)</summary>
+<div>
+<p>3,072 × 512 + 512 = 1,573,376 for the first layer, 512 × 128 + 128 = 65,664 for the second, and 1,290 for the output: <strong>1,640,330</strong> in all. Doubling the first hidden layer nearly doubles the whole network, because almost every number is in that first layer.</p>
 </div>
 </details>
 <h2 id="scores-chances-and-a-guess">Scores, Chances and a Guess</h2>

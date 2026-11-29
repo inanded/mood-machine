@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="session4">
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html" class="here">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" class="here" aria-current="page" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 4</div>
@@ -21,9 +22,9 @@
 </div></div>
 <div class="page with-toc p-session4">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#plan-the-drop">Plan the Drop</a></li><li><a href="#collect">Collect</a></li><li><a href="#look-at-your-data">Look at Your Data</a></li><li><a href="#a-model-is-a-guess-with-knobs">A Model Is a Guess With Knobs</a></li><li><a href="#scoring-a-guess-the-loss">Scoring a Guess: The Loss</a></li><li><a href="#exit-check">Exit Check</a></li></ol></div></aside>
-  <main><div class="dl"><a href="downloads/session4-starter.ipynb" download>session4-starter.ipynb</a></div>
+  <main id="main"><div class="dl"><a href="downloads/session4-starter.ipynb" download>session4-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s4_0.jpg" src="videos/s4_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/s4_0.jpg" src="videos/s4_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
 
 <p><strong>By the end of today you can:</strong></p>
 <ul>
@@ -107,7 +108,7 @@
 
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Open <strong>session4-starter.ipynb</strong>. Type your drop heights and mean bounces into the first cell, then run the first two cells to plot them. If your class couldn't go outside, the backup data is already there: a tennis ball dropped onto concrete.</p>
+<p>Open <strong>session4-starter.ipynb</strong>. Type your drop heights and mean bounces into the first cell, then run the first two cells to plot them. If your class couldn't run the drop, the backup data is already there: a tennis ball dropped onto concrete.</p>
 </div>
 <figure style="max-width:520px"><img src="assets/img/s4_scatter.png" alt="Seven points rising in a nearly straight line: bounce height against drop height"><figcaption>The backup data.</figcaption></figure>
 
@@ -118,13 +119,17 @@
 <div class="hl"><pre><span></span><code>predicted bounce = w × drop height + b
 </code></pre></div>
 
-<p><code>w</code> and <code>b</code> are the model's <strong>weights</strong>: the numbers it can adjust.</p>
+<p><code>w</code> and <code>b</code> are the model's <strong>parameters</strong> (one weight <code>w</code> and one bias <code>b</code>, just like a single neuron from Session 3 without ReLU): the numbers it can adjust. (We sometimes informally call all learned parameters "weights".)</p>
 <ul>
 <li><code>w</code> sets how <strong>steep</strong> the line is.</li>
-<li><code>b</code> sets where the line <strong>starts</strong> when the drop height is 0.</li>
+<li><code>b</code> sets where the line <strong>starts</strong> when the drop height is 0. (In physics a 0 m drop bounces 0 m, though small measurement errors mean the best-fit line often has a tiny non-zero <code>b</code>.)</li>
 </ul>
 <p>Think of them as two knobs. Turn them and the line moves. <strong>Training</strong> means finding the knob settings that make the line fit the dots best. The Mood Machine is exactly the same idea, with 820,874 knobs instead of 2.</p>
 <p>When a model predicts a number like this, it's called <strong>regression</strong>.</p>
+<div class="box do">
+<p><span class="lbl">In your notebook</span></p>
+<p>Run <strong>section 1</strong> to see what the line <code>w = 0.5, b = 0.0</code> predicts for each drop height.</p>
+</div>
 <h2 id="scoring-a-guess-the-loss">Scoring a Guess: The Loss</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s4_4.jpg" src="videos/s4_4.mp4"></video></div>
 
@@ -172,15 +177,29 @@
 <p>The mean over all seven points is about 0.0148. A loss of 0 would mean the line passes through every dot. <strong>Training has one goal: make the loss as small as possible.</strong></p>
 <div class="box do">
 <p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>sections 1 and 2</strong>. In the YOUR TURN cell, try at least four guesses for <code>w</code> and <code>b</code>. Before you run it, predict which will give the smallest loss. The last cell draws your best guess with its errors as red lines.</p>
+<p>Run <strong>section 2</strong>. In the YOUR TURN cell, try at least four guesses for <code>w</code> and <code>b</code>. Before you run it, predict which will give the smallest loss. In the last cell, put in your best <code>w</code> and <code>b</code> to draw the line with its errors as red lines.</p>
 </div>
-<figure style="max-width:520px"><img src="assets/img/s4_guess.png" alt="The data with a guessed line and red lines showing each error"><figcaption>A guess with w = 0.58 and b = 0.02. The red lines are the errors.</figcaption></figure>
+<figure style="max-width:520px"><img src="assets/img/s4_guess.png" alt="The data with a guessed line for w = 0.5 and b = 0.0 and red vertical lines showing each error"><figcaption>A guess with w = 0.5 and b = 0.0 (matching the table above). The red lines are the errors.</figcaption></figure>
 
 <h2 id="exit-check">Exit Check</h2>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
-<p>Guessing <code>w</code> and <code>b</code> by hand is slow. How could the computer decide which way to turn each knob? Next session answers this.</p>
+<ol>
+<li>Name two sources of error in your ball-drop measurements.</li>
+<li>For the fourth backup point (drop = 1.25 m, measured bounce = 0.73 m), work out the prediction, error and squared error by hand for <code>w = 0.5, b = 0</code>.</li>
+<li>Guessing <code>w</code> and <code>b</code> by hand is slow. How could the computer decide which way to turn each knob? Next session answers this.</li>
+</ol>
 </div>
+<details>
+<summary>Answers</summary>
+<div>
+<ol>
+<li>Examples: parallax (reading the tape from above or below eye level), slight push on release instead of a clean drop, reaction timing at the peak of the bounce, or uneven floor surface.</li>
+<li>Prediction = 0.5 × 1.25 + 0 = <strong>0.625 m</strong>; error = 0.625 − 0.73 = <strong>−0.105 m</strong>; squared error = (−0.105)² = <strong>0.011025</strong> (about 0.0110).</li>
+<li>By measuring the slope (gradient) of the loss and stepping downhill — gradient descent, coming in Session 5.</li>
+</ol>
+</div>
+</details>
   <div class="prevnext"><a class="pn prev" href="session3.html"><small>Back</small>Inside a Neuron</a><a class="pn next" href="session5.html"><small>Next</small>Gradient Descent</a></div>
   </main>
 </div>

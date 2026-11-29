@@ -4,10 +4,11 @@ Each picture comes from a random seed, so the same number always gives
 the same face. Nothing is downloaded, and every picture belongs to
 whoever runs the code.
 """
-import math
 import random
 
 from PIL import Image, ImageDraw
+
+_RESAMPLE = getattr(Image, "Resampling", Image)
 
 CLASSES = ["Happy", "Sad", "Angry", "Surprised", "Sleepy",
            "Winking", "Laughing", "Worried", "Cool", "Neutral"]
@@ -45,9 +46,9 @@ def _features(name, rng, d, cx, cy, r):
         d.line([(x1, y_in), (x2, y_out)], fill=INK, width=w)
 
     def smile(depth):                               # depth > 0 smile, < 0 frown
-        top = my - abs(depth)
-        box = [cx - mw, top - abs(depth), cx + mw, top + abs(depth)]
         if depth > 0:
+            top = my - depth
+            box = [cx - mw, top - depth, cx + mw, top + depth]
             d.arc(box, 20, 160, fill=INK, width=w)
         else:
             box = [cx - mw, my - abs(depth) * 0.2, cx + mw, my + abs(depth) * 1.8]
@@ -113,6 +114,8 @@ def make_face(index, label=None):
     rng = random.Random(index)
     if label is None:
         label = index % len(CLASSES)
+    elif not isinstance(label, int) or isinstance(label, bool) or not (0 <= label < len(CLASSES)):
+        raise ValueError(f"label must be an integer from 0 to {len(CLASSES) - 1}, got {label!r}")
     name = CLASSES[label]
 
     if rng.random() < 0.3:
@@ -134,10 +137,10 @@ def make_face(index, label=None):
     _features(name, rng, d, cx, cy, r)
 
     # tilt, shrink and move the face a little
-    face = face.rotate(rng.uniform(-10, 10), resample=Image.BICUBIC)
+    face = face.rotate(rng.uniform(-10, 10), resample=_RESAMPLE.BICUBIC)
     s = rng.uniform(0.85, 1.0)
-    face = face.resize((int(BIG * s), int(BIG * s)), Image.BICUBIC)
+    face = face.resize((int(BIG * s), int(BIG * s)), _RESAMPLE.BICUBIC)
     canvas = Image.new("RGB", (BIG, BIG), bg)
     off = (BIG - face.size[0]) // 2
     canvas.paste(face, (off + rng.randint(-4, 4), off + rng.randint(-4, 4)), face)
-    return canvas.resize((SIZE, SIZE), Image.LANCZOS), label
+    return canvas.resize((SIZE, SIZE), _RESAMPLE.LANCZOS), label
