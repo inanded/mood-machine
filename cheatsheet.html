@@ -17,12 +17,823 @@
 <div class="hero"><div class="hero-in">
   <div class="kicker">Reference</div>
   <h1>PyTorch Cheat Sheet</h1>
-  <p class="lede">Every PyTorch pattern you use in the Mood Machine, in one place. Keep this page open when you write code yourself. Under each block, open "In plain English" for the same code as numbered steps.</p>
+  <p class="lede">Every function and PyTorch pattern you use in the Mood Machine, in one place. Start with the session you're on: each table explains its new functions in plain English. Keep this page open when you write code yourself. Under each block, open "In plain English" for the same code as numbered steps.</p>
   <div class="pills"><span class="pill">Sessions 2 to 11</span></div>
 </div></div>
 <div class="page with-toc p-cheatsheet">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#tensors">Tensors</a></li><li><a href="#values-that-learn">Values That Learn</a></li><li><a href="#the-training-loop-a-simple-line-session-5">The Training Loop: A Simple Line (Session 5)</a></li><li><a href="#building-a-network-session-7">Building a Network (Session 7)</a></li><li><a href="#loss-optimiser-and-batches">Loss, Optimiser and Batches</a></li><li><a href="#the-training-loop-batches-sessions-8-and-11">The Training Loop: Batches (Sessions 8 and 11)</a></li><li><a href="#marking-saving-and-loading">Marking, Saving and Loading</a></li><li><a href="#three-piles-of-data">Three Piles of Data</a></li><li><a href="#when-something-goes-wrong">When Something Goes Wrong</a></li></ol></div></aside>
-  <main id="main"><h2 id="tensors">Tensors</h2>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#every-function-session-by-session">Every Function, Session by Session</a></li><li><a href="#session-2-tensors-and-pictures">Session 2: Tensors and Pictures</a></li><li><a href="#session-3-inside-a-neuron">Session 3: Inside a Neuron</a></li><li><a href="#session-4-the-ball-drop">Session 4: The Ball Drop</a></li><li><a href="#session-5-gradient-descent">Session 5: Gradient Descent</a></li><li><a href="#session-6-data-and-batches">Session 6: Data and Batches</a></li><li><a href="#session-7-building-moodnet">Session 7: Building MoodNet</a></li><li><a href="#session-8-training">Session 8: Training</a></li><li><a href="#session-9-back-propagation">Session 9: Back Propagation</a></li><li><a href="#session-10-testing-the-mood-machine">Session 10: Testing the Mood Machine</a></li><li><a href="#session-11-validation">Session 11: Validation</a></li><li><a href="#olympiad-page-moodcnn">Olympiad Page: MoodCNN</a></li><li><a href="#double-agent-faces">Double Agent Faces</a></li><li><a href="#tensors">Tensors</a></li><li><a href="#values-that-learn">Values That Learn</a></li><li><a href="#the-training-loop-a-simple-line-session-5">The Training Loop: A Simple Line (Session 5)</a></li><li><a href="#building-a-network-session-7">Building a Network (Session 7)</a></li><li><a href="#loss-optimiser-and-batches">Loss, Optimiser and Batches</a></li><li><a href="#the-training-loop-batches-sessions-8-and-11">The Training Loop: Batches (Sessions 8 and 11)</a></li><li><a href="#marking-saving-and-loading">Marking, Saving and Loading</a></li><li><a href="#three-piles-of-data">Three Piles of Data</a></li><li><a href="#when-something-goes-wrong">When Something Goes Wrong</a></li></ol></div></aside>
+  <main id="main"><h2 id="every-function-session-by-session">Every Function, Session by Session</h2>
+<p>Each table lists the functions that are <strong>new</strong> in that session, in plain English, with a short example. Names in <em>italics</em> are functions the notebook makes for you, rather than ones from Python or PyTorch. If a name isn't in its session's table, look in an earlier one.</p>
+<h2 id="session-2-tensors-and-pictures">Session 2: Tensors and Pictures</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print(...)</code></td>
+<td>shows things on the screen; commas separate them</td>
+<td><code>print("shape:", x.shape)</code></td>
+</tr>
+<tr>
+<td><code>torch.tensor(list)</code></td>
+<td>turns a list of numbers into a tensor</td>
+<td><code>torch.tensor([2.1, -0.4])</code></td>
+</tr>
+<tr>
+<td><code>torch.zeros(sizes)</code></td>
+<td>a tensor of that shape, full of 0s</td>
+<td><code>torch.zeros(3, 4, 4)</code></td>
+</tr>
+<tr>
+<td><code>torch.rand(sizes)</code></td>
+<td>a tensor of that shape, full of random numbers from 0 to 1</td>
+<td><code>torch.rand(3, 4, 4)</code></td>
+</tr>
+<tr>
+<td><code>.shape</code></td>
+<td>the size of a tensor along each direction</td>
+<td><code>x.shape</code> gives <code>torch.Size([3, 4, 4])</code></td>
+</tr>
+<tr>
+<td><code>.dtype</code></td>
+<td>the kind of number stored, such as <code>float32</code> (decimals)</td>
+<td><code>x.dtype</code></td>
+</tr>
+<tr>
+<td><code>.device</code></td>
+<td>where the tensor is stored: <code>cpu</code> or a graphics card</td>
+<td><code>x.device</code></td>
+</tr>
+<tr>
+<td><code>.clone()</code></td>
+<td>a separate copy, so changing it leaves the original alone</td>
+<td><code>p = picture.clone()</code></td>
+</tr>
+<tr>
+<td><code>.permute(1, 2, 0)</code></td>
+<td>reorders the sizes; here colour moves from first to last, ready to draw</td>
+<td><code>picture.permute(1, 2, 0)</code></td>
+</tr>
+<tr>
+<td><code>.mean()</code></td>
+<td>the average of all the numbers</td>
+<td><code>picture.mean()</code></td>
+</tr>
+<tr>
+<td><code>.item()</code></td>
+<td>turns a one-number tensor into an ordinary number</td>
+<td><code>x.mean().item()</code></td>
+</tr>
+<tr>
+<td><code>round(number, places)</code></td>
+<td>rounds to that many decimal places</td>
+<td><code>round(0.4567, 2)</code> gives <code>0.46</code></td>
+</tr>
+<tr>
+<td><code>torch.stack([a, b])</code></td>
+<td>piles same-shaped tensors into one, adding a new first size</td>
+<td><code>torch.stack([pic1, pic2])</code></td>
+</tr>
+<tr>
+<td><code>.argmax()</code></td>
+<td>the <strong>position</strong> of the biggest number</td>
+<td><code>scores.argmax()</code></td>
+</tr>
+<tr>
+<td><code>make_face(seed)</code></td>
+<td>draws one emoji face; gives back the picture and its mood number</td>
+<td><code>face, mood = make_face(7)</code></td>
+</tr>
+<tr>
+<td><code>CLASSES</code></td>
+<td>the list of the 10 mood names; <code>CLASSES[0]</code> is the first</td>
+<td><code>CLASSES[mood]</code></td>
+</tr>
+<tr>
+<td><code>plt.imshow(picture)</code></td>
+<td>draws a picture</td>
+<td><code>plt.imshow(face)</code></td>
+</tr>
+<tr>
+<td><code>plt.axis("off")</code></td>
+<td>hides the numbers round the edge of a drawing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>plt.show()</code></td>
+<td>displays the drawing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>plt.subplots(rows, cols)</code></td>
+<td>makes a grid of small drawing spaces</td>
+<td><code>fig, axes = plt.subplots(2, 5)</code></td>
+</tr>
+<tr>
+<td><code>enumerate(things)</code></td>
+<td>goes through things while counting 0, 1, 2, ...</td>
+<td><code>for i, ax in enumerate(axes.flat):</code></td>
+</tr>
+<tr>
+<td><code>ax.set_title(text)</code></td>
+<td>puts a title on one drawing space</td>
+<td><code>ax.set_title("Happy")</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-3-inside-a-neuron">Session 3: Inside a Neuron</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.sum()</code></td>
+<td>adds up all the numbers</td>
+<td><code>(w * x).sum()</code></td>
+</tr>
+<tr>
+<td><code>.tolist()</code></td>
+<td>turns a tensor into an ordinary Python list</td>
+<td><code>x.tolist()</code></td>
+</tr>
+<tr>
+<td><code>torch.relu(x)</code></td>
+<td>keeps positive numbers, turns negatives into 0</td>
+<td><code>torch.relu(torch.tensor(-0.2))</code> gives <code>0</code></td>
+</tr>
+<tr>
+<td><code>torch.linspace(start, end, n)</code></td>
+<td><code>n</code> evenly spaced numbers from start to end</td>
+<td><code>torch.linspace(-3, 3, 61)</code></td>
+</tr>
+<tr>
+<td><code>plt.plot(xs, ys)</code></td>
+<td>draws a line through the points</td>
+<td><code>plt.plot(totals, outputs)</code></td>
+</tr>
+<tr>
+<td><code>plt.xlabel(text)</code>, <code>plt.ylabel(text)</code></td>
+<td>labels the bottom and side of a graph</td>
+<td><code>plt.xlabel("drop height (m)")</code></td>
+</tr>
+<tr>
+<td><code>plt.grid()</code></td>
+<td>adds grid lines to a graph</td>
+<td><code>plt.grid(alpha=0.3)</code></td>
+</tr>
+<tr>
+<td><code>torch.manual_seed(n)</code></td>
+<td>fixes the random numbers so everyone gets the same ones</td>
+<td><code>torch.manual_seed(0)</code></td>
+</tr>
+<tr>
+<td><code>nn.Linear(inputs, neurons)</code></td>
+<td>a layer of neurons; it makes its own weights and biases</td>
+<td><code>nn.Linear(2, 3)</code></td>
+</tr>
+<tr>
+<td><code>layer(x)</code></td>
+<td>runs inputs through a layer</td>
+<td><code>layer1(x)</code></td>
+</tr>
+<tr>
+<td><code>.weight</code>, <code>.bias</code></td>
+<td>the numbers stored inside a layer</td>
+<td><code>layer1.weight</code></td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>matrix multiplication: each row times the inputs, added up</td>
+<td><code>W @ x</code></td>
+</tr>
+<tr>
+<td><code>.numel()</code></td>
+<td>counts how many numbers are in a tensor</td>
+<td><code>layer.weight.numel()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-4-the-ball-drop">Session 4: The Ball Drop</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plt.scatter(xs, ys)</code></td>
+<td>draws one dot for each pair of numbers</td>
+<td><code>plt.scatter(x, y)</code></td>
+</tr>
+<tr>
+<td><code>def name(inputs):</code></td>
+<td>makes your own function; <code>return</code> sends the answer back</td>
+<td><code>def predict(w, b):</code></td>
+</tr>
+<tr>
+<td><em><code>predict(w, b)</code></em></td>
+<td>your line's prediction for every drop height: <code>w * x + b</code></td>
+<td><code>predict(0.5, 0.0)</code></td>
+</tr>
+<tr>
+<td><em><code>mse(w, b)</code></em></td>
+<td>the loss: the mean of the squared errors</td>
+<td><code>mse(0.5, 0.0)</code></td>
+</tr>
+<tr>
+<td><code>max(list)</code></td>
+<td>the biggest value</td>
+<td><code>max(drop)</code></td>
+</tr>
+<tr>
+<td><code>zip(a, b)</code></td>
+<td>goes through two lists side by side, in pairs</td>
+<td><code>for xi, yi in zip(x, y):</code></td>
+</tr>
+<tr>
+<td><code>plt.legend()</code></td>
+<td>shows a key for anything drawn with a <code>label=</code></td>
+<td><code>plt.plot(..., label="my guess")</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-5-gradient-descent">Session 5: Gradient Descent</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires_grad=True</code></td>
+<td>tells PyTorch to track a value so it can find its gradient</td>
+<td><code>torch.tensor(0.0, requires_grad=True)</code></td>
+</tr>
+<tr>
+<td><code>loss.backward()</code></td>
+<td>works backwards from the loss and finds every gradient</td>
+<td></td>
+</tr>
+<tr>
+<td><code>.grad</code></td>
+<td>where a value's gradient is stored after <code>backward()</code></td>
+<td><code>w.grad</code></td>
+</tr>
+<tr>
+<td><code>with torch.no_grad():</code></td>
+<td>changes values without PyTorch recording it</td>
+<td><code>w -= learning_rate * w.grad</code> inside it</td>
+</tr>
+<tr>
+<td><code>.zero_()</code></td>
+<td>wipes a stored gradient back to 0</td>
+<td><code>w.grad.zero_()</code></td>
+</tr>
+<tr>
+<td><code>range(n)</code></td>
+<td>counts 0, 1, 2, ... up to n - 1, for a <code>for</code> loop</td>
+<td><code>for step in range(1000):</code></td>
+</tr>
+<tr>
+<td><em><code>fit(learning_rate, steps, show_every)</code></em></td>
+<td>trains the line and prints progress; gives back <code>w</code> and <code>b</code></td>
+<td><code>fit(learning_rate=0.1)</code></td>
+</tr>
+<tr>
+<td><code>abs(x)</code></td>
+<td>the size of a number without its minus sign</td>
+<td><code>abs(-0.3)</code> gives <code>0.3</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-6-data-and-batches">Session 6: Data and Batches</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>random.Random(seed)</code></td>
+<td>a random number maker started from a seed</td>
+<td><code>random.Random(42)</code></td>
+</tr>
+<tr>
+<td><code>len(thing)</code></td>
+<td>how many items</td>
+<td><code>len(train_faces)</code></td>
+</tr>
+<tr>
+<td><code>.append(item)</code></td>
+<td>adds an item to the end of a list</td>
+<td><code>self.faces.append((picture, mood))</code></td>
+</tr>
+<tr>
+<td><code>class Name(Dataset):</code></td>
+<td>a recipe for a dataset; <code>__len__</code> counts it and <code>__getitem__</code> fetches one item</td>
+<td><code>class EmojiFaces(Dataset):</code></td>
+</tr>
+<tr>
+<td><em><code>EmojiFaces(how_many, first_seed, transform)</code></em></td>
+<td>makes a dataset of faces</td>
+<td><code>EmojiFaces(12000, first_seed=0)</code></td>
+</tr>
+<tr>
+<td><code>v2.Compose([...])</code></td>
+<td>chains picture steps into one</td>
+<td><code>get_ready = v2.Compose([...])</code></td>
+</tr>
+<tr>
+<td><code>v2.ToImage()</code></td>
+<td>turns a picture into a tensor</td>
+<td></td>
+</tr>
+<tr>
+<td><code>v2.ToDtype(torch.float32, scale=True)</code></td>
+<td>turns 0 to 255 into 0 to 1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>v2.Normalize(mean, std)</code></td>
+<td>turns 0 to 1 into -1 to 1</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>get_ready(picture)</code></em></td>
+<td>runs a face through all three steps above</td>
+<td><code>ready = get_ready(face)</code></td>
+</tr>
+<tr>
+<td><code>type(x)</code></td>
+<td>says what kind of thing <code>x</code> is</td>
+<td><code>type(face)</code></td>
+</tr>
+<tr>
+<td><code>.min()</code>, <code>.max()</code></td>
+<td>the smallest and biggest numbers</td>
+<td><code>ready.min()</code></td>
+</tr>
+<tr>
+<td><code>DataLoader(data, batch_size, shuffle)</code></td>
+<td>serves a dataset in batches; <code>shuffle=True</code> mixes the order each epoch</td>
+<td><code>DataLoader(train_faces, batch_size=64, shuffle=True)</code></td>
+</tr>
+<tr>
+<td><code>next(iter(loader))</code></td>
+<td>takes just the first batch</td>
+<td><code>faces, moods = next(iter(train_loader))</code></td>
+</tr>
+<tr>
+<td><code>.clamp(low, high)</code></td>
+<td>keeps every number between low and high</td>
+<td><code>x.clamp(0, 1)</code></td>
+</tr>
+<tr>
+<td><code>plt.figure(figsize=(w, h))</code></td>
+<td>starts a new drawing of that size, in inches</td>
+<td></td>
+</tr>
+<tr>
+<td><code>plt.subplot(rows, cols, n)</code></td>
+<td>picks space <code>n</code> (counting from 1) in a grid</td>
+<td><code>plt.subplot(2, 8, i + 1)</code></td>
+</tr>
+<tr>
+<td><code>plt.title(text)</code></td>
+<td>puts a title on the current drawing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dict(zip(names, values))</code></td>
+<td>pairs names with values for a tidy printout</td>
+<td><code>dict(zip(CLASSES, counts))</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-7-building-moodnet">Session 7: Building MoodNet</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>torch.device("cpu")</code></td>
+<td>names where the maths runs</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nn.Flatten()</code></td>
+<td>a layer that turns each 3 × 32 × 32 face into one row of 3,072 numbers</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nn.ReLU()</code></td>
+<td>ReLU as a layer you can store and reuse</td>
+<td><code>self.relu = nn.ReLU()</code></td>
+</tr>
+<tr>
+<td><code>class Name(nn.Module):</code></td>
+<td>a recipe for a network: <code>__init__</code> makes the layers, <code>forward</code> says the order</td>
+<td><code>class MoodNet(nn.Module):</code></td>
+</tr>
+<tr>
+<td><code>super().__init__()</code></td>
+<td>sets up PyTorch's part of the network; always first in <code>__init__</code></td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>MoodNet(hidden)</code></em></td>
+<td>builds a MoodNet</td>
+<td><code>model = MoodNet()</code></td>
+</tr>
+<tr>
+<td><code>.to(device)</code></td>
+<td>moves a model or tensor to the device</td>
+<td><code>MoodNet().to(device)</code></td>
+</tr>
+<tr>
+<td><code>model(faces)</code></td>
+<td>runs a batch through the network and gives 10 scores per face</td>
+<td><code>scores = model(faces)</code></td>
+</tr>
+<tr>
+<td><code>.parameters()</code></td>
+<td>every set of learning numbers in a model</td>
+<td><code>model.parameters()</code></td>
+</tr>
+<tr>
+<td><code>.named_parameters()</code></td>
+<td>the same, with a name for each</td>
+<td><code>for name, p in model.named_parameters():</code></td>
+</tr>
+<tr>
+<td><code>sum(...)</code></td>
+<td>adds up a list of numbers</td>
+<td><code>sum(p.numel() for p in model.parameters())</code></td>
+</tr>
+<tr>
+<td><code>torch.softmax(scores, dim)</code></td>
+<td>turns scores into chances that add up to 1</td>
+<td><code>torch.softmax(scores[0], dim=0)</code></td>
+</tr>
+<tr>
+<td><code>.argmax(dim=1)</code></td>
+<td>the biggest score's position for <strong>each face</strong> in a batch</td>
+<td><code>model(faces).argmax(dim=1)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-8-training">Session 8: Training</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>math.log(x)</code></td>
+<td>the natural logarithm</td>
+<td><code>-math.log(0.9)</code></td>
+</tr>
+<tr>
+<td><code>nn.CrossEntropyLoss()</code></td>
+<td>the loss for picking one class: small when the right mood gets a high chance</td>
+<td><code>loss_fn = nn.CrossEntropyLoss()</code></td>
+</tr>
+<tr>
+<td><code>loss_fn(guesses, moods)</code></td>
+<td>how wrong a batch of guesses was</td>
+<td></td>
+</tr>
+<tr>
+<td><code>torch.optim.Adam(params, lr)</code></td>
+<td>an optimiser: it changes every weight for you</td>
+<td><code>torch.optim.Adam(model.parameters(), lr=0.001)</code></td>
+</tr>
+<tr>
+<td><code>torch.optim.SGD(params, lr)</code></td>
+<td>plain gradient descent, as in Session 5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>optimiser.zero_grad()</code></td>
+<td>wipes every gradient</td>
+<td></td>
+</tr>
+<tr>
+<td><code>optimiser.step()</code></td>
+<td>nudges every weight downhill</td>
+<td></td>
+</tr>
+<tr>
+<td><code>model.train()</code>, <code>model.eval()</code></td>
+<td>switch between training mode and marking mode</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>train_one_epoch(model, loader, loss_fn, optimiser)</code></em></td>
+<td>trains once through every batch; gives back the last loss</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>check_accuracy(model, loader)</code></em></td>
+<td>the percentage of faces the model gets right</td>
+<td><code>check_accuracy(model, test_loader)</code></td>
+</tr>
+<tr>
+<td><code>.state_dict()</code></td>
+<td>every learned number in a model</td>
+<td></td>
+</tr>
+<tr>
+<td><code>torch.save(thing, filename)</code></td>
+<td>saves to a file in this folder</td>
+<td><code>torch.save(model.state_dict(), "mood_machine.pth")</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-9-back-propagation">Session 9: Back Propagation</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.detach()</code></td>
+<td>the same numbers, cut loose from gradient tracking</td>
+<td><code>change.detach()</code></td>
+</tr>
+<tr>
+<td><code>.requires_grad_(True)</code></td>
+<td>switches gradient tracking on for an existing tensor</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nn.Sequential(layers)</code></td>
+<td>builds a network from layers in order, without a class</td>
+<td><code>nn.Sequential(nn.Linear(2, 2), nn.ReLU(), nn.Linear(2, 1))</code></td>
+</tr>
+<tr>
+<td><code>.flatten()</code></td>
+<td>lays a tensor out as one long row</td>
+<td><code>p.grad.flatten()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-10-testing-the-mood-machine">Session 10: Testing the Mood Machine</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>os.path.exists(name)</code></td>
+<td><code>True</code> if that file is in the folder</td>
+<td><code>os.path.exists("mood_machine.pth")</code></td>
+</tr>
+<tr>
+<td><code>torch.load(filename)</code></td>
+<td>reads a saved file</td>
+<td></td>
+</tr>
+<tr>
+<td><code>model.load_state_dict(...)</code></td>
+<td>puts saved numbers back into a model</td>
+<td><code>model.load_state_dict(torch.load("mood_machine.pth"))</code></td>
+</tr>
+<tr>
+<td><em><code>read_mood(model, picture)</code></em></td>
+<td>the model's guess for one picture, and how sure it is</td>
+<td><code>guess, chance = read_mood(model, face)</code></td>
+</tr>
+<tr>
+<td><code>.unsqueeze(0)</code></td>
+<td>adds a size of 1 at the front, turning one face into a batch of 1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>str(x)</code></td>
+<td>turns a number into text</td>
+<td><code>str(95)</code></td>
+</tr>
+<tr>
+<td><code>Counter()</code></td>
+<td>a tally that counts things</td>
+<td><code>total[mood] += 1</code></td>
+</tr>
+<tr>
+<td><code>.most_common(n)</code></td>
+<td>the <code>n</code> biggest counts in a tally</td>
+<td><code>mix_ups.most_common(3)</code></td>
+</tr>
+<tr>
+<td><code>Image.open(filename)</code></td>
+<td>opens a picture file</td>
+<td></td>
+</tr>
+<tr>
+<td><code>.resize((32, 32))</code></td>
+<td>shrinks a picture to 32 × 32</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>read_drawing(filename)</code></em></td>
+<td>reads your drawing and gives the Mood Machine's guess</td>
+<td></td>
+</tr>
+<tr>
+<td><code>torch.flip(x, dims)</code></td>
+<td>flips a tensor along those directions; rows and columns turns a face upside down</td>
+<td><code>torch.flip(face, dims=[1, 2])</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-11-validation">Session 11: Validation</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Subset(data, range(a, b))</code></td>
+<td>takes part of a dataset</td>
+<td><code>Subset(train_faces, range(10000))</code></td>
+</tr>
+<tr>
+<td><em><code>train_mood_machine(hidden, learning_rate, epochs, training_faces, seed)</code></em></td>
+<td>trains a MoodNet with your settings and prints training and validation accuracy</td>
+<td><code>train_mood_machine(epochs=6)</code></td>
+</tr>
+<tr>
+<td><code>raise ValueError(...)</code></td>
+<td>stops with an error message on purpose</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="olympiad-page-moodcnn">Olympiad Page: MoodCNN</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn.Conv2d(colours_in, filters, kernel_size)</code></td>
+<td>a layer of small filters that slide over the picture looking for patterns</td>
+<td><code>nn.Conv2d(3, 16, kernel_size=3, padding=1)</code></td>
+</tr>
+<tr>
+<td><code>nn.MaxPool2d(2)</code></td>
+<td>halves the width and height, keeping the biggest number in each 2 × 2 square</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>count_numbers(model)</code></em></td>
+<td>how many numbers a model has to learn</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>upside_down_accuracy(model, loader)</code></em></td>
+<td>accuracy when every face is turned upside down</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>train_cnn(epochs, channels, flip_half, seed)</code></em></td>
+<td>trains a MoodCNN; <code>flip_half=True</code> turns half of each batch upside down</td>
+<td><code>train_cnn(flip_half=True)</code></td>
+</tr>
+<tr>
+<td><em><code>confusion(model, loader)</code></em></td>
+<td>a 10 × 10 table of right mood against guess</td>
+<td></td>
+</tr>
+<tr>
+<td><code>plt.xticks</code>, <code>plt.yticks</code></td>
+<td>labels along the bottom and side of a drawing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>plt.colorbar()</code></td>
+<td>shows the key for the colours</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="double-agent-faces">Double Agent Faces</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F.cross_entropy(scores, right)</code></td>
+<td>the same loss as <code>nn.CrossEntropyLoss()</code>, used in one step</td>
+<td></td>
+</tr>
+<tr>
+<td><code>torch.zeros_like(x)</code></td>
+<td>zeros, shaped like <code>x</code></td>
+<td><code>torch.zeros_like(picture)</code></td>
+</tr>
+<tr>
+<td><code>torch.full_like(x, value)</code></td>
+<td>every number set to <code>value</code>, shaped like <code>x</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>torch.randn_like(x)</code></td>
+<td>random numbers around 0, shaped like <code>x</code></td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>prepare(picture)</code></em></td>
+<td>the Normalize step: 0 to 1 becomes -1 to 1</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>guess(agent, picture)</code></em></td>
+<td>one agent's guess for one picture</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>works(picture, mood, keep, fool, change)</code></em></td>
+<td><code>True</code> if <code>keep</code> stays right and <code>fool</code> goes wrong</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>size(change)</code></em></td>
+<td>how big a change is, in brightness steps out of 255</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>run_all(make_change, faces)</code></em></td>
+<td>runs your method on every face, both types</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>score(changes_a, changes_b, faces)</code></em></td>
+<td>prints your score</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>show(picture, mood, change)</code></em></td>
+<td>draws a face before and after</td>
+<td></td>
+</tr>
+<tr>
+<td><em><code>check(make_change)</code></em></td>
+<td>tries your method on 10 faces and gives feedback</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tensors">Tensors</h2>
 
 <div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="n">t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]])</span>  <span class="c1"># from a list: 2 rows, 3 columns</span>

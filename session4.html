@@ -110,6 +110,31 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Open <strong>session4-starter.ipynb</strong>. Type your drop heights and mean bounces into the first cell, then run the first two cells to plot them. If your class couldn't run the drop, the backup data is already there: a tennis ball dropped onto concrete.</p>
 </div>
+<details>
+<summary>Reading the code: your data</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">drop</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.00</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">1.50</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">,</span> <span class="mf">2.00</span><span class="p">]</span>
+<span class="n">bounce</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.31</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.73</span><span class="p">,</span> <span class="mf">0.89</span><span class="p">,</span> <span class="mf">1.02</span><span class="p">,</span> <span class="mf">1.18</span><span class="p">]</span>
+</code></pre></div>
+
+<ul>
+<li>Each list goes in <strong>square brackets</strong>, with a <strong>comma</strong> between numbers.</li>
+<li>Use a decimal <strong>point</strong>, not a comma: <code>0.5</code>, not <code>0,5</code>. (Python reads <code>0,5</code> as two numbers, 0 and 5.)</li>
+<li>Both lists need the <strong>same number of values</strong>. The first drop goes with the first bounce, the second with the second, and so on.</li>
+<li>Only change the numbers. Keep the names <code>drop</code> and <code>bounce</code>, the <code>=</code> and the brackets.</li>
+</ul>
+<div class="hl"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">drop</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">bounce</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><code>torch.tensor(...)</code> turns each list into a tensor, so PyTorch can do maths on all the numbers at once. <code>x</code> holds the drops and <code>y</code> the bounces.</li>
+<li><code>plt.scatter(x, y)</code> draws one dot per drop. The labels and <code>plt.show()</code> finish the graph.</li>
+<li>Run the first cell before the second. If the second says <code>NameError: name 'drop' is not defined</code>, the first one hasn't run.</li>
+</ul>
+</div>
+</details>
 <figure style="max-width:520px"><img src="assets/img/s4_scatter.png" alt="Seven points rising in a nearly straight line: bounce height against drop height"><figcaption>The backup data.</figcaption></figure>
 
 <h2 id="a-model-is-a-guess-with-knobs">A Model Is a Guess With Knobs</h2>
@@ -130,6 +155,27 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 1</strong> to see what the line <code>w = 0.5, b = 0.0</code> predicts for each drop height.</p>
 </div>
+<details>
+<summary>Reading the code: the model as a function</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="n">w</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"predictions:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">predict</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()])</span>
+</code></pre></div>
+
+<p>In plain English:</p>
+<ol>
+<li><code>def predict(w, b):</code> makes a new function called <code>predict</code>. Whatever two numbers you give it become <code>w</code> and <code>b</code> inside it.</li>
+<li><code>return w * x + b</code> works out the line for <strong>every</strong> drop height in <code>x</code> at once, and sends the answers back. It's indented by 4 spaces because it belongs to the function.</li>
+<li><code>w, b = 0.5, 0.0</code> stores 0.5 in <code>w</code> and 0.0 in <code>b</code>.</li>
+<li><code>predict(w, b)</code> uses (calls) the function. Nothing happens to <code>predict</code> until you call it.</li>
+<li><code>[round(p, 3) for p in ....tolist()]</code> only tidies the printout: it rounds each prediction to 3 decimal places.</li>
+</ol>
+<p>To try another line, change the numbers in <code>w, b = 0.5, 0.0</code> and run the cell again.</p>
+</div>
+</details>
 <h2 id="scoring-a-guess-the-loss">Scoring a Guess: The Loss</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s4_4.jpg" src="videos/s4_4.mp4"></video></div>
 
@@ -179,6 +225,85 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 2</strong>. In the YOUR TURN cell, try at least four guesses for <code>w</code> and <code>b</code>. Before you run it, predict which will give the smallest loss. In the last cell, put in your best <code>w</code> and <code>b</code> to draw the line with its errors as red lines.</p>
 </div>
+<details>
+<summary>Reading the code: the loss and your guesses</summary>
+<div>
+<p>Each step of the mean squared error is one line of code:</p>
+<table>
+<thead>
+<tr>
+<th>Maths</th>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>error = prediction − measurement</td>
+<td><code>errors = predict(w, b) - y</code></td>
+<td>every error at once</td>
+</tr>
+<tr>
+<td>square each error</td>
+<td><code>squared = errors ** 2</code></td>
+<td><code>**</code> means "to the power"</td>
+</tr>
+<tr>
+<td>take the mean</td>
+<td><code>return squared.mean()</code></td>
+<td>the average, sent back as the answer</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>mse(0.5, 0.0)</code> gives the loss for that line as a one-number tensor. <code>.item()</code> turns it into an ordinary number so <code>round</code> can tidy it.</li>
+</ul>
+<p><strong>Filling in the YOUR TURN cell.</strong> Each guess is a <strong>pair</strong> in round brackets: <code>(w, b)</code>. The list holds four pairs, separated by commas. Replace every <code>...</code> with a number:</p>
+<div class="hl"><pre><span></span><code><span class="c1"># before</span>
+<span class="k">for</span> <span class="n">w_guess</span><span class="p">,</span> <span class="n">b_guess</span> <span class="ow">in</span> <span class="p">[(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">),</span> <span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">),</span> <span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">)]:</span>
+
+<span class="c1"># after (your numbers will be different)</span>
+<span class="k">for</span> <span class="n">w_guess</span><span class="p">,</span> <span class="n">b_guess</span> <span class="ow">in</span> <span class="p">[(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)]:</span>
+</code></pre></div>
+
+<ul>
+<li>The loop takes one pair at a time: the first number goes into <code>w_guess</code> and the second into <code>b_guess</code>. The indented <code>print</code> line then shows that pair's loss.</li>
+<li>Change the numbers and run again as often as you like. The smallest loss wins.</li>
+</ul>
+<p><strong>The last cell</strong> draws your line. Only change the numbers in <code>w, b = 0.5, 0.0</code>. The rest draws the dots, your line and a red line for each error.</p>
+<p><strong>If something goes wrong:</strong></p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TypeError: unsupported operand type(s) for *: 'ellipsis' and 'Tensor'</code></td>
+<td>a <code>...</code> is still in the list: replace it with a number</td>
+</tr>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>a bracket is missing or doesn't match: each pair needs <code>(</code> and <code>)</code>, and the list needs <code>[</code> and <code>]</code></td>
+</tr>
+<tr>
+<td><code>TypeError: 'tuple' object is not callable</code></td>
+<td>a comma is missing between two pairs</td>
+</tr>
+<tr>
+<td><code>ValueError: too many values to unpack</code></td>
+<td>one pair has three numbers, often from a decimal comma: <code>(0,6, 0.0)</code> should be <code>(0.6, 0.0)</code></td>
+</tr>
+<tr>
+<td><code>NameError: name 'mse' is not defined</code></td>
+<td>run the cell above, where <code>mse</code> is made</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
 <figure style="max-width:520px"><img src="assets/img/s4_guess.png" alt="The data with a guessed line for w = 0.5 and b = 0.0 and red vertical lines showing each error"><figcaption>A guess with w = 0.5 and b = 0.0 (matching the table above). The red lines are the errors.</figcaption></figure>
 
 <h2 id="exit-check">Exit Check</h2>
