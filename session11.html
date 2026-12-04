@@ -79,6 +79,16 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 2</strong>. It trains a Mood Machine on only 500 faces, for 20 epochs, and prints the training and validation scores every 4 epochs.</p>
 </div>
+<details>
+<summary>Reading the code: Subset and the small run</summary>
+<div>
+<ul>
+<li><code>Subset(train_faces, range(10000))</code> takes faces 0 to 9,999 to learn from. <code>range(10000, 12000)</code> takes the last 2,000 for validation.</li>
+<li><code>Subset(train_part, range(500))</code> keeps just 500 faces.</li>
+<li><code>if epoch % 4 == 0:</code> prints only every 4th epoch. <code>%</code> is the remainder after dividing.</li>
+</ul>
+</div>
+</details>
 <pre class="out">epoch 4   training 53.6 %   validation 38.0 %
 epoch 8   training 70.8 %   validation 50.8 %
 epoch 12  training 80.4 %   validation 59.5 %
@@ -142,6 +152,48 @@ epoch 20  training 85.8 %   validation 63.5 %</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 3</strong> to get the starting score. Then use the YOUR TURN cell for your experiments.</p>
 </div>
+<details>
+<summary>Reading the code: running experiments</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">train_mood_machine</span><span class="p">(</span><span class="n">hidden</span><span class="o">=</span><span class="mi">512</span><span class="p">)</span>
+<span class="n">train_mood_machine</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li>Every setting has a default, so you only write the ones you change. Separate them with commas.</li>
+<li>Change <strong>one</strong> setting at a time, so you know what made the difference.</li>
+<li>To keep a model, store it: <code>wide = train_mood_machine(hidden=512)</code>.</li>
+<li>In the YOUR TURN cell, remove the <code>#</code> at the start of a line to make it run.</li>
+</ul>
+<p><strong>Route B, pieces you'll need:</strong></p>
+<table>
+<thead>
+<tr>
+<th>You need to</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an outer loop over epochs</td>
+<td><code>for epoch in range(5):</code></td>
+</tr>
+<tr>
+<td>the five training steps</td>
+<td>the same as <code>train_one_epoch</code>, indented one more level</td>
+</tr>
+<tr>
+<td>mark after each epoch</td>
+<td><code>score = check_accuracy(my_net, val_loader)</code>, back out one level</td>
+</tr>
+<tr>
+<td>keep the best</td>
+<td><code>if score &gt; best_val:</code> then, indented, <code>best_val = score</code> and <code>torch.save(my_net.state_dict(), "my_best.pth")</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
 <p>As an example, here's what changing the number of training faces did in our run:</p>
 <pre class="out">1000 training faces:   training 41.0 %   validation 37.9 %
 3000 training faces:   training 76.8 %   validation 72.3 %

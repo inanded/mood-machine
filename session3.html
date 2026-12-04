@@ -91,6 +91,42 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run the top imports cell, then go to <strong>section 1</strong>. Before you run the neuron cell, type your PREDICT guess: will it switch on? Run it and check the notebook gives the same answer as the calculator. Then, in the CHANGE ONE THING cell, change one weight. Predict whether the output goes up or down before you run it.</p>
 </div>
+<details>
+<summary>Reading the code: one neuron</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">weighted</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">x</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">b</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"after ReLU:"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>In plain English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>w * x</code></td>
+<td>multiply each input by its weight, position by position</td>
+</tr>
+<tr>
+<td><code>.sum() + b</code></td>
+<td>add those up, then add the bias</td>
+</tr>
+<tr>
+<td><code>torch.relu(total)</code></td>
+<td>keep the total if it's positive, otherwise give 0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>x</code>, <code>w</code> and <code>b</code> are stored at the top of the cell. Change a number there and run the cell again to see the effect.</li>
+<li><code>[round(v, 2) for v in weighted.tolist()]</code> only tidies the printout: it rounds each value to 2 decimal places.</li>
+</ul>
+</div>
+</details>
 <h2 id="the-bias">The Bias</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_3.jpg" src="videos/s3_3.mp4"></video></div>
 
@@ -105,6 +141,21 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 2</strong> to see the same inputs with three different biases. Then do the YOUR TURN cell: find the smallest bias (to 2 decimal places) that switches this neuron on.</p>
 </div>
+<details>
+<summary>Reading the code: trying biases</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">bias</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">bias</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"bias"</span><span class="p">,</span> <span class="n">bias</span><span class="p">,</span> <span class="s2">" total"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">" output"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+
+<ul>
+<li>The loop runs the two indented lines once for each bias in the list.</li>
+<li><code>(w * x).sum() + bias</code> is the whole neuron total in one line. The brackets make Python multiply and add up first, then add the bias.</li>
+</ul>
+<p>For the YOUR TURN cell, change the number in <code>bias = ...</code>, run, and repeat until the output is just above 0.</p>
+</div>
+</details>
 <h2 id="relu">ReLU</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_4.jpg" src="videos/s3_4.mp4"></video></div>
 
@@ -121,6 +172,23 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run the first cell of <strong>section 3</strong>, then do the FINISH THE LINE cell: replace <code>______</code> so the total goes through ReLU. Then run <strong>section 4</strong>. In section 4, compare "two layers, no ReLU" with "one combined layer". They give the same answer. Then look at the answer with ReLU in between.</p>
 </div>
+<details>
+<summary>Reading the code: layers</summary>
+<div>
+<p><strong>The FINISH THE LINE cell.</strong> <code>torch.something(total)</code> uses a function that lives in <code>torch</code>. The gap is the name of the function that applies ReLU: you used it in section 1.</p>
+<p><strong>Section 4:</strong></p>
+<div class="hl"><pre><span></span><code><span class="n">layer1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">layer2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"two layers, no ReLU:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">layer2</span><span class="p">(</span><span class="n">layer1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div>
+
+<ul>
+<li><code>nn.Linear(2, 3)</code> is a layer of 3 neurons, each with 2 inputs. It makes its own weights and biases.</li>
+<li><code>layer2(layer1(x))</code> reads from the <strong>inside out</strong>: through layer 1 first, then layer 2.</li>
+<li><code>@</code> multiplies a table of weights by the inputs: each row times the inputs, added up. It does a whole layer at once.</li>
+</ul>
+</div>
+</details>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
 <ol>
@@ -150,6 +218,20 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run the first cell of <strong>section 5</strong>. In the last YOUR TURN cell, work out how many numbers <code>nn.Linear(3072, 256)</code> has, then replace <code>...</code> to check.</p>
 </div>
+<details>
+<summary>Reading the code: counting numbers</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">big</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3072</span><span class="p">,</span> <span class="mi">256</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">big</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">+</span> <span class="o">...</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><code>big.weight</code> is the table of weights, and <code>big.bias</code> the biases.</li>
+<li><code>.numel()</code> counts how many numbers are in a tensor.</li>
+<li>Replace the <code>...</code> with the bias count, written the same way as the weight count.</li>
+</ul>
+</div>
+</details>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <div class="box exam">
 <p><span class="lbl">Check your understanding</span></p>

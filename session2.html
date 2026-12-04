@@ -45,6 +45,20 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Click the first cell and press <strong>Shift + Enter</strong>. It should print a PyTorch version of 2.6 or higher.</p>
 </div>
+<details>
+<summary>Reading the code: your first cell</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PyTorch version:"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><code>import torch</code> loads PyTorch. Every notebook starts with an import cell, and you run it first.</li>
+<li><code>print(...)</code> shows what's in the brackets. Text in quote marks is printed as it is; the comma adds the next thing after a space.</li>
+<li><code>torch.__version__</code> means "the part of <code>torch</code> called <code>__version__</code>". The dot always means "the part of the thing on the left".</li>
+</ul>
+</div>
+</details>
 <h2 id="making-tensors">Making Tensors</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_2.jpg" src="videos/s2_2.mp4"></video></div>
 
@@ -96,6 +110,46 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 1</strong>. Before you run the first cell in it, type your PREDICT guess: what shape will each tensor print? In the YOUR TURN cell, make a tensor with 2 rows and 4 columns holding the numbers 1 to 8, then add up its second row.</p>
 </div>
+<details>
+<summary>Reading the code: making tensors</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">scores</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">2.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">])</span>        <span class="c1"># one row of 3 numbers</span>
+<span class="n">tiny</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+                     <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>         <span class="c1"># 2 rows of 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tiny</span><span class="p">,</span> <span class="n">tiny</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                        <span class="c1"># shape: torch.Size([2, 3])</span>
+</code></pre></div>
+
+<ul>
+<li><code>name = ...</code> <strong>stores</strong> something under a name.</li>
+<li>A list is numbers in <strong>square brackets</strong> with <strong>commas</strong> between. A list of lists is a table: each inner list is one row.</li>
+<li><code>.shape</code> gives the size: rows first, then columns.</li>
+</ul>
+<p><strong>For the YOUR TURN cell</strong> you need a table with 2 rows of 4, then the second row added up:</p>
+<table>
+<thead>
+<tr>
+<th>You need to</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pick a row</td>
+<td><code>grid[0]</code> is the first row, <code>grid[1]</code> the second: counting starts at 0</td>
+</tr>
+<tr>
+<td>add up numbers</td>
+<td><code>.sum()</code></td>
+</tr>
+<tr>
+<td>get an ordinary number back</td>
+<td><code>.item()</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>grid[0].sum().item()</code> adds up the <strong>first</strong> row of a tensor called <code>grid</code>.</p>
+</div>
+</details>
 <h2 id="paint-a-tiny-picture">Paint a Tiny Picture</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_3.jpg" src="videos/s2_3.mp4"></video></div>
 
@@ -114,6 +168,42 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 2</strong>. In the CHANGE ONE THING cell (which starts from a fresh copy of <code>picture</code> each time), predict which part of the picture will change, then try changing each number in the painting line. In the YOUR TURN cell, make the bottom row white.</p>
 </div>
+<details>
+<summary>Reading the code: painting the picture</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">picture</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span>
+</code></pre></div>
+
+<p>Read the square brackets as <strong>colour, row, column</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>colour 1, which is green (0 is red, 2 is blue)</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>row 0, the top row</td>
+</tr>
+<tr>
+<td><code>:</code></td>
+<td><strong>every</strong> column</td>
+</tr>
+</tbody>
+</table>
+<p>So this line turns the whole top row full green. <code>= 1.0</code> sets those numbers to 1.0, full brightness.</p>
+<ul>
+<li><code>picture[:, 3, :]</code> means every colour, row 3, every column: the bottom row of a 4 × 4 picture. With red, green and blue all at 1.0, it's white.</li>
+<li><code>plt.imshow(picture.permute(1, 2, 0))</code> draws it. <code>.permute</code> moves colour to the end, which is the order the drawing library expects.</li>
+</ul>
+</div>
+</details>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
 <p>Starting from the original <code>picture</code> (before the CHANGE ONE THING line), what would <code>picture[2, 1, 3] = 1.0</code> change? Say which colour, which row and which column, then try it on a fresh copy.</p>
@@ -148,6 +238,32 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>sections 4 and 5</strong>. In the last YOUR TURN cell, change the scores so the guess is Laughing.</p>
 </div>
+<details>
+<summary>Reading the code: faces and guesses</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">seed</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">):</span>
+    <span class="n">face</span><span class="p">,</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">make_face</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">face</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">CLASSES</span><span class="p">[</span><span class="n">mood</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>In plain English: for each of the 10 small drawing spaces, draw face number <code>seed</code>, show it, and write its mood above it.</p>
+<ul>
+<li>The line ending in a <strong>colon</strong> starts a loop. The lines indented by <strong>4 spaces</strong> are the ones that repeat.</li>
+<li><code>enumerate</code> counts as it goes, so <code>seed</code> is 0, 1, 2 ... and <code>ax</code> is the next drawing space.</li>
+<li><code>face, mood = make_face(seed)</code> stores the two things <code>make_face</code> gives back.</li>
+<li><code>CLASSES[mood]</code> turns a mood number into its name.</li>
+</ul>
+<div class="hl"><pre><span></span><code><span class="n">best</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"biggest score is at position"</span><span class="p">,</span> <span class="n">best</span><span class="p">,</span> <span class="s2">"which is"</span><span class="p">,</span> <span class="n">CLASSES</span><span class="p">[</span><span class="n">best</span><span class="p">])</span>
+</code></pre></div>
+
+<ul>
+<li><code>.argmax()</code> gives the <strong>position</strong> of the biggest score. To make the guess Laughing, make the number in Laughing's position the biggest. <code>print(CLASSES)</code> shows the order.</li>
+</ul>
+</div>
+</details>
 <h2 id="exit-check">Exit Check</h2>
 <div class="box think">
 <p><span class="lbl">Think</span></p>

@@ -37,6 +37,22 @@
 <p><span class="lbl">Do this first</span></p>
 <p>Put <strong>session10-starter.ipynb</strong> and the four drawings in the same folder as <strong>mood_machine.pth</strong> from Session 8. Run the first cell <strong>straight away</strong>. It draws the 3,000 test faces (about 15 seconds) and loads your saved Mood Machine. If it can't find the file, it draws the training faces and trains a new one, which takes a few minutes.</p>
 </div>
+<details>
+<summary>Reading the code: loading your model</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"mood_machine.pth"</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"mood_machine.pth"</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="o">...</span>   <span class="c1"># train a new one and save it</span>
+</code></pre></div>
+
+<ul>
+<li><code>os.path.exists(...)</code> asks "is this file in the folder?"</li>
+<li><code>model.load_state_dict(torch.load(...))</code> puts your saved numbers back into a fresh MoodNet. <code>map_location=device</code> loads them onto your device.</li>
+<li><code>if ... else:</code> runs one block or the other, never both.</li>
+</ul>
+</div>
+</details>
 <h2 id="read-brand-new-faces">Read Brand-New Faces</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s10_1.jpg" src="videos/s10_1.mp4"></video></div>
 
@@ -55,6 +71,16 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 1</strong>. It reads eight faces from seed 5,000,000 upwards. No one has used these seeds before, so they're new to the Mood Machine. Right answers are in green, wrong ones in red.</p>
 </div>
+<details>
+<summary>Reading the code: read_mood</summary>
+<div>
+<ul>
+<li><code>read_mood(model, picture)</code> gives back two things: the guess and how sure it is. <code>guess, chance = read_mood(...)</code> stores both.</li>
+<li><code>.unsqueeze(0)</code> turns one face into a batch of one, because the model expects a batch.</li>
+<li><code>"green" if guess == CLASSES[mood] else "red"</code> picks a colour in one line.</li>
+</ul>
+</div>
+</details>
 <figure><img src="assets/img/s10_newfaces.png" alt="Eight brand-new faces with the Mood Machine's guesses"><figcaption>Our run. Yours will differ a little.</figcaption></figure>
 
 <h2 id="which-moods-fool-it">Which Moods Fool It?</h2>
@@ -65,6 +91,16 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Predict first: which mood do you think it finds hardest? Then run <strong>section 2</strong>.</p>
 </div>
+<details>
+<summary>Reading the code: tallies</summary>
+<div>
+<ul>
+<li><code>Counter()</code> is a tally. <code>total[mood] += 1</code> adds one to that mood's count.</li>
+<li><code>zip(moods, guesses)</code> walks through the right answers and the guesses side by side.</li>
+<li><code>mix_ups.most_common(3)</code> gives the three most common mix-ups.</li>
+</ul>
+</div>
+</details>
 <pre class="out">Happy 45 %    Sad 78 %       Angry 90 %    Surprised 99 %   Sleepy 100 %
 Winking 79 %  Laughing 100 %  Worried 97 %  Cool 99 %        Neutral 80 %
 Most common mix-ups:
@@ -91,6 +127,19 @@ Most common mix-ups:
 <p><span class="lbl">In your notebook</span></p>
 <p>Predict what the Mood Machine will say for each of the four drawings. Write your predictions down. Then run <strong>section 3</strong>.</p>
 </div>
+<details>
+<summary>Reading the code: your drawings</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">my_drawings</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my_happy.png"</span><span class="p">,</span> <span class="s2">"my_sad.png"</span><span class="p">]</span>
+</code></pre></div>
+
+<ul>
+<li>Put your file names in the list: each in quote marks, with commas between.</li>
+<li>The file names must match exactly, including <code>.png</code>, and the files must be in the same folder as the notebook.</li>
+<li><code>f"{name}: {guess}"</code> is an <strong>f-string</strong>: Python fills in the values in curly brackets.</li>
+</ul>
+</div>
+</details>
 <figure><img src="assets/img/s10_drawings.png" alt="Four drawn faces: two smiling and two frowning, with mouths high and low, and the Mood Machine's answers"><figcaption>Our run. The smile drawn lower down was read as Sad, 93% sure.</figcaption></figure>
 
 <p>The two smiles are the same shape. Moving the smile down the face turned "Happy, 78%" into "Sad, 93%".</p>
@@ -125,6 +174,15 @@ Most common mix-ups:
 <p><span class="lbl">In your notebook</span></p>
 <p>Predict first: what accuracy will the Mood Machine get on the test faces turned upside down? Write it down, then run <strong>section 4</strong>.</p>
 </div>
+<details>
+<summary>Reading the code: upside-down faces</summary>
+<div>
+<ul>
+<li><code>torch.flip(face, dims=[1, 2])</code> flips the rows and columns: the face turns upside down.</li>
+<li>The square brackets around the line build a new list of flipped faces, each with its mood.</li>
+</ul>
+</div>
+</details>
 <details>
 <summary>What we got</summary>
 <div>

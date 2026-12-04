@@ -80,6 +80,17 @@
 <p>Run <strong>section 1</strong>. The first cell makes two lists from seed 42: they're identical. Seed 43 gives a different list. Then check that <code>make_face(42)</code> gives the same face twice. In the YOUR TURN cell, work out the mood of seed 123 before you check.</p>
 </div>
 <details>
+<summary>Reading the code: seeds</summary>
+<div>
+<ul>
+<li><code>make_face(42)</code> always draws the same face, because 42 is its <strong>seed</strong>.</li>
+<li><code>face.tobytes() == again.tobytes()</code> asks "are these two pictures identical?" and prints <code>True</code> or <code>False</code>. <code>==</code> compares; <code>=</code> stores.</li>
+<li><code>seed % 10</code> is the remainder when the seed is divided by 10. That remainder is the mood number.</li>
+</ul>
+<p>For the YOUR TURN cell: <code>print(123 % 10)</code> gives the mood number, and <code>CLASSES[...]</code> turns a number into a mood name.</p>
+</div>
+</details>
+<details>
 <summary>Check: seed 123</summary>
 <div>
 <p>123 ÷ 10 leaves remainder 3, and <code>CLASSES[3]</code> is <strong>Surprised</strong>.</p>
@@ -133,6 +144,25 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 2</strong>.</p>
 </div>
+<details>
+<summary>Reading the code: the EmojiFaces class</summary>
+<div>
+<p>In plain English, the class is a recipe for a dataset:</p>
+<ol>
+<li><code>__init__</code> runs once, when you make the dataset. It draws <code>how_many</code> faces, one per seed, and keeps them in a list called <code>self.faces</code>.</li>
+<li><code>__len__</code> says how many faces there are.</li>
+<li><code>__getitem__</code> hands back face number <code>idx</code>, with its mood.</li>
+</ol>
+<p>Syntax to look out for:</p>
+<ul>
+<li><code>class EmojiFaces(Dataset):</code> builds on PyTorch's <code>Dataset</code>, which is why PyTorch knows how to use it.</li>
+<li><code>self</code> means "this dataset". <code>self.faces</code> is a list that belongs to it.</li>
+<li><code>self.faces = []</code> starts an empty list, and <code>.append(...)</code> adds to the end.</li>
+<li><code>transform=None</code> is a default: no transform unless you give one. <code>if transform:</code> only runs the next line when you did.</li>
+<li><code>EmojiFaces(10, first_seed=0)</code> makes a dataset of 10 faces; <code>sample[3]</code> gets face 3.</li>
+</ul>
+</div>
+</details>
 <h2 id="getting-pictures-ready">Getting Pictures Ready</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s6_3.jpg" src="videos/s6_3.mp4"></video></div>
 
@@ -155,6 +185,44 @@
 <p>Run <strong>section 3</strong>. Then do the YOUR TURN cell: what do 0, 0.25 and 1 become after Normalize?</p>
 </div>
 <details>
+<summary>Reading the code: get_ready</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">get_ready</span> <span class="o">=</span> <span class="n">v2</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+    <span class="n">v2</span><span class="o">.</span><span class="n">ToImage</span><span class="p">(),</span>
+    <span class="n">v2</span><span class="o">.</span><span class="n">ToDtype</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">v2</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="n">std</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span>
+<span class="p">])</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Turns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ToImage()</code></td>
+<td>a picture into a tensor</td>
+</tr>
+<tr>
+<td><code>ToDtype(..., scale=True)</code></td>
+<td>0 to 255 into 0 to 1</td>
+</tr>
+<tr>
+<td><code>Normalize(...)</code></td>
+<td>0 to 1 into −1 to 1, by working out (value − 0.5) / 0.5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>v2.Compose([...])</code> chains the steps, so <code>get_ready(picture)</code> does all three in order.</li>
+<li>For the YOUR TURN cell, Python is a calculator: <code>print((0.25 - 0.5) / 0.5)</code>.</li>
+</ul>
+</div>
+</details>
+<details>
 <summary>Check: Normalize</summary>
 <div>
 <p>0 becomes <strong>−1.0</strong>, 0.25 becomes <strong>−0.5</strong>, and 1 becomes <strong>1.0</strong>.</p>
@@ -176,6 +244,27 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run the rest of <strong>section 4</strong>. In the CHANGE ONE THING cell, predict how many batches there will be with batches of 100, then run it and try other sizes. In the FINISH THE LINE cell, turn shuffling on. Then do the last YOUR TURN cell: count the faces of each mood.</p>
 </div>
+<details>
+<summary>Reading the code: loaders and counting</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_faces</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">faces</span><span class="p">,</span> <span class="n">moods</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">train_loader</span><span class="p">))</span>
+</code></pre></div>
+
+<ul>
+<li><code>DataLoader</code> serves the faces in batches. <code>batch_size=64</code> sets the size, and <code>shuffle=True</code> mixes the order every epoch.</li>
+<li><code>next(iter(...))</code> takes the first batch only. It gives back two things: the faces and their moods.</li>
+<li><code>len(train_loader)</code> is the number of batches.</li>
+<li><code>True</code> and <code>False</code> have capital letters and no quote marks.</li>
+</ul>
+<p><strong>Counting moods (YOUR TURN):</strong></p>
+<ul>
+<li><code>counts = [0] * 10</code> makes ten counters, all 0.</li>
+<li><code>for _, mood in train_faces:</code> visits every face. <code>_</code> stands for the picture, which you don't need.</li>
+<li><code>+= 1</code> adds one: <code>score += 1</code> makes <code>score</code> one bigger. <code>counts[3]</code> is the counter for mood 3.</li>
+</ul>
+</div>
+</details>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
 <p>Every mood has exactly 1,200 training faces. Why does that matter? What could a model get away with if 90% of the faces were Happy?</p>

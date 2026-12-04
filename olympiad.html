@@ -99,6 +99,21 @@
 <p>Save <strong>olympiad-cnn-starter.ipynb</strong> in your <strong>mood-machine</strong> folder (alongside <code>emoji_faces.py</code>), open it and run the first cell straight away. Run <strong>sections 1 to 4</strong>. In section 2, do the YOUR TURN cell: change the filter so it finds edges from left to right.</p>
 </div>
 <details>
+<summary>Reading the code: the edge filter</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">edge</span><span class="o">.</span><span class="n">weight</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[[[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span>
+                                 <span class="p">[</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">],</span>
+                                 <span class="p">[</span> <span class="mf">1.0</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">]]]])</span>
+</code></pre></div>
+
+<ul>
+<li>The three inner lists are the filter's three <strong>rows</strong>, top to bottom. This one is −1 along the top and +1 along the bottom, so it finds edges from top to bottom.</li>
+<li>The extra square brackets give the shape PyTorch expects: filters, colours in, rows, columns.</li>
+<li>For left to right, put the −1s and +1s in <strong>columns</strong> instead: each row starts with one number and ends with another.</li>
+</ul>
+</div>
+</details>
+<details>
 <summary>Check: left-to-right filter</summary>
 <div>
 <p>Swap the rows and columns so each row is <code>[-1.0, 0.0, 1.0]</code>. Now vertical edges (the sides of the face and eyes) light up instead of horizontal ones:</p>
@@ -118,6 +133,17 @@ MoodCNN:  136,874 numbers to learn   validation 95.8 %</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 5</strong> to train MoodCNN with augmentation and compare upright and upside-down scores.</p>
 </div>
+<details>
+<summary>Reading the code: MoodCNN and train_cnn</summary>
+<div>
+<ul>
+<li><code>nn.Conv2d(3, channels, kernel_size=3, padding=1)</code>: 3 colours in, <code>channels</code> filters out, each 3 × 3. <code>padding=1</code> keeps the picture 32 × 32.</li>
+<li><code>nn.MaxPool2d(2)</code> halves the width and height.</li>
+<li><code>nn.Sequential(...)</code> runs its layers in order; the commas separate them.</li>
+<li><code>train_cnn(flip_half=True)</code> trains a MoodCNN with half of each batch turned upside down.</li>
+</ul>
+</div>
+</details>
 <pre class="out">                          upright    upside down
 MoodCNN                   95.8 %     9.7 %
 MoodCNN + augmentation    88.3 %     91.2 %</pre>
@@ -153,6 +179,16 @@ Winking   precision 0.93   recall 0.48   F1 0.64</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 6</strong>. Then use the last YOUR TURN cell to improve MoodCNN. Change one thing at a time and compare on the validation faces, as in Session 11.</p>
 </div>
+<details>
+<summary>Reading the code: improving MoodCNN</summary>
+<div>
+<ul>
+<li>Copy an example and remove the <code>#</code> at the start of each line so it runs.</li>
+<li>Store each model under its own name, for example <code>m = train_cnn(epochs=5, flip_half=True)</code>, then mark it.</li>
+<li>To add Dropout, put <code>nn.Dropout(0.3),</code> on its own line inside <code>self.classify</code>, before the last <code>nn.Linear</code>. Keep the comma.</li>
+</ul>
+</div>
+</details>
 <h2 id="try-a-real-olympiad-task">Try a Real Olympiad Task</h2>
 <p>When you've finished this page's notebook, try <strong><a href="ioai-task.html">Double Agent Faces</a></strong>. It's a task from the 2026 International Olympiad in AI, rebuilt so it runs on a school laptop. You use MoodNet and MoodCNN, adapted rules with the same kind of scoring formula as the real contest, and a set of levels and hints to get you started.</p>
 <h2 id="next-ideas-to-learn">Next Ideas to Learn</h2>

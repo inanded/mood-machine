@@ -117,6 +117,52 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Put your own measurements in the first cell and run it, then run <strong>section 1</strong>. It does exactly this step. Check it against the explorer after 1 step at learning rate 0.1 (if you used your own measurements, paste them into the explorer too so they match).</p>
 </div>
+<details>
+<summary>Reading the code: one step by hand</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">error</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">y</span>
+<span class="n">grad_w</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">error</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">grad_b</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_w</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_b</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>In plain English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error = (w * x + b) - y</code></td>
+<td>the line's prediction for every drop, minus the measured bounce</td>
+</tr>
+<tr>
+<td><code>(2 * error * x).mean()</code></td>
+<td>the gradient for <code>w</code>: 2 × error × drop, averaged over the dots</td>
+</tr>
+<tr>
+<td><code>(2 * error).mean()</code></td>
+<td>the gradient for <code>b</code>: 2 × error, averaged</td>
+</tr>
+<tr>
+<td><code>.item()</code></td>
+<td>turn the answer into an ordinary number</td>
+</tr>
+<tr>
+<td><code>w = w - learning_rate * grad_w</code></td>
+<td>take a small step the <strong>opposite</strong> way to the gradient, and store the new <code>w</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>=</code> stores, so <code>w = w - ...</code> means "work out the right-hand side using the old <code>w</code>, then store the answer as the new <code>w</code>".</li>
+<li>Run the cell several times: each run is one more step downhill.</li>
+</ul>
+</div>
+</details>
 <h2 id="let-pytorch-do-the-calculus">Let PyTorch Do the Calculus</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_4.jpg" src="videos/s5_4.mp4"></video></div>
 
@@ -139,6 +185,45 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>sections 2 and 3</strong>. Watch PyTorch find the same gradients, then watch the loss fall and <code>w</code> and <code>b</code> settle.</p>
 </div>
+<details>
+<summary>Reading the code: PyTorch and the loop</summary>
+<div>
+<p><strong>Section 2: PyTorch finds the gradients</strong></p>
+<div class="hl"><pre><span></span><code><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<span class="n">w</span><span class="o">.</span><span class="n">grad</span>
+</code></pre></div>
+
+<ul>
+<li><code>requires_grad=True</code> tells PyTorch: "keep track of every calculation that uses <code>w</code>".</li>
+<li><code>loss.backward()</code> works backwards through those calculations and stores the gradient in <code>w.grad</code>. It should match your gradient from section 1.</li>
+</ul>
+<p><strong>Section 3: the training loop inside <code>fit</code></strong></p>
+<p>In plain English, <code>fit</code> does this:</p>
+<ol>
+<li>Start <code>w</code> and <code>b</code> at 0, tracked by PyTorch.</li>
+<li>Repeat <code>steps</code> times:<ol>
+<li>Work out the loss.</li>
+<li>Every <code>show_every</code> steps, print how it's going.</li>
+<li>Find the gradients with <code>loss.backward()</code>.</li>
+<li>Step <code>w</code> and <code>b</code> downhill, inside <code>with torch.no_grad():</code> so PyTorch doesn't track the step itself.</li>
+<li>Wipe both gradients with <code>.zero_()</code>.</li>
+</ol>
+</li>
+<li>Send back the final <code>w</code> and <code>b</code> as ordinary numbers.</li>
+</ol>
+<p>Syntax to look out for:</p>
+<ul>
+<li><code>def fit(learning_rate, steps=200, show_every=40):</code> <code>steps</code> and <code>show_every</code> have <strong>defaults</strong>. If you leave them out, it uses 200 and 40.</li>
+<li><code>for step in range(steps + 1):</code> repeats the indented lines. <code>range(n)</code> counts 0, 1, 2 ... up to n − 1.</li>
+<li><code>step % show_every == 0</code> is true every 40th step. <code>%</code> is the remainder after dividing, and <code>==</code> asks "is it equal?"</li>
+<li><code>w -= learning_rate * w.grad</code> is short for <code>w = w - learning_rate * w.grad</code>.</li>
+<li><strong>Follow the indentation</strong>: it shows which lines belong to the <code>for</code>, which to each <code>if</code>, and which to the <code>with</code>.</li>
+<li><code>w_learned, b_learned = fit(...)</code> stores the two numbers <code>fit</code> sends back.</li>
+</ul>
+</div>
+</details>
 <h2 id="check-against-the-exact-answer">Check Against the Exact Answer</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_5.jpg" src="videos/s5_5.mp4"></video></div>
 
@@ -147,6 +232,29 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 4</strong> to check against least squares. Then work through <strong>section 5</strong> (predict what <code>fit()</code> will print for 0.3 and 0.8, then try 0.01, 0.3 and 0.8 and write one sentence about each), <strong>section 6</strong> (to see gradients pile up), and the YOUR TURN cell below it: predict the bounce from a 3 m drop using <code>w_learned</code> and <code>b_learned</code>.</p>
 </div>
+<details>
+<summary>Reading the code: learning rates and your prediction</summary>
+<div>
+<p><strong>Section 5: trying learning rates</strong></p>
+<ul>
+<li><code>fit(learning_rate=0.01)</code> calls the function with a different learning rate. Change the number and run again.</li>
+<li><code>fit(learning_rate=0.8, steps=10, show_every=1)</code> also changes the number of steps and prints every step.</li>
+<li><code>inf</code> means a number grew too big to store, and <code>nan</code> means "not a number". Both tell you the learning rate is too big.</li>
+</ul>
+<p><strong>Section 6: gradients pile up</strong></p>
+<ul>
+<li><code>for i in range(3):</code> runs the indented lines 3 times. There's no <code>.zero_()</code>, so each <code>backward()</code> <strong>adds</strong> to the stored gradient.</li>
+</ul>
+<p><strong>The YOUR TURN cell: predict a 3 m drop</strong></p>
+<p>The model is <code>w × drop + b</code>. In code, use your learned numbers:</p>
+<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">w_learned</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">b_learned</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li>Use <code>w_learned</code> and <code>b_learned</code>, not <code>w</code> and <code>b</code>: section 6 reset <code>w</code> to 0.</li>
+</ul>
+</div>
+</details>
 <div class="box think">
 <p><span class="lbl">Think</span></p>
 <ol>
@@ -172,6 +280,84 @@
 <p>Go to <strong>section 7</strong>. Write code under each comment. Then run the <strong>CHECK</strong> cell. It tells you if your line matches least squares, and what to look at if it doesn't.</p>
 <p>Try each step yourself first. Open a hint only when you're stuck, and open them in order.</p>
 </div>
+<details>
+<summary>Reading the code: pieces for your loop</summary>
+<div>
+<p>Each numbered comment becomes one or two lines. These pieces use different names from the ones you need, so you still put the loop together yourself:</p>
+<table>
+<thead>
+<tr>
+<th>You need to</th>
+<th>Syntax that does it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>make a value that learns</td>
+<td><code>speed = torch.tensor(0.0, requires_grad=True)</code></td>
+</tr>
+<tr>
+<td>repeat 1000 times</td>
+<td><code>for step in range(1000):</code> then indent the next lines by 4 spaces</td>
+</tr>
+<tr>
+<td>work out the mean squared error</td>
+<td><code>((prediction - y) ** 2).mean()</code></td>
+</tr>
+<tr>
+<td>find the gradients</td>
+<td><code>loss.backward()</code></td>
+</tr>
+<tr>
+<td>step downhill without tracking</td>
+<td><code>with torch.no_grad():</code> then, indented again, <code>speed -= learning_rate * speed.grad</code></td>
+</tr>
+<tr>
+<td>wipe a gradient</td>
+<td><code>speed.grad.zero_()</code></td>
+</tr>
+<tr>
+<td>turn a tensor into an ordinary number</td>
+<td><code>speed.item()</code></td>
+</tr>
+</tbody>
+</table>
+<p>How the indentation should look:</p>
+<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="c1"># a, b and d go here, indented once</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="c1"># c goes here, indented twice</span>
+</code></pre></div>
+
+<p><strong>What the CHECK cell tells you:</strong></p>
+<table>
+<thead>
+<tr>
+<th>CHECK says</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Run section 4 first"</td>
+<td>run the least squares cell, then CHECK again</td>
+</tr>
+<tr>
+<td>"Set w_mine and b_mine to your answers"</td>
+<td>replace the <code>...</code> with <code>w.item()</code> and <code>b.item()</code></td>
+</tr>
+<tr>
+<td>"Close, but not there yet"</td>
+<td>the number of steps and the learning rate</td>
+</tr>
+<tr>
+<td>"Not yet"</td>
+<td>the minus sign in the step, and that both gradients are wiped</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
 <details>
 <summary>Hint for step 1: make w and b</summary>
 <div>

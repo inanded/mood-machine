@@ -86,6 +86,17 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 1</strong>. Check that working out −log(chance) by hand gives the same loss as PyTorch's <code>nn.CrossEntropyLoss</code>. Then do the YOUR TURN cell: change the scores to make the loss very small, then very big.</p>
 </div>
+<details>
+<summary>Reading the code: the loss</summary>
+<div>
+<ul>
+<li><code>-math.log(chance)</code> is the cross-entropy loss when the model gives the right mood that chance.</li>
+<li><code>[[...]]</code> makes a batch of one face: 1 row of 10 scores.</li>
+<li><code>nn.CrossEntropyLoss()(scores, right)</code> makes the loss function and uses it straight away. <code>right = torch.tensor([0])</code> says the right mood is Happy.</li>
+<li>For the YOUR TURN cell, change only the numbers. The first number is Happy's score: make it much bigger than the rest for a small loss, and much smaller for a big one.</li>
+</ul>
+</div>
+</details>
 <h2 id="changing-the-weights-the-optimiser">Changing the Weights: The Optimiser</h2>
 <div class="video sm"><video controls preload="metadata" playsinline poster="videos/s8_2.jpg" src="videos/s8_2.mp4"></video></div>
 
@@ -124,6 +135,27 @@
 <p><span class="lbl">In your notebook</span></p>
 <p>Run the first cell of <strong>section 2</strong>, then in the FINISH THE LINES cell fill in the three gaps: steps 3 to 5 of the training loop. Then run <strong>section 3</strong>. It trains two fresh MoodNets for one epoch each, from the same starting weights: one with plain gradient descent, one with Adam.</p>
 </div>
+<details>
+<summary>Reading the code: the training loop</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">faces</span><span class="p">,</span> <span class="n">moods</span> <span class="ow">in</span> <span class="n">loader</span><span class="p">:</span>
+    <span class="n">faces</span><span class="p">,</span> <span class="n">moods</span> <span class="o">=</span> <span class="n">faces</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">),</span> <span class="n">moods</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">guesses</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>            <span class="c1"># 1. make guesses</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">guesses</span><span class="p">,</span> <span class="n">moods</span><span class="p">)</span>    <span class="c1"># 2. how wrong were they?</span>
+    <span class="n">optimiser</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>             <span class="c1"># 3. wipe old gradients</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                   <span class="c1"># 4. find new gradients</span>
+    <span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                  <span class="c1"># 5. nudge the weights</span>
+</code></pre></div>
+
+<ul>
+<li>The loop takes one batch at a time until every face has been used once: one <strong>epoch</strong>.</li>
+<li><code>loss_fn(guesses, moods)</code> compares the guesses with the right moods.</li>
+<li>In steps 3 to 5, the <strong>optimiser</strong> wipes and nudges, and the <strong>loss</strong> finds the gradients.</li>
+<li>In the FINISH THE LINES cell, each gap is a method name: the word that goes between the dot and the <code>()</code>.</li>
+<li><code>torch.optim.Adam(model.parameters(), lr=0.001)</code> makes an optimiser for that model's weights. <code>lr</code> is the learning rate.</li>
+</ul>
+</div>
+</details>
 <pre class="out">plain gradient descent after one epoch: 15.2 %
 Adam after one epoch: 74.6 %</pre>
 
@@ -149,6 +181,14 @@ Adam after one epoch: 74.6 %</pre>
 <p>Try the CHANGE ONE THING cell after section 3. Predict first: will an Adam learning rate of 0.01 beat 0.001? What about 0.1? Then run it with each.</p>
 </div>
 <details>
+<summary>Reading the code: changing the learning rate</summary>
+<div>
+<ul>
+<li>Change only the number in <code>my_lr = 0.01</code> and run the cell again. Everything else stays the same, so the learning rate is the only difference.</li>
+</ul>
+</div>
+</details>
+<details>
 <summary>What we found</summary>
 <div>
 <p>After one epoch, 0.001 scored 74.6% and 0.01 scored 69.7%: a little worse. With 0.1 the steps are far too big, and the Mood Machine scored 10.0%: no better than guessing. Adam adjusts each weight's step size, but it can't rescue a learning rate that big.</p>
@@ -161,6 +201,15 @@ Adam after one epoch: 74.6 %</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>Type your PREDICT guess for the accuracy after epoch 1 at the top of the cell, then run <strong>section 4</strong>. Five epochs take one to three minutes. Write down the test accuracy after each one.</p>
 </div>
+<details>
+<summary>Reading the code: five epochs</summary>
+<div>
+<ul>
+<li><code>for epoch in range(1, 6):</code> counts 1, 2, 3, 4, 5.</li>
+<li>Each time round, <code>train_one_epoch(...)</code> trains once through every batch, and <code>check_accuracy(...)</code> marks the model on the test faces.</li>
+</ul>
+</div>
+</details>
 <p>When we ran it:</p>
 <pre class="out">before training: 10.2 %
 epoch 1  last batch loss 0.881  test accuracy 76.0 %
@@ -222,6 +271,42 @@ epoch 5  last batch loss 0.187  test accuracy 86.7 %</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>Go to <strong>section 6</strong>. Write code under each comment, then run the <strong>CHECK</strong> cell. After one epoch your Mood Machine should score over 60%.</p>
 </div>
+<details>
+<summary>Reading the code: pieces for your loop</summary>
+<div>
+<table>
+<thead>
+<tr>
+<th>You need to</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>build and move a model</td>
+<td><code>MoodNet().to(device)</code></td>
+</tr>
+<tr>
+<td>make a loss function</td>
+<td><code>nn.CrossEntropyLoss()</code></td>
+</tr>
+<tr>
+<td>make an optimiser for <strong>your</strong> model</td>
+<td><code>torch.optim.Adam(my_model.parameters(), lr=0.001)</code></td>
+</tr>
+<tr>
+<td>switch on training mode</td>
+<td><code>my_model.train()</code></td>
+</tr>
+<tr>
+<td>take batches</td>
+<td><code>for faces, moods in train_loader:</code> with every line inside indented by 4 spaces</td>
+</tr>
+</tbody>
+</table>
+<p>Inside the loop, use the same five steps as <code>train_one_epoch</code> above, with your own names. Use the same names as the CHECK cell expects: it marks <code>my_model</code>.</p>
+</div>
+</details>
 <details>
 <summary>Hint for steps 1 to 3: the model, loss and optimiser</summary>
 <div>

@@ -83,6 +83,40 @@
 <p>Then run the first two cells of your notebook to check.</p>
 </div>
 <details>
+<summary>Reading the code: the forward pass</summary>
+<div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Maths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z = W @ x</code></td>
+<td>z1 = W11 × x1 + W12 × x2, and the same for z2</td>
+</tr>
+<tr>
+<td><code>h = torch.relu(z)</code></td>
+<td>h1 = ReLU(z1), h2 = ReLU(z2)</td>
+</tr>
+<tr>
+<td><code>output = v @ h</code></td>
+<td>v1 × h1 + v2 × h2</td>
+</tr>
+<tr>
+<td><code>loss = (output - target) ** 2</code></td>
+<td>(output − 3)²</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>W</code> is a table with one row per hidden neuron. <code>@</code> does each row times the inputs, added up.</li>
+</ul>
+</div>
+</details>
+<details>
 <summary>Check</summary>
 <div>
 <p>z1 = 0.5 + 0.5 = 1, so h1 = 1. z2 = −0.5 + 1 = 0.5, so h2 = 0.5. Output = 1 + 1 = 2. Loss = (2 − 3)² = 1. The output is too small.</p>
@@ -140,6 +174,19 @@
 </ol>
 <p>Only step through the diagram after you've tried each one.</p>
 </div>
+<details>
+<summary>Reading the code: typing your gradients</summary>
+<div>
+<div class="hl"><pre><span></span><code><span class="n">d_v</span> <span class="o">=</span> <span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="n">d_W</span> <span class="o">=</span> <span class="p">[[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span>
+</code></pre></div>
+
+<ul>
+<li>Replace each <code>...</code> with a number. Keep the brackets and commas.</li>
+<li><code>d_v</code> has 2 numbers, one per output weight. <code>d_W</code> has 2 rows of 2, the same shape as <code>W</code>: row 1 is for hidden neuron 1.</li>
+</ul>
+</div>
+</details>
 <div data-widget="backprop"></div>
 
 <div class="box do">
@@ -153,6 +200,15 @@ PyTorch gradients for W: [[-2.0, -4.0], [-4.0, -8.0]]</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>In the CHANGE ONE THING cell, the first input changes from 1 to 3. Predict first: which gradients will change, and will any become 0? Then run it.</p>
 </div>
+<details>
+<summary>Reading the code: the copy of W</summary>
+<div>
+<ul>
+<li><code>W.detach().clone().requires_grad_(True)</code> makes a fresh copy of <code>W</code> that can learn. Read it left to right: cut it loose from earlier calculations, copy it, switch on gradients.</li>
+<li>Change the first number in <code>x2 = torch.tensor([3.0, 2.0])</code> to try other inputs.</li>
+</ul>
+</div>
+</details>
 <details>
 <summary>What happens</summary>
 <div>
@@ -184,6 +240,15 @@ PyTorch gradients for W: [[-2.0, -4.0], [-4.0, -8.0]]</pre>
 <p>Run <strong>section 3</strong>. With a learning rate of 0.01, one step brings the loss down from 1 to 0.22. Then do the YOUR TURN cell with a learning rate of 0.05.</p>
 </div>
 <details>
+<summary>Reading the code: one step downhill</summary>
+<div>
+<ul>
+<li><code>loss_after_step(learning_rate)</code> takes one step with that learning rate and gives back the new loss.</li>
+<li>For the YOUR TURN cell: <code>print(loss_after_step(0.05))</code></li>
+</ul>
+</div>
+</details>
+<details>
 <summary>What happens with 0.05?</summary>
 <div>
 <p>The loss goes <strong>up</strong>, to 2.98. The step is so big that the output jumps from 2 to about 4.7: further past the target than it started below it. It's the same overshoot as the bounce line with a learning rate of 0.8.</p>
@@ -193,6 +258,15 @@ PyTorch gradients for W: [[-2.0, -4.0], [-4.0, -8.0]]</pre>
 <p><span class="lbl">In your notebook</span></p>
 <p>Run <strong>section 4</strong>. It builds the same shape of network with PyTorch layers, like MoodNet, and prints every gradient. Look for a hidden neuron whose gradients are all 0.</p>
 </div>
+<details>
+<summary>Reading the code: nn.Sequential</summary>
+<div>
+<ul>
+<li><code>nn.Sequential(nn.Linear(2, 2), nn.ReLU(), nn.Linear(2, 1))</code> builds a network from layers in order, without writing a class.</li>
+<li><code>p.grad.flatten().tolist()</code> lays each gradient out as one ordinary list for printing.</li>
+</ul>
+</div>
+</details>
 <details>
 <summary>Why are some gradients 0?</summary>
 <div>
