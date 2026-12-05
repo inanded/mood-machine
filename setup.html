@@ -20,7 +20,7 @@
   <p class="lede">You write and run all your code in Jupyter Notebook, which opens in your web browser. Step 1 is for Session 2 only. Steps 2 and 3 are how you start every lesson.</p>
 </div></div>
 <div class="page with-toc p-setup">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#1-set-up-your-folder">1. Set Up Your Folder</a></li><li><a href="#2-start-jupyter">2. Start Jupyter</a></li><li><a href="#3-open-today-s-notebook">3. Open Today's Notebook</a></li><li><a href="#4-run-code">4. Run Code</a></li><li><a href="#5-when-you-see-a-red-box">5. When You See a Red Box</a></li><li><a href="#6-save-and-stop">6. Save and Stop</a></li></ol></div></aside>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#1-set-up-your-folder">1. Set Up Your Folder</a></li><li><a href="#2-start-jupyter">2. Start Jupyter</a></li><li><a href="#3-open-today-s-notebook">3. Open Today's Notebook</a></li><li><a href="#4-run-code">4. Run Code</a></li><li><a href="#5-when-you-see-a-red-box">5. When You See a Red Box</a></li><li><a href="#6-save-and-stop">6. Save and Stop</a></li><li><a href="#7-working-at-home">7. Working at Home</a></li></ol></div></aside>
   <main id="main"><h2 id="1-set-up-your-folder">1. Set Up Your Folder</h2>
 <p>All your work for the unit lives in one folder. You only do this once.</p>
 <ol>
@@ -46,16 +46,7 @@
 
 <p>If the browser doesn't open, look near the bottom of the black window for a line starting <strong>http://localhost:8888/tree?token=</strong>. Copy the whole line into your browser's address bar.</p>
 <p>If your browser warns about downloading <code>Start Jupyter.bat</code>, choose <strong>Keep anyway</strong>. If Windows SmartScreen says "Windows protected your PC", click <strong>More info</strong> then <strong>Run anyway</strong> — or ask your teacher. If the black window shows an error message, read it or show your teacher.</p>
-<details>
-<summary>Working at home, or on Mac / Linux?</summary>
-<div>
-<p>Install Python 3 (3.11–3.13), then install the packages this unit uses in a terminal:</p>
-<div class="hl"><pre><span></span><code>pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install matplotlib pillow notebook
-</code></pre></div>
-<p>On macOS or Linux, omit the <code>--index-url ...</code> part, open a terminal inside your <code>mood-machine</code> folder, and run <code>python3 -m notebook</code> instead of <code>Start Jupyter.bat</code>.</p>
-</div>
-</details>
+<p><strong>Working at home, or on a Mac?</strong> See <a href="#7-working-at-home">7. Working at Home</a> for step-by-step instructions.</p>
 <h2 id="3-open-today-s-notebook">3. Open Today's Notebook</h2>
 <p>A notebook is a file that holds your code and what it printed. Each session has a starter notebook with the code and tasks for that lesson.</p>
 <ol>
@@ -126,7 +117,103 @@ pip install matplotlib pillow notebook
 <li>Close the black window. That stops Jupyter.</li>
 </ol>
 <p><strong>Next lesson:</strong> double-click Start Jupyter again. If you want to go back to an old notebook, open it and choose <strong>Run</strong>, then <strong>Run All Cells</strong>. Python forgets everything when Jupyter stops, so this runs your code again.</p>
-  <div class="prevnext"><a class="pn prev" href="index.html"><small>Back</small>The Mood Machine</a><a class="pn next" href="session1.html"><small>Next</small>Can a Computer Read a Face?</a></div>
+  <h2 id="7-working-at-home">7. Working at Home</h2>
+<p>On a school computer your teacher has already installed everything. To work on the Mood Machine on your own computer, you need to install four things once: <strong>Python</strong>, <strong>PyTorch</strong>, <strong>matplotlib</strong> and <strong>Jupyter</strong>. It takes about 20 minutes, most of it waiting for downloads (a few hundred MB). If it's a family computer, check with whoever looks after it first.</p>
+<p>You need a Windows PC or a Mac. Chromebooks, iPads and phones can't run it.</p>
+<h3>On Windows</h3>
+<p><strong>Step 1. Install Python.</strong> Open the <strong>Microsoft Store</strong>, search for <strong>Python Install Manager</strong>, and click <strong>Install</strong>. (You can also download it from <a href="https://www.python.org/downloads/">python.org/downloads</a>.)</p>
+<p><strong>Step 2. Open Command Prompt.</strong> Click Start, type <code>cmd</code>, and open <strong>Command Prompt</strong>. A black window appears. You type each command below, then press <strong>Enter</strong>, and wait until a new line ending in <code>&gt;</code> appears before typing the next one.</p>
+<p><strong>Step 3. Install Python 3.13</strong>, the version the school uses:</p>
+<div class="hl"><pre><span></span><code>py install 3.13
+</code></pre></div>
+
+<p>If it asks whether to add a folder to your PATH, type <code>y</code> and press Enter.</p>
+<p><strong>Step 4. Check it worked:</strong></p>
+<div class="hl"><pre><span></span><code>py -3.13 --version
+</code></pre></div>
+
+<p>You should see <code>Python 3.13</code> followed by more numbers.</p>
+<p><strong>Step 5. Install the libraries.</strong> Type these two lines, one at a time. The first is the big one and can take several minutes.</p>
+<div class="hl"><pre><span></span><code>py -3.13 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+py -3.13 -m pip install matplotlib pillow notebook
+</code></pre></div>
+
+<p>Lots of text scrolls past. It has worked when it ends with <code>Successfully installed</code> and a list of names. A yellow WARNING about something "not on PATH" is fine: ignore it.</p>
+<p><strong>Step 6. Make your folder.</strong> Follow <a href="#1-set-up-your-folder">1. Set Up Your Folder</a> above: a <code>mood-machine</code> folder in Documents, with <code>emoji_faces.py</code> and <code>Start Jupyter.bat</code> in it.</p>
+<p><strong>Step 7. Check everything.</strong> Double-click <strong>Start Jupyter</strong>, then download <a href="downloads/setup-check.ipynb">setup-check.ipynb</a> into your folder, open it and run it. The last line should say <strong>ALL 12 CHECKS PASSED</strong>.</p>
+<p>From now on, it works just like school: double-click Start Jupyter, then download each session's starter notebook from the top of its page.</p>
+<h3>On a Mac</h3>
+<p><strong>Step 1. Install Python 3.13.</strong> Go to <a href="https://www.python.org/downloads/macos/">python.org/downloads/macos</a>, download the newest <strong>Python 3.13</strong> macOS installer, open it and follow the steps.</p>
+<p><strong>Step 2. Open Terminal.</strong> Press <strong>Cmd + Space</strong>, type <code>Terminal</code> and press Enter. You type each command below, then press <strong>Return</strong>.</p>
+<p><strong>Step 3. Check it worked:</strong></p>
+<div class="hl"><pre><span></span><code>python3.13 --version
+</code></pre></div>
+
+<p><strong>Step 4. Install the libraries.</strong> This can take several minutes:</p>
+<div class="hl"><pre><span></span><code>python3.13 -m pip install torch torchvision matplotlib pillow notebook
+</code></pre></div>
+
+<p>It has worked when it ends with <code>Successfully installed</code> and a list of names.</p>
+<p><strong>Step 5. Make your folder.</strong> In Finder, open Documents and make a folder called <code>mood-machine</code>. Download <code>emoji_faces.py</code> from <a href="#1-set-up-your-folder">1. Set Up Your Folder</a> into it. You don't need <code>Start Jupyter.bat</code>: that's for Windows.</p>
+<p><strong>Step 6. Start Jupyter.</strong> In Terminal:</p>
+<div class="hl"><pre><span></span><code>cd ~/Documents/mood-machine
+python3.13 -m notebook
+</code></pre></div>
+
+<p>Your browser opens the Jupyter page. Leave Terminal open while you work. To stop, click in Terminal and press <strong>Ctrl + C</strong>. Next time, open Terminal and type the same two lines.</p>
+<p><strong>Step 7. Check everything</strong> with <a href="downloads/setup-check.ipynb">setup-check.ipynb</a>, as in step 7 for Windows.</p>
+<h3>On Linux</h3>
+<p>Install Python 3.11 or newer and the <code>venv</code> module with your package manager (on Ubuntu: <code>sudo apt install python3 python3-venv</code>). Then:</p>
+<div class="hl"><pre><span></span><code>cd ~/Documents/mood-machine
+python3 -m venv .venv
+source .venv/bin/activate
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install matplotlib pillow notebook
+python -m notebook
+</code></pre></div>
+
+<p>Next time: <code>cd ~/Documents/mood-machine</code>, then <code>source .venv/bin/activate</code>, then <code>python -m notebook</code>.</p>
+<h3>If Something Goes Wrong</h3>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'py' is not recognized</code> (Windows)</td>
+<td>The install manager isn't installed, or Windows hasn't noticed it yet. Close Command Prompt, open a new one and try again. If it still fails, click Start, open <strong>Manage app execution aliases</strong>, and switch the Python aliases off and on again.</td>
+</tr>
+<tr>
+<td><code>command not found: python3.13</code> (Mac)</td>
+<td>Python 3.13 isn't installed yet, or Terminal was open before you installed it. Close Terminal, open a new one and try again.</td>
+</tr>
+<tr>
+<td><code>No matching distribution found for torch</code></td>
+<td>The Python version is too old. PyTorch needs Python 3.11 or newer: use the 3.13 commands above exactly.</td>
+</tr>
+<tr>
+<td><code>externally-managed-environment</code></td>
+<td>You're using a Python that belongs to your system (common on Linux, or a Mac with Homebrew). Use the Linux steps, which make a separate space just for this project.</td>
+</tr>
+<tr>
+<td>Start Jupyter opens and closes, or says "Could not start Jupyter"</td>
+<td>Jupyter isn't installed for Python 3.13. Run the step 5 commands again.</td>
+</tr>
+<tr>
+<td><code>No module named 'emoji_faces'</code> in a notebook</td>
+<td><code>emoji_faces.py</code> isn't in the same folder as the notebook.</td>
+</tr>
+<tr>
+<td>The download stops or says it timed out</td>
+<td>Run the same line again: pip carries on where it left off.</td>
+</tr>
+</tbody>
+</table>
+<p>When setup-check passes at home and at school, your notebooks will behave the same on both. Save your notebooks somewhere you can reach from both, such as OneDrive, or email them to yourself.</p>
+<div class="prevnext"><a class="pn prev" href="index.html"><small>Back</small>The Mood Machine</a><a class="pn next" href="session1.html"><small>Next</small>Can a Computer Read a Face?</a></div>
   </main>
 </div>
 <footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
