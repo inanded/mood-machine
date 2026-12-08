@@ -3,27 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cheatsheet | The Mood Machine</title>
+<title>Cheat Sheet | The Mood Machine</title>
 <link rel="icon" href="../assets/img/mark.svg">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/v2.css">
 </head>
 <body data-page="cheatsheet">
-<a class="skip-link" href="#main">Skip to the lesson</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="../assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="session12.html">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html" class="here">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html" class="here" aria-current="page">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
-  <div class="kicker"></div>
-  <h1>cheatsheet</h1>
-  <p class="lede"></p>
+  <div class="kicker">Reference</div>
+  <h1>Cheat Sheet</h1>
+  <p class="lede">Every piece of code you need, session by session, in the order you meet it. The machinery helpers are at the end.</p>
 </div></div>
-<div class="page no-toc p-cheatsheet">
-  
-  <main id="main"><p>Coming soon.</p>
-  <div class="prevnext"><a class="pn prev" href="syntax.html"><small>Back</small>syntax</a><a class="pn next" href="glossary.html"><small>Next</small>glossary</a></div>
+<div class="page with-toc p-cheatsheet">
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#session-1-meet-the-mood-machine">Session 1: Meet the Mood Machine</a></li><li><a href="#session-2-a-face-is-numbers">Session 2: A Face Is Numbers</a></li><li><a href="#session-3-from-numbers-to-a-guess">Session 3: From Numbers to a Guess</a></li><li><a href="#session-4-how-wrong-was-it">Session 4: How Wrong Was It?</a></li><li><a href="#session-5-walking-downhill">Session 5: Walking Downhill</a></li><li><a href="#session-6-feeding-the-machine">Session 6: Feeding the Machine</a></li><li><a href="#session-7-build-moodnet">Session 7: Build MoodNet</a></li><li><a href="#session-8-train-it">Session 8: Train It</a></li><li><a href="#session-9-how-the-blame-flows">Session 9: How the Blame Flows</a></li><li><a href="#session-10-catch-it-out">Session 10: Catch It Out</a></li><li><a href="#session-11-three-piles-of-faces">Session 11: Three Piles of Faces</a></li><li><a href="#session-12-the-challenge">Session 12: The Challenge</a></li><li><a href="#the-training-loop">The Training Loop</a></li><li><a href="#machinery-helpers">Machinery Helpers</a></li></ol></div></aside>
+  <main id="main"><h2 id="session-1-meet-the-mood-machine">Session 1: Meet the Mood Machine</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shift + Enter</code></td>
+<td>Runs the cell you've clicked on, then moves to the next one. Work from the top down.</td>
+</tr>
+<tr>
+<td><code>machine = quick_machine()</code></td>
+<td>Makes 8,000 faces, builds a Mood Machine and trains it. <code>machine =</code> keeps the trained machine under that name.</td>
+</tr>
+<tr>
+<td><code>show_guesses(machine)</code></td>
+<td>Shows ten faces the machine has never seen, with its guesses. Green is right, red is wrong.</td>
+</tr>
+<tr>
+<td><code>picture, mood = make_face(42)</code></td>
+<td>Makes face number 42. You get two things back: the picture and its mood number.</td>
+</tr>
+<tr>
+<td><code>read_mood(machine, picture)</code></td>
+<td>The machine's guess for one picture, and how sure it is, such as <code>('Happy', 0.93)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session1.html">Session 1 page</a></p>
+<h2 id="session-2-a-face-is-numbers">Session 2: A Face Is Numbers</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>torch.tensor([2.1, -0.4, 0.3])</code></td>
+<td>Makes a tensor from a list of numbers. A list of lists makes a table: each inner list is one row.</td>
+</tr>
+<tr>
+<td><code>torch.zeros(3, 4, 4)</code></td>
+<td>Makes a tensor full of 0s with that shape: a tiny 4 × 4 picture, all black.</td>
+</tr>
+<tr>
+<td><code>picture.shape</code></td>
+<td>How big the tensor is in each direction, such as <code>torch.Size([3, 4, 4])</code>.</td>
+</tr>
+<tr>
+<td><code>picture[1, 0, 2] = 1.0</code></td>
+<td>Sets one number: colour 1 (green), row 0, column 2. Counting starts at 0, so row 0 is the top row.</td>
+</tr>
+<tr>
+<td><code>picture[1, 0, :] = 1.0</code></td>
+<td>A colon means "all of them": green, row 0, <strong>every</strong> column. The whole top row turns green.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session2.html">Session 2 page</a></p>
+<h2 id="session-3-from-numbers-to-a-guess">Session 3: From Numbers to a Guess</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputs * weights</code></td>
+<td>Multiplies matching numbers: first by first, second by second. Every pair at once.</td>
+</tr>
+<tr>
+<td><code>.sum()</code></td>
+<td>Adds up every number in a tensor. <code>(inputs * weights).sum() + bias</code> is one neuron.</td>
+</tr>
+<tr>
+<td><code>torch.relu(x)</code></td>
+<td>ReLU: negative numbers become 0, everything else stays the same.</td>
+</tr>
+<tr>
+<td><code>scores.argmax()</code></td>
+<td>The <strong>position</strong> of the biggest number, not the number itself. Add <code>.item()</code> to get an ordinary number.</td>
+</tr>
+<tr>
+<td><code>CLASSES[3]</code></td>
+<td>The mood name at position 3: <code>'Surprised'</code>. Positions start at 0, with Happy.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session3.html">Session 3 page</a></p>
+<h2 id="session-4-how-wrong-was-it">Session 4: How Wrong Was It?</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def predict(drop, w, b):</code></td>
+<td>Makes your own function called <code>predict</code>. The indented lines under it are what it does. You only need to read this one, not write it.</td>
+</tr>
+<tr>
+<td><code>return w * drop + b</code></td>
+<td>Gives back the answer. With a tensor of drop heights, this works out every prediction at once.</td>
+</tr>
+<tr>
+<td><code>errors ** 2</code></td>
+<td><code>**</code> means "to the power of". <code>** 2</code> squares every number, so every error becomes positive.</td>
+</tr>
+<tr>
+<td><code>.mean()</code></td>
+<td>The average of every number in a tensor. Add <code>.item()</code> to get an ordinary number.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session4.html">Session 4 page</a></p>
+<h2 id="session-5-walking-downhill">Session 5: Walking Downhill</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>w = torch.tensor(0.0, requires_grad=True)</code></td>
+<td>A knob PyTorch keeps track of, so it can work out its gradient later.</td>
+</tr>
+<tr>
+<td><code>loss.backward()</code></td>
+<td>Works out the gradient of the loss for every knob that has <code>requires_grad=True</code>.</td>
+</tr>
+<tr>
+<td><code>w.grad</code></td>
+<td>The gradient for knob <code>w</code>, stored after <code>.backward()</code>.</td>
+</tr>
+<tr>
+<td><code>learning_rate = 0.1</code></td>
+<td>The size of each step. You'll try several.</td>
+</tr>
+<tr>
+<td><code>for step in range(200):</code></td>
+<td>Repeats the indented lines 200 times, with <code>step</code> counting 0, 1, 2 and so on.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session5.html">Session 5 page</a></p>
+<h2 id="session-6-feeding-the-machine">Session 6: Feeding the Machine</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>picture, mood = make_face(42)</code></td>
+<td>Face number 42, and its mood. The same seed gives the same face every time.</td>
+</tr>
+<tr>
+<td><code>training = get_faces(12000, first_seed=0)</code></td>
+<td>A pile of 12,000 faces, made from seeds 0 to 11,999, each already through <code>get_ready</code>.</td>
+</tr>
+<tr>
+<td><code>len(training)</code></td>
+<td>How many faces are in the pile.</td>
+</tr>
+<tr>
+<td><code>DataLoader(training, batch_size=64, shuffle=True)</code></td>
+<td>Serves the faces 64 at a time, in a new random order every epoch.</td>
+</tr>
+<tr>
+<td><code>for batch, moods in loader:</code></td>
+<td>Each time round the loop, <code>batch</code> holds 64 faces and <code>moods</code> holds their 64 labels.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session6.html">Session 6 page</a></p>
+<h2 id="session-7-build-moodnet">Session 7: Build MoodNet</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn.Sequential(...)</code></td>
+<td>Stacks layers in order. A face goes in at the top and comes out of the bottom.</td>
+</tr>
+<tr>
+<td><code>nn.Flatten()</code></td>
+<td>Turns each face from shape (3, 32, 32) into one row of 3,072 numbers.</td>
+</tr>
+<tr>
+<td><code>nn.Linear(3072, 256)</code></td>
+<td>A layer of 256 neurons, each taking all 3,072 numbers in. That's 3,072 × 256 weights plus 256 biases.</td>
+</tr>
+<tr>
+<td><code>nn.ReLU()</code></td>
+<td>The switch from Session 3: negatives become 0.</td>
+</tr>
+<tr>
+<td><code>scores = machine(batch)</code></td>
+<td>Pushes a whole batch through the network. You get ten scores for every face.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session7.html">Session 7 page</a></p>
+<h2 id="session-8-train-it">Session 8: Train It</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loss_fn = nn.CrossEntropyLoss()</code></td>
+<td>Makes the loss function. <code>loss_fn(guesses, moods)</code> gives one number for how wrong a batch of guesses is.</td>
+</tr>
+<tr>
+<td><code>optimiser = torch.optim.Adam(machine.parameters(), lr=0.001)</code></td>
+<td>Makes an optimiser that will nudge every knob in the machine. <code>lr</code> is the learning rate.</td>
+</tr>
+<tr>
+<td><code>optimiser.zero_grad()</code></td>
+<td>Step 1: clear the old blame, so this batch's gradients don't pile on top of the last ones.</td>
+</tr>
+<tr>
+<td><code>loss.backward()</code></td>
+<td>Step 4: find the blame. This is <strong>back propagation</strong>: it works out every knob's gradient.</td>
+</tr>
+<tr>
+<td><code>optimiser.step()</code></td>
+<td>Step 5: nudge every knob a small step downhill.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session8.html">Session 8 page</a></p>
+<h2 id="session-9-how-the-blame-flows">Session 9: How the Blame Flows</h2>
+<p>No new code. <a href="session9.html">Session 9</a> is worked by hand.</p>
+<h2 id="session-10-catch-it-out">Session 10: Catch It Out</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>machine = load_mood_machine("mood_machine.pth")</code></td>
+<td>Rebuilds the six layers and loads the numbers you saved in Session 8.</td>
+</tr>
+<tr>
+<td><code>read_drawing(machine, "my_happy.png")</code></td>
+<td>Shrinks a picture file to 32 × 32 and returns the machine's guess and how sure it is.</td>
+</tr>
+<tr>
+<td><code>torch.flip(face, dims=[1])</code></td>
+<td>Turns a face upside down. <code>dims=[1]</code> flips the rows: the top row goes to the bottom.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session10.html">Session 10 page</a></p>
+<h2 id="session-11-three-piles-of-faces">Session 11: Three Piles of Faces</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>training, validation, test = split_faces()</code></td>
+<td>Makes the three piles at once. No face is in more than one pile.</td>
+</tr>
+<tr>
+<td><code>train_mood_machine(training, validation)</code></td>
+<td>Builds and trains a machine, printing its training and validation scores after every epoch.</td>
+</tr>
+<tr>
+<td><code>how_many=300, epochs=30, report_every=5</code></td>
+<td>Settings you can add inside the brackets: train on only 300 faces, for 30 epochs, printing the scores every 5 epochs.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="session11.html">Session 11 page</a></p>
+<h2 id="session-12-the-challenge">Session 12: The Challenge</h2>
+<p>No new code: you use the settings and helpers you met in Session 11, and the training loop from Session 8. <a href="session12.html">Session 12 page</a></p>
+<h2 id="the-training-loop">The Training Loop</h2>
+<p>Every time you see this pattern, it's the five steps from Session 8:</p>
+<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">batch</span><span class="p">,</span> <span class="n">moods</span> <span class="ow">in</span> <span class="n">loader</span><span class="p">:</span>
+    <span class="n">optimiser</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>                 <span class="c1"># 1. clear the old blame</span>
+    <span class="n">guesses</span> <span class="o">=</span> <span class="n">machine</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>              <span class="c1"># 2. guess</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">guesses</span><span class="p">,</span> <span class="n">moods</span><span class="p">)</span>        <span class="c1"># 3. how wrong?</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                       <span class="c1"># 4. find the blame (back propagation)</span>
+    <span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                      <span class="c1"># 5. nudge the knobs</span>
+</code></pre></div>
+
+<h2 id="machinery-helpers">Machinery Helpers</h2>
+<p>These live in <code>emoji_faces.py</code>. You use them without reading inside them, and each one is opened up at the session shown.</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>What it does</th>
+<th>Opened in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quick_machine()</code></td>
+<td>Makes 8,000 faces, builds a machine and trains it for 10 rounds</td>
+<td>Sessions 6 to 8</td>
+</tr>
+<tr>
+<td><code>show(picture)</code></td>
+<td>Draws a face or a tensor</td>
+<td>Session 6</td>
+</tr>
+<tr>
+<td><code>show_faces(10)</code></td>
+<td>Draws faces with their moods</td>
+<td>Extra in Session 2</td>
+</tr>
+<tr>
+<td><code>show_guesses(machine)</code></td>
+<td>New faces with the machine's guesses, green if right</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td><code>show_batch(batch, moods)</code></td>
+<td>Faces from a batch, with guesses if you give them</td>
+<td>Session 6</td>
+</tr>
+<tr>
+<td><code>as_numbers(picture)</code></td>
+<td>A face as a tensor of numbers from 0 to 1</td>
+<td>Session 2</td>
+</tr>
+<tr>
+<td><code>get_ready(picture)</code></td>
+<td>Numbers scaled and centred round 0, ready for a machine</td>
+<td>Session 6</td>
+</tr>
+<tr>
+<td><code>scores_for(machine, picture)</code></td>
+<td>The machine's ten scores for one face</td>
+<td>Session 3</td>
+</tr>
+<tr>
+<td><code>plot_function(f)</code></td>
+<td>Draws a graph of a function such as ReLU</td>
+<td>Extra in Session 3</td>
+</tr>
+<tr>
+<td><code>plot_fit(drop, bounce, w, b)</code></td>
+<td>Your data, the model's line and its errors</td>
+<td>Extra in Session 4</td>
+</tr>
+<tr>
+<td><code>step_downhill(knobs, learning_rate)</code></td>
+<td>One step of gradient descent for each knob</td>
+<td>Extra in Session 5</td>
+</tr>
+<tr>
+<td><code>get_faces(how_many, first_seed)</code></td>
+<td>A pile of faces, ready for a machine</td>
+<td>Olympiad page</td>
+</tr>
+<tr>
+<td><code>count_knobs(machine)</code></td>
+<td>How many weights and biases a machine has</td>
+<td>Extra in Session 7</td>
+</tr>
+<tr>
+<td><code>check_accuracy(machine, faces)</code></td>
+<td>The percentage of faces it gets right</td>
+<td>Extra in Session 8</td>
+</tr>
+<tr>
+<td><code>save_mood_machine(machine, name)</code> / <code>load_mood_machine(name)</code></td>
+<td>Save a trained machine, and load it back</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td><code>read_mood(machine, picture)</code> / <code>read_drawing(machine, file)</code></td>
+<td>The guess for one face or one picture file</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td><code>mood_report(machine, faces)</code></td>
+<td>Accuracy for each mood, and the commonest mix-ups</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td><code>upside_down(faces)</code></td>
+<td>The same faces, turned upside down</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td><code>split_faces()</code> / <code>train_mood_machine(...)</code></td>
+<td>Three piles of faces, and a whole training run</td>
+<td>Sessions 11 and 12</td>
+</tr>
+</tbody>
+</table>
+  <div class="prevnext"><a class="pn prev" href="syntax.html"><small>Back</small>Python Syntax</a><a class="pn next" href="glossary.html"><small>Next</small>Glossary</a></div>
   </main>
 </div>
 <footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>

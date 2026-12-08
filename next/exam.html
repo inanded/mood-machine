@@ -3,27 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>exam | The Mood Machine</title>
+<title>Exam Terms | The Mood Machine</title>
 <link rel="icon" href="../assets/img/mark.svg">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/v2.css">
 </head>
 <body data-page="exam">
-<a class="skip-link" href="#main">Skip to the lesson</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="../assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="session12.html">12</a><a href="exam.html" class="here">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html" class="here" aria-current="page">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
-  <div class="kicker"></div>
-  <h1>exam</h1>
-  <p class="lede"></p>
+  <div class="kicker">Revision</div>
+  <h1>Exam Terms</h1>
+  <p class="lede">The Cambridge 9618 machine learning terms, each linked to the session where the Mood Machine used it, then practice questions with what a full answer includes.</p>
 </div></div>
-<div class="page no-toc p-exam">
-  
-  <main id="main"><p>Coming soon.</p>
-  <div class="prevnext"><a class="pn prev" href="session12.html"><small>Back</small>Session 12</a><a class="pn next" href="syntax.html"><small>Next</small>syntax</a></div>
+<div class="page with-toc p-exam">
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#terms-you-met-building-the-machine">Terms You Met Building the Machine</a></li><li><a href="#three-ways-a-machine-can-learn">Three Ways a Machine Can Learn</a></li><li><a href="#practice-questions">Practice Questions</a></li></ol></div></aside>
+  <main id="main"><h2 id="terms-you-met-building-the-machine">Terms You Met Building the Machine</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>In plain English</th>
+<th>Where you met it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine learning</td>
+<td>The computer finds its own rules from examples instead of following rules a person wrote</td>
+<td><a href="session1.html">Session 1</a></td>
+</tr>
+<tr>
+<td>Supervised learning, label</td>
+<td>Learning from examples that come with the right answer (the label)</td>
+<td><a href="session1.html">Session 1</a></td>
+</tr>
+<tr>
+<td>Artificial neural network</td>
+<td>Layers of neurons: an input layer, hidden layers and an output layer</td>
+<td><a href="session3.html">Sessions 3</a> and <a href="session7.html">7</a></td>
+</tr>
+<tr>
+<td>Neuron, weight, bias</td>
+<td>A neuron multiplies each input by a weight, adds them up and adds a bias</td>
+<td><a href="session3.html">Session 3</a></td>
+</tr>
+<tr>
+<td>Activation function (ReLU)</td>
+<td>Bends the neuron's output; ReLU turns negatives into 0</td>
+<td><a href="session3.html">Session 3</a></td>
+</tr>
+<tr>
+<td>Deep learning</td>
+<td>Machine learning with neural networks that have many hidden layers</td>
+<td><a href="session1.html">Sessions 1</a> and <a href="session7.html">7</a></td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Predicting a number, such as a bounce height</td>
+<td><a href="session4.html">Session 4</a></td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Predicting a category, such as a mood</td>
+<td><a href="session4.html">Session 4</a></td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>One number for how wrong a model is: mean squared error for regression, cross-entropy for classification</td>
+<td><a href="session4.html">Sessions 4</a> and <a href="session8.html">8</a></td>
+</tr>
+<tr>
+<td>Gradient descent, learning rate</td>
+<td>Repeatedly stepping each weight downhill; the learning rate sets the step size</td>
+<td><a href="session5.html">Session 5</a></td>
+</tr>
+<tr>
+<td>Back propagation</td>
+<td>Working backwards from the loss, multiplying along each path (the chain rule), to find every weight's gradient</td>
+<td><a href="session8.html">Sessions 8</a> and <a href="session9.html">9</a></td>
+</tr>
+<tr>
+<td>Training, validation and test data</td>
+<td>Faces that teach, faces that choose, faces that judge once</td>
+<td><a href="session11.html">Session 11</a></td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Memorising the training data instead of learning the pattern</td>
+<td><a href="session11.html">Session 11</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-ways-a-machine-can-learn">Three Ways a Machine Can Learn</h2>
+<p>The Mood Machine uses supervised learning. The exam also asks about two other kinds.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What the data looks like</th>
+<th>Example</th>
+<th>Why use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised</td>
+<td>Every example has the right answer (a label)</td>
+<td>Faces labelled with their mood</td>
+<td>When you have labelled examples and want to predict the label for new ones</td>
+</tr>
+<tr>
+<td>Unsupervised</td>
+<td>No answers at all. The system finds groups or patterns itself (clustering)</td>
+<td>Sorting shoppers into groups that buy similar things</td>
+<td>When labels don't exist or would cost too much to make</td>
+</tr>
+<tr>
+<td>Reinforcement</td>
+<td>No answers, only a reward or penalty after actions</td>
+<td>A program learning a game by playing it over and over</td>
+<td>For sequences of decisions where the payoff comes later</td>
+</tr>
+</tbody>
+</table>
+<p>Reinforcement learning has its own words. The learner is the <strong>agent</strong>. The world it acts in is the <strong>environment</strong>. Each move is an <strong>action</strong>, and after it the agent gets a <strong>reward</strong> (or a penalty). Over time it learns a <strong>policy</strong>: a way of choosing actions that earns the most reward.</p>
+<p><strong>Deep learning</strong> suits pictures, sound and text, where the patterns are too hard to describe in rules. The network learns its own features from the raw data, as the Mood Machine did from 3,072 numbers.</p>
+<p>Sort these into the three kinds:</p>
+<div data-widget="sort"></div>
+
+<h2 id="practice-questions">Practice Questions</h2>
+<div class="exit">
+<ol>
+<li>Explain the difference between normal programming and machine learning. Use the Mood Machine as your example. <strong>[2]</strong> <details><summary>What a full answer includes</summary>In normal programming a person writes the rules, such as "if the mouth curves up, say Happy". In machine learning the computer works out its own rules from many labelled examples, such as thousands of faces with their moods.</details></li>
+<li>A robot learns to walk by trying movements and gets a point each time it moves forward without falling. Which kind of learning is this? Explain how you know. <strong>[2]</strong> <details><summary>What a full answer includes</summary>Reinforcement learning. The robot (agent) isn't given right answers. It takes actions in its environment and gets a reward for good ones.</details></li>
+<li>A shop wants to sort its customers into groups with similar buying habits, without deciding the groups in advance. Which kind of learning should it use, and why? <strong>[2]</strong> <details><summary>What a full answer includes</summary>Unsupervised learning (clustering). There are no labels and the groups aren't known in advance, so the system has to find them itself.</details></li>
+<li>What is deep learning, and give one reason for using it to read images. <strong>[2]</strong> <details><summary>What a full answer includes</summary>Machine learning using neural networks with many hidden layers. It learns its own features from raw data such as pixels, which suits images, where the patterns are hard to write as rules.</details></li>
+<li>Describe how back propagation is used to train a neural network. <strong>[4]</strong> <details><summary>What a full answer includes</summary>The network makes a prediction (forward pass) and the loss is worked out by comparing it with the right answer. Back propagation works backwards from the loss through each layer, using the chain rule, to find each weight's gradient: how much it contributed to the error. Each weight is then changed by a small step against its gradient (learning rate × gradient). This repeats for many batches until the loss is low.</details></li>
+<li>Explain how regression is used to make a prediction, using the ball drop as your example. <strong>[3]</strong> <details><summary>What a full answer includes</summary>Data is collected (drop heights and bounce heights). A model, such as a straight line with weights w and b, is fitted by adjusting the weights to minimise the loss (mean squared error). The fitted line then predicts the bounce for a new drop height, most reliably within the range of the data.</details></li>
+<li>A model scores 99% on its training data and 62% on new data. Name the problem and suggest one way to reduce it. <strong>[2]</strong> <details><summary>What a full answer includes</summary>Overfitting. Use more training data, train for fewer epochs, or use early stopping on a validation set.</details></li>
+</ol>
+</div>
+  <div class="prevnext"><a class="pn prev" href="session12.html"><small>Back</small>The Challenge</a><a class="pn next" href="syntax.html"><small>Next</small>Python Syntax</a></div>
   </main>
 </div>
 <footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>

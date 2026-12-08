@@ -3,27 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 11 | The Mood Machine</title>
+<title>Three Piles of Faces | The Mood Machine</title>
 <link rel="icon" href="../assets/img/mark.svg">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/v2.css">
 </head>
 <body data-page="session11">
-<a class="skip-link" href="#main">Skip to the lesson</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="../assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
-  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html" class="here">11</a><a href="session12.html">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" class="here" aria-current="page" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
-  <div class="kicker"></div>
-  <h1>Session 11</h1>
-  <p class="lede"></p>
+  <div class="kicker">Session 11</div>
+  <h1>Three Piles of Faces</h1>
+  <p class="lede">Next session you'll tune the Mood Machine to be as good as possible. Today you learn the trap that catches people who tune carelessly: overfitting.</p>
 </div></div>
-<div class="page no-toc p-session11">
-  
-  <main id="main"><p>Coming soon.</p>
-  <div class="prevnext"><a class="pn prev" href="session10.html"><small>Back</small>Session 10</a><a class="pn next" href="session12.html"><small>Next</small>Session 12</a></div>
+<div class="page with-toc p-session11">
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#why-three-piles">Why Three Piles?</a></li><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: faces in and the loop" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect x="306" y="184" width="430" height="118" rx="10" fill="#E6F5F3" stroke="#079D8F" stroke-width="2"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect x="36" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect x="177" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect x="318" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect x="459" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect x="600" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect x="600" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect x="459" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect x="318" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 11:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">faces in and the loop</text></svg></figure>
+
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
+<ol>
+<li>Faces are split three ways. <strong>Training</strong> faces teach. <strong>Validation</strong> faces help you choose between settings. <strong>Test</strong> faces judge, once, at the very end.</li>
+<li><strong>Overfitting</strong> is when a machine memorises its training faces instead of learning the moods. You spot it when the training score keeps rising but the validation score stalls or falls.</li>
+<li>More training faces make overfitting harder, because there are too many to memorise.</li>
+</ol>
+</div>
+<div class="dl"><a href="downloads/session11.ipynb" download>session11.ipynb</a></div>
+
+<div class="video soon"><span>Video</span> Today's part: three piles of faces <em>coming soon</em></div>
+
+<h2 id="why-three-piles">Why Three Piles?</h2>
+<p>Next session you'll try lots of settings and keep the best one. If you compared settings on the test faces, you'd end up choosing the settings that happen to suit those exact faces. Some of the score would be luck, and the test faces would no longer be new. So a third pile does the choosing.</p>
+<table>
+<thead>
+<tr>
+<th>Pile</th>
+<th>How many</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td>10,000</td>
+<td>change the weights</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>2,000</td>
+<td>compare settings and choose the best</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>3,000</td>
+<td>report the final score, once</td>
+</tr>
+</tbody>
+</table>
+<p>It's like revising. Past papers you practise on are training. A mock exam tells you which revision method works. The real exam is the test: you only sit it once.</p>
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>training, validation, test = split_faces()</code></p>
+<p>Makes the three piles at once. No face is in more than one pile.</p>
+</div>
+<div class="cc">
+<p><code>train_mood_machine(training, validation)</code></p>
+<p>Builds and trains a machine, printing its training and validation scores after every epoch.</p>
+</div>
+<div class="cc">
+<p><code>how_many=300, epochs=30, report_every=5</code></p>
+<p>Settings you can add inside the brackets: train on only 300 faces, for 30 epochs, printing the scores every 5 epochs.</p>
+</div>
+</div>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag run">Run</span> <strong>Three piles.</strong> This takes about a minute.</p>
+<p class="see">10000, 2000 and 3000 faces.</p>
+</div>
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>Overfitting in action.</strong> A machine trains on only 300 faces, 30 times over. What will happen to the two scores?</p>
+<p class="see">the training score climbs past 95%, but the validation score stays around 60%. The gap is overfitting.</p>
+</div>
+<div class="step">
+<p><span class="tag turn">Your turn</span> Train on 3,000 faces for the same 30 epochs. Is the gap bigger or smaller?</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>Spot it.</strong> Three sets of scores: which is overfitting?</p>
+</div>
+</div>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
+<ol>
+<li>What is each pile of faces used for? <details><summary>Answer</summary>Training faces change the weights. Validation faces compare settings so you can choose the best. Test faces give the final score, once, at the end.</details></li>
+<li>After 10 epochs: training 98%, validation 61%. What's happening, and what could help? <details><summary>Answer</summary>Overfitting: it has memorised the training faces. More training faces, or fewer epochs, would help.</details></li>
+<li>Why shouldn't you compare settings on the test faces? <details><summary>Answer</summary>You'd choose the settings that suit those exact faces, so the final score would look better than the machine really is, and the test faces would no longer be new.</details></li>
+</ol>
+</div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>Overfitting outside the Mood Machine</summary><div markdown="1">
+
+A student who memorises last year's exam paper does brilliantly on that paper and worse on a new one. A model that memorises its training data does the same. That's why every honest machine learning score is measured on data the model never trained on.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session10.html"><small>Back</small>Catch It Out</a><a class="pn next" href="session12.html"><small>Next</small>The Challenge</a></div>
   </main>
 </div>
 <footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>

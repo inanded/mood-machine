@@ -453,7 +453,7 @@ def split_faces(training=10000, validation=2000, test=3000):
 
 
 def train_mood_machine(training, validation, hidden=256, learning_rate=0.001, epochs=3,
-                       how_many=None, seed=1):
+                       how_many=None, seed=1, report_every=1):
     """Build and train a machine, printing both scores after every epoch (Sessions 11 and 12)."""
     from torch.utils.data import Subset
     if how_many is not None:
@@ -462,7 +462,38 @@ def train_mood_machine(training, validation, hidden=256, learning_rate=0.001, ep
     machine = mood_net(hidden)
 
     def report(epoch):
-        print("Epoch", str(epoch).rjust(2), "  training", str(check_accuracy(machine, training)).rjust(5),
-              "%   validation", str(check_accuracy(machine, validation)).rjust(5), "%")
+        if epoch % report_every == 0 or epoch == epochs:
+            print("Epoch", str(epoch).rjust(2), "  training", str(check_accuracy(machine, training)).rjust(5),
+                  "%   validation", str(check_accuracy(machine, validation)).rjust(5), "%")
 
     return _train(machine, training, epochs, learning_rate, report)
+
+
+def mood_report(machine, faces, mix_ups=3):
+    """How often the machine gets each mood right, and its most common mix-ups (Session 10)."""
+    from collections import Counter
+    from torch.utils.data import DataLoader
+    right = Counter()
+    total = Counter()
+    mixed = Counter()
+    machine.eval()
+    with torch.no_grad():
+        for batch, moods in DataLoader(faces, batch_size=256):
+            guesses = machine(batch).argmax(dim=1)
+            for real, guess in zip(moods.tolist(), guesses.tolist()):
+                total[real] += 1
+                if real == guess:
+                    right[real] += 1
+                else:
+                    mixed[(real, guess)] += 1
+    for i, name in enumerate(CLASSES):
+        if total[i]:
+            print(name.ljust(10), str(round(100 * right[i] / total[i])).rjust(3), "% right")
+    print("Most common mix-ups:")
+    for (real, guess), count in mixed.most_common(mix_ups):
+        print("  ", CLASSES[real], "read as", CLASSES[guess], count, "times")
+
+
+def upside_down(faces):
+    """The same faces, turned upside down (Session 10)."""
+    return [(torch.flip(face, dims=[1]), mood) for face, mood in faces]
