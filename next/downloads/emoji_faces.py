@@ -385,17 +385,21 @@ def plot_function(f, start=-4, end=4, title=None):
     plt.show()
 
 
-def plot_fit(xs, ys, w, b, xlabel="x", ylabel="y"):
-    """Your measurements as dots, and the line y = w * x + b (Session 4)."""
+def plot_fit(xs, ys, w=None, b=None, xlabel="drop height (m)", ylabel="bounce height (m)"):
+    """Your measurements as dots and, if you give w and b, the line y = w * x + b
+    with each error drawn in red (Session 4)."""
     import matplotlib.pyplot as plt
-    xs = torch.as_tensor(xs, dtype=torch.float32)
-    ys = torch.as_tensor(ys, dtype=torch.float32)
-    w = float(w)
-    b = float(b)
-    line_x = torch.linspace(float(xs.min()), float(xs.max()), 50)
+    xs = torch.as_tensor(xs, dtype=torch.float32).detach()
+    ys = torch.as_tensor(ys, dtype=torch.float32).detach()
     plt.figure(figsize=(5, 3.5))
-    plt.scatter(xs, ys, label="measured")
-    plt.plot(line_x, w * line_x + b, color="red", label="the model's guesses")
+    plt.scatter(xs, ys, label="measured", zorder=3)
+    if w is not None and b is not None:
+        w = float(torch.as_tensor(w).detach())    # works for numbers and for knobs PyTorch is tracking
+        b = float(torch.as_tensor(b).detach())
+        line_x = torch.linspace(0, float(xs.max()) * 1.1, 50)
+        plt.plot(line_x, w * line_x + b, label="the model's guesses")
+        for x, y in zip(xs.tolist(), ys.tolist()):
+            plt.plot([x, x], [y, w * x + b], color="red", alpha=0.6)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.legend()

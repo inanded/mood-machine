@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 4 | The Mood Machine</title>
+<title>How Wrong Was It? | The Mood Machine</title>
 <link rel="icon" href="../assets/img/mark.svg">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/v2.css">
@@ -16,14 +16,151 @@
   <nav><a href="setup.html">Setup</a><a href="session1.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html" class="here">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session7.html">7</a><a href="session8.html">8</a><a href="session9.html">9</a><a href="session10.html">10</a><a href="session11.html">11</a><a href="session12.html">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
-  <div class="kicker"></div>
-  <h1>Session 4</h1>
-  <p class="lede"></p>
+  <div class="kicker">Session 4</div>
+  <h1>How Wrong Was It?</h1>
+  <p class="lede">A model is a guess with knobs, and the loss is one number that says how wrong the guess is. Today you collect real data and tune two knobs by hand.</p>
 </div></div>
-<div class="page no-toc p-session4">
-  
-  <main id="main"><p>Coming soon.</p>
-  <div class="prevnext"><a class="pn prev" href="session3.html"><small>Back</small>From Numbers to a Guess</a><a class="pn next" href="session5.html"><small>Next</small>Session 5</a></div>
+<div class="page with-toc p-session4">
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#drop-the-ball">Drop the Ball</a></li><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: how wrong?" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect x="306" y="184" width="430" height="118" rx="10" fill="#F8F6F1" stroke="#C9C2B3" stroke-width="1"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect x="36" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect x="177" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect x="318" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect x="459" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect x="600" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect x="600" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect x="459" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect x="318" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 4:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">how wrong?</text></svg></figure>
+
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
+<ol>
+<li>A <strong>model</strong> is a guess with knobs you can turn. For a bouncing ball: predicted bounce = <strong>w</strong> × drop height + <strong>b</strong>. Training means finding the best knob settings.</li>
+<li>The <strong>loss</strong> is one number for how wrong the model is. We use the <strong>mean squared error</strong>: find each error, square it, then take the mean.</li>
+<li>Predicting a number, like a bounce height, is <strong>regression</strong>. Predicting a category, like a mood, is <strong>classification</strong>.</li>
+</ol>
+</div>
+<p>The Mood Machine has 820,874 knobs. Today's model has 2, so you can see exactly what's going on. Everything you learn here works the same way in the big machine.</p>
+<div class="dl"><a href="downloads/session4.ipynb" download>session4.ipynb</a></div>
+
+<div class="video soon"><span>Video</span> Today's part: how wrong was it? <em>coming soon</em></div>
+
+<h2 id="drop-the-ball">Drop the Ball</h2>
+<p>Drop a ball from at least seven heights between 0.5 m and 2 m and measure how high it bounces. The <strong>drop height</strong> goes in, and the <strong>bounce height</strong> is what the model learns to predict.</p>
+<div class="box think">
+<p><span class="lbl">Plan it with your group</span></p>
+<ol>
+<li>What must stay the same for every drop?</li>
+<li>A bounce lasts a moment. How will you read its highest point?</li>
+<li>How many times will you drop from each height?</li>
+</ol>
+</div>
+<details class="extra"><summary>Suggestions for a fair test</summary><div markdown="1">
+
+1. The same ball and floor every time. Let go, don't throw, and always measure to the bottom of the ball.
+2. Fix a tape measure upright against a wall. One person drops, one watches at eye level beside the tape and calls out the top of the bounce.
+3. Drop three times from each height and take the mean. If one result is far from the other two, drop again.
+</div></details>
+
+<table>
+<thead>
+<tr>
+<th>Drop height (m)</th>
+<th>Bounce 1 (m)</th>
+<th>Bounce 2 (m)</th>
+<th>Bounce 3 (m)</th>
+<th>Mean bounce (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.50</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0.75</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1.00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>...</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>If you can't go outside, the notebook has backup data from a tennis ball dropped onto concrete.</p>
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>def predict(drop, w, b):</code></p>
+<p>Makes your own function called <code>predict</code>. The indented lines under it are what it does. You only need to read this one, not write it.</p>
+</div>
+<div class="cc">
+<p><code>return w * drop + b</code></p>
+<p>Gives back the answer. With a tensor of drop heights, this works out every prediction at once.</p>
+</div>
+<div class="cc">
+<p><code>errors ** 2</code></p>
+<p><code>**</code> means "to the power of". <code>** 2</code> squares every number, so every error becomes positive.</p>
+</div>
+<div class="cc">
+<p><code>.mean()</code></p>
+<p>The average of every number in a tensor. Add <code>.item()</code> to get an ordinary number.</p>
+</div>
+</div>
+<p>You'll also use <code>plot_fit(drop, bounce, w, b)</code>, which draws your dots, the model's line and each error as a red line.</p>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>Your data.</strong> Type your drop heights and mean bounces over the backup numbers, or keep the backup data.</p>
+<p class="see">your dots, rising in a nearly straight line.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>A model is a guess with knobs.</strong> The cell guesses with w = 0.5 and b = 0.</p>
+<p class="see">seven predictions, a line, and red lines showing how far off each one is.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>How wrong?</strong> The loss in three steps: errors, squared, mean.</p>
+<p class="see">0.01475 with the backup data.</p>
+</div>
+<div class="step">
+<p><span class="tag gap">Finish the line</span> Finish the <code>loss_for</code> function by filling the one gap.</p>
+<p class="see">the same loss again, 0.01475, from your function.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>Beat the loss.</strong> Change w and b to get the loss below 0.001. Write down your best settings.</p>
+</div>
+</div>
+<div class="box key">
+<p><span class="lbl">Worked example</span></p>
+<p>With w = 0.5 and b = 0, a 1 m drop predicts a bounce of 0.5 × 1 + 0 = 0.50 m. The ball bounced 0.60 m, so the error is 0.50 - 0.60 = -0.10, and squared it's 0.01. Do that for every dot and take the mean: that's the loss.</p>
+</div>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
+<ol>
+<li>A model predicts 0.8, 1.2 and 1.0. The real values are 1.0, 1.0 and 1.0. What is the mean squared error? <details><summary>Answer</summary>Errors -0.2, 0.2 and 0. Squared: 0.04, 0.04 and 0. Mean: 0.08 ÷ 3 ≈ 0.027.</details></li>
+<li>Why square the errors instead of just adding them up? <details><summary>Answer</summary>Errors above and below the line would cancel out, so a bad line could look perfect. Squaring makes every error positive, and makes big errors count far more.</details></li>
+<li>Is the ball drop regression or classification? What about the Mood Machine? <details><summary>Answer</summary>The ball drop is regression: it predicts a number. The Mood Machine is classification: it predicts a category, a mood.</details></li>
+</ol>
+</div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>Where the errors in your data come from</summary><div markdown="1">
+
+Reading a moving ball by eye, a slightly different release each time, and the ball spinning all add small errors. Taking the mean of three drops reduces them. Real data is never perfect, which is why the best line still has a small loss.
+</div></details>
+
+<details class="extra"><summary>What's inside plot_fit?</summary><div markdown="1">
+
+It draws the dots with `plt.scatter`, the line with `plt.plot`, then a short red line from each dot to the line. You can read it in `emoji_faces.py`.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session3.html"><small>Back</small>From Numbers to a Guess</a><a class="pn next" href="session5.html"><small>Next</small>Walking Downhill</a></div>
   </main>
 </div>
 <footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
