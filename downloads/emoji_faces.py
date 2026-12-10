@@ -297,7 +297,7 @@ def _train(machine, faces, epochs, learning_rate=0.001, report=None):
             guesses = machine(batch)              # 2. guess
             loss = loss_fn(guesses, moods)        # 3. how wrong?
             loss.backward()                       # 4. find the blame
-            optimiser.step()                      # 5. nudge the knobs
+            optimiser.step()                      # 5. nudge the dials
         if report:
             report(epoch)
     return machine
@@ -364,7 +364,7 @@ def show_guesses(machine, how_many=10, first_seed=NEW_SEED):
     plt.show()
 
 
-def count_knobs(machine):
+def count_dials(machine):
     """How many numbers the machine can learn: every weight and every bias (Session 7)."""
     return sum(p.numel() for p in machine.parameters())
 
@@ -394,7 +394,7 @@ def plot_fit(xs, ys, w=None, b=None, xlabel="drop height (m)", ylabel="bounce he
     plt.figure(figsize=(5, 3.5))
     plt.scatter(xs, ys, label="measured", zorder=3)
     if w is not None and b is not None:
-        w = float(torch.as_tensor(w).detach())    # works for numbers and for knobs PyTorch is tracking
+        w = float(torch.as_tensor(w).detach())    # works for numbers and for dials PyTorch is tracking
         b = float(torch.as_tensor(b).detach())
         line_x = torch.linspace(0, float(xs.max()) * 1.1, 50)
         plt.plot(line_x, w * line_x + b, label="the model's guesses")
@@ -407,12 +407,12 @@ def plot_fit(xs, ys, w=None, b=None, xlabel="drop height (m)", ylabel="bounce he
     plt.show()
 
 
-def step_downhill(knobs, learning_rate):
-    """Nudge every knob a small step downhill, then clear its gradient (Session 5)."""
+def step_downhill(dials, learning_rate):
+    """Nudge every dial a small step downhill, then clear its gradient (Session 5)."""
     with torch.no_grad():                 # this change isn't part of the maths to learn from
-        for knob in knobs:
-            knob -= learning_rate * knob.grad
-            knob.grad.zero_()             # wipe the old blame ready for the next step
+        for dial in dials:
+            dial -= learning_rate * dial.grad
+            dial.grad.zero_()             # wipe the old blame ready for the next step
 
 
 def save_mood_machine(machine, name="mood_machine.pth"):

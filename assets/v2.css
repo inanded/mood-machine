@@ -38,3 +38,4 @@ details.extra > div { padding: 4px 18px 8px; }
   .mm-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .mm-fig svg { min-width: 660px; }
 }
+.ai-note { margin: 2px 0 0; font-size: 13px; color: var(--muted); }

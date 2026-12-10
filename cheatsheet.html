@@ -157,15 +157,15 @@
 <tbody>
 <tr>
 <td><code>w = torch.tensor(0.0, requires_grad=True)</code></td>
-<td>A knob PyTorch keeps track of, so it can work out its gradient later.</td>
+<td>A dial PyTorch keeps track of, so it can work out its gradient later.</td>
 </tr>
 <tr>
 <td><code>loss.backward()</code></td>
-<td>Works out the gradient of the loss for every knob that has <code>requires_grad=True</code>.</td>
+<td>Works out the gradient of the loss for every dial that has <code>requires_grad=True</code>.</td>
 </tr>
 <tr>
 <td><code>w.grad</code></td>
-<td>The gradient for knob <code>w</code>, stored after <code>.backward()</code>.</td>
+<td>The gradient for dial <code>w</code>, stored after <code>.backward()</code>.</td>
 </tr>
 <tr>
 <td><code>learning_rate = 0.1</code></td>
@@ -257,7 +257,7 @@
 </tr>
 <tr>
 <td><code>optimiser = torch.optim.Adam(machine.parameters(), lr=0.001)</code></td>
-<td>Makes an optimiser that will nudge every knob in the machine. <code>lr</code> is the learning rate.</td>
+<td>Makes an optimiser that will nudge every dial in the machine. <code>lr</code> is the learning rate.</td>
 </tr>
 <tr>
 <td><code>optimiser.zero_grad()</code></td>
@@ -265,11 +265,11 @@
 </tr>
 <tr>
 <td><code>loss.backward()</code></td>
-<td>Step 4: find the blame. This is <strong>back propagation</strong>: it works out every knob's gradient.</td>
+<td>Step 4: find the blame. This is <strong>back propagation</strong>: it works out every dial's gradient.</td>
 </tr>
 <tr>
 <td><code>optimiser.step()</code></td>
-<td>Step 5: nudge every knob a small step downhill.</td>
+<td>Step 5: nudge every dial a small step downhill.</td>
 </tr>
 </tbody>
 </table>
@@ -333,7 +333,7 @@
     <span class="n">guesses</span> <span class="o">=</span> <span class="n">machine</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>              <span class="c1"># 2. guess</span>
     <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">guesses</span><span class="p">,</span> <span class="n">moods</span><span class="p">)</span>        <span class="c1"># 3. how wrong?</span>
     <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                       <span class="c1"># 4. find the blame (back propagation)</span>
-    <span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                      <span class="c1"># 5. nudge the knobs</span>
+    <span class="n">optimiser</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                      <span class="c1"># 5. nudge the dials</span>
 </code></pre></div>
 
 <h2 id="machinery-helpers">Machinery Helpers</h2>
@@ -398,8 +398,8 @@
 <td>Extra in Session 4</td>
 </tr>
 <tr>
-<td><code>step_downhill(knobs, learning_rate)</code></td>
-<td>One step of gradient descent for each knob</td>
+<td><code>step_downhill(dials, learning_rate)</code></td>
+<td>One step of gradient descent for each dial</td>
 <td>Extra in Session 5</td>
 </tr>
 <tr>
@@ -408,7 +408,7 @@
 <td>Olympiad page</td>
 </tr>
 <tr>
-<td><code>count_knobs(machine)</code></td>
+<td><code>count_dials(machine)</code></td>
 <td>How many weights and biases a machine has</td>
 <td>Extra in Session 7</td>
 </tr>

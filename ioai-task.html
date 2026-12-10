@@ -23,7 +23,7 @@
 <div class="page with-toc p-ioai-task">
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#the-task">The Task</a></li><li><a href="#what-you-need-first">What You Need First</a></li><li><a href="#before-you-start-the-new-idea">Before You Start: The New Idea</a></li><li><a href="#how-the-notebook-helps-you">How the Notebook Helps You</a></li><li><a href="#warm-up-one-face-by-hand">Warm-Up: One Face by Hand</a></li><li><a href="#levels-and-hints">Levels and Hints</a></li><li><a href="#when-something-goes-wrong">When Something Goes Wrong</a></li><li><a href="#contest">Contest</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#credits">Credits</a></li></ol></div></aside>
   <main id="main"><div class="dl"><a href="downloads/double-agent-faces.zip" download>double-agent-faces.zip</a></div>
-<div class="video"><video controls preload="metadata" playsinline poster="videos/d_0.jpg" src="videos/d_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/d_0.jpg" src="videos/d_0.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p><p style="margin:8px 0 0">A short introduction. Each section below has its own video. Captions are built in.</p></div>
 
 <p>Download the zip and <strong>extract (unzip)</strong> its folder inside your <strong>mood-machine</strong> folder so Jupyter can open it (don't try to run the notebook from inside the zip). Keep all four files together in that folder:</p>
 <ul>
@@ -32,7 +32,7 @@
 <li><code>agent_m.pth</code> and <code>agent_c.pth</code>, the two trained agents</li>
 </ul>
 <h2 id="the-task">The Task</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_1.jpg" src="videos/d_1.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_1.jpg" src="videos/d_1.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <div class="box key">
 <p><span class="lbl">At a glance</span></p>
@@ -152,7 +152,7 @@
 </table>
 <p>The <a href="cheatsheet.html">cheat sheet</a> has all of these in one place.</p>
 <h2 id="before-you-start-the-new-idea">Before You Start: The New Idea</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_2.jpg" src="videos/d_2.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_2.jpg" src="videos/d_2.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>In every session so far, the <strong>weights</strong> learned and the picture stayed the same. In this task it's the other way round. The agents' weights are frozen, and the <strong>change</strong> to the picture is the value that learns.</p>
 <div class="hl"><pre><span></span><code><span class="n">change</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># the change learns</span>
@@ -166,7 +166,7 @@
 
 <p>The first part is small when the agent you <code>keep</code> is sure of the right mood. The minus sign means the second part <em>helps</em> when the agent you <code>fool</code> is far from the right mood. Going downhill does both at once.</p>
 <h2 id="how-the-notebook-helps-you">How the Notebook Helps You</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_3.jpg" src="videos/d_3.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_3.jpg" src="videos/d_3.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Levels 1 to 4 follow a similar scaffolded pattern (before Level 5 opens up for your own ideas):</p>
 <ol>
@@ -177,7 +177,7 @@
 </ol>
 <p>The cells are labelled as in the sessions: <strong>PREDICT</strong>, <strong>CHANGE ONE THING</strong>, <strong>FINISH THE LINES</strong>, <strong>WRITE IT YOURSELF</strong> and <strong>YOUR TURN</strong>.</p>
 <h2 id="warm-up-one-face-by-hand">Warm-Up: One Face by Hand</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_4.jpg?v=2" src="videos/d_4.mp4?v=2"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_4.jpg?v=2" src="videos/d_4.mp4?v=2"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Section 3 of the notebook adds random speckles to one face. Predict what will happen with small speckles, then try bigger ones in the CHANGE ONE THING cell.</p>
 <details>
@@ -189,7 +189,7 @@
 <h2 id="levels-and-hints">Levels and Hints</h2>
 <p>Work through the levels in order. The scores are what our versions got on the practice faces, so you know if you're on track. Open "In plain English" if you're not sure what the code has to do. Open a hint only when you're stuck, one at a time.</p>
 <h3>Level 1: Cover a Square (about 0.54)</h3>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_5.jpg" src="videos/d_5.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_5.jpg" src="videos/d_5.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>No gradients yet. Paint a small square of the face in its own average colour, and test whether that splits the agents. First move one square by hand (squares over the mouth are a good place to start). Then write <code>cover_square</code>, which tries every position and keeps the smallest change that works.</p>
 <details>
@@ -233,7 +233,7 @@
 </div>
 </details>
 <h3>Level 2: Let the Gradients Choose (about 0.61, then 0.68)</h3>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_6.jpg" src="videos/d_6.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_6.jpg" src="videos/d_6.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>First predict how many steps it will take on one face, then run the step-by-step cell. Next, fill in the four gaps in <code>nudge</code> so it works for any face and either type. Finally, use the CHANGE ONE THING cell to try a smaller learning rate with more steps.</p>
 <details>
@@ -290,7 +290,7 @@
 </div>
 </details>
 <h3>Level 3: Make It Smaller (about 0.71)</h3>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_7.jpg" src="videos/d_7.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_7.jpg" src="videos/d_7.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>When a change works, a fraction of it might work too. Predict first, then run the PREDICT cell to test fractions on one face. Next, fill in the two gaps in <code>make_smaller</code> — it finds the smallest working fraction by halving the gap each time, like guessing a number between 1 and 100 in seven goes — then write <code>nudge_then_shrink</code> from the comment guide.</p>
 <details>
@@ -342,7 +342,7 @@
 </div>
 </details>
 <h3>Level 4: Keep Squeezing (about 0.84)</h3>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_8.jpg" src="videos/d_8.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_8.jpg" src="videos/d_8.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Level 3 stops as soon as a change works. Level 4 keeps going. The outline is written for you: fill in the two losses and the ending.</p>
 <details>
@@ -377,7 +377,7 @@
 </div>
 </details>
 <h3>Level 5: Your Own Ideas</h3>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_9.jpg" src="videos/d_9.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_9.jpg" src="videos/d_9.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Our best is 0.844. Type A, fooling the CNN while keeping MoodNet right, is always the harder one. The notebook lists the faces where it fails: in our run, five of the seven were <strong>Cool</strong>, the face with sunglasses. Change one thing at a time, and write every attempt in the Experiment Log.</p>
 <ul>
@@ -451,7 +451,7 @@
 </tbody>
 </table>
 <h2 id="contest">Contest</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_10.jpg" src="videos/d_10.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/d_10.jpg" src="videos/d_10.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Before the contest:</p>
 <ul>

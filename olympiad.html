@@ -24,7 +24,7 @@
   <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#what-the-olympiads-are">What the Olympiads Are</a></li><li><a href="#what-you-ve-already-done">What You've Already Done</a></li><li><a href="#a-network-that-sees-shapes">A Network That Sees Shapes</a></li><li><a href="#augmentation">Augmentation</a></li><li><a href="#beyond-accuracy">Beyond Accuracy</a></li><li><a href="#try-a-real-olympiad-task">Try a Real Olympiad Task</a></li><li><a href="#next-ideas-to-learn">Next Ideas to Learn</a></li><li><a href="#resources">Resources</a></li></ol></div></aside>
   <main id="main"><div class="dl"><a href="downloads/olympiad-cnn-starter.ipynb" download>olympiad-cnn-starter.ipynb</a></div>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/o_0.jpg" src="videos/o_0.mp4"></video><p style="margin:8px 0 0">A short introduction. The sections that use the notebook each have their own video. Captions are built in.</p></div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/o_0.jpg" src="videos/o_0.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p><p style="margin:8px 0 0">A short introduction. The sections that use the notebook each have their own video. Captions are built in.</p></div>
 
 <h2 id="what-the-olympiads-are">What the Olympiads Are</h2>
 <p>The <strong>International Olympiad in Artificial Intelligence (IOAI)</strong> is the AI version of the maths and informatics olympiads, for school students. It started in Bulgaria in 2024. The 2026 Olympiad, in Astana, Kazakhstan, had about 500 students from more than 100 countries and territories.</p>
@@ -87,7 +87,7 @@
 </table>
 <p>That's the core of the "neural networks" part of the syllabus. Not yet covered: convolutional networks, augmentation, metrics beyond accuracy, classical machine learning, pretrained models and transformers. The first three are in this page's notebook.</p>
 <h2 id="a-network-that-sees-shapes">A Network That Sees Shapes</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_1.jpg" src="videos/o_1.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_1.jpg" src="videos/o_1.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>In Session 7, Flatten unrolled each face into one long list, and MoodNet was never told which pixels were next to each other. A <strong>convolutional neural network (CNN)</strong> keeps the picture as a picture.</p>
 <p>A <strong>convolutional layer</strong> slides a small grid of weights, called a <strong>filter</strong>, across the image. At every position it multiplies and adds, just like a neuron, and writes one number into a new image. For a greyscale image a 3 × 3 filter has 9 weights (for a 3-channel RGB colour image in MoodCNN, each filter has 3 × 3 × 3 = 27 weights plus a bias). The same weights are used at every position, so a filter that finds the edge of a mouth finds it anywhere in the picture.</p>
@@ -125,7 +125,7 @@ MoodCNN:  136,874 numbers to learn   validation 95.8 %</pre>
 
 <p>The CNN has a sixth of the numbers to learn, and scores much higher, because it doesn't waste weights relearning the same shape in every position.</p>
 <h2 id="augmentation">Augmentation</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_2.jpg" src="videos/o_2.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_2.jpg" src="videos/o_2.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Turn the faces upside down, and the CNN fails as badly as MoodNet did in Session 10: <strong>9.7%</strong>. It has never seen an upside-down face.</p>
 <p><strong>Augmentation</strong> changes the training pictures as training goes on, so the model sees more variety without needing new data. In section 5, about half of every batch is turned upside down before the network sees it.</p>
@@ -134,7 +134,7 @@ MoodCNN:  136,874 numbers to learn   validation 95.8 %</pre>
 <p>Run <strong>section 5</strong> to train MoodCNN with augmentation and compare upright and upside-down scores.</p>
 </div>
 <p style="margin-bottom:6px"><strong>Read the code with me:</strong> a short video that walks through MoodCNN line by line.</p>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_olympiad.jpg" src="videos/rc_olympiad.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_olympiad.jpg" src="videos/rc_olympiad.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 <details>
 <summary>Reading the code: MoodCNN and train_cnn</summary>
 <div>
@@ -162,7 +162,7 @@ MoodCNN + augmentation    88.3 %     91.2 %</pre>
 </div>
 </details>
 <h2 id="beyond-accuracy">Beyond Accuracy</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_3.jpg" src="videos/o_3.mp4"></video></div>
+<div class="video sm"><video controls preload="metadata" playsinline poster="videos/o_3.jpg" src="videos/o_3.mp4"></video><p class="ai-note" style="margin:4px 0 0;font-size:13px;color:#4A5B6E">AI-generated audio</p></div>
 
 <p>Accuracy is one number for all ten moods. A <strong>confusion matrix</strong> shows every pair of right mood and guessed mood. The diagonal is right answers; anything off the diagonal is a mix-up.</p>
 <figure style="max-width:460px"><img src="assets/img/oly_14.png" alt="A 10 by 10 grid with a dark diagonal; the main mix-ups are Winking read as Happy and Sad read as Angry or Neutral"><figcaption>MoodCNN with augmentation on the validation faces. The main mix-up is Winking read as Happy.</figcaption></figure>
