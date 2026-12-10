@@ -3,294 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Set Up and Tensors | The Mood Machine, Year 13</title>
+<title>A Face Is Numbers | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="session2">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" class="here" aria-current="page" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" class="here" aria-current="page" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 2</div>
-  <h1>Set Up and Tensors</h1>
-  <p class="lede">Today you set up your PC to run PyTorch in Jupyter, then learn the one thing PyTorch stores everything in: the tensor. You'll paint a tiny picture with numbers and meet the faces in code.</p>
-  <div class="pills"><span class="pill">Starter notebook: session2-starter.ipynb</span></div>
+  <h1>A Face Is Numbers</h1>
+  <p class="lede">Every face is 3,072 numbers stored in a tensor, and today you paint one yourself.</p>
 </div></div>
 <div class="page with-toc p-session2">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#set-up-jupyter">Set Up Jupyter</a></li><li><a href="#making-tensors">Making Tensors</a></li><li><a href="#paint-a-tiny-picture">Paint a Tiny Picture</a></li><li><a href="#maths-on-tensors-and-batches">Maths on Tensors and Batches</a></li><li><a href="#meet-the-faces-and-find-the-biggest-score">Meet the Faces and Find the Biggest Score</a></li><li><a href="#exit-check">Exit Check</a></li></ol></div></aside>
-  <main id="main"><div class="dl"><a href="downloads/session2-starter.ipynb" download>session2-starter.ipynb</a></div>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: numbers" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#F8F6F1" stroke="#C9C2B3" stroke-width="1"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 2:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">numbers</text></svg></figure>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s2_0.jpg" src="videos/s2_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
-
-<p><strong>By the end of today you can:</strong></p>
-<ul>
-<li>start Jupyter and run code in a notebook</li>
-<li>make a tensor and read its shape</li>
-<li>pick out and change parts of a tensor</li>
-<li>find the position of the biggest number in a tensor</li>
-</ul>
-<h2 id="set-up-jupyter">Set Up Jupyter</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_1.jpg" src="videos/s2_1.mp4"></video></div>
-
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
 <ol>
-<li>Follow the <a href="setup.html">Setup page</a> to make your mood-machine folder and start Jupyter.</li>
-<li>Download <strong>session2-starter.ipynb</strong> from the top of this page and move it into your mood-machine folder.</li>
-<li>Open it from the Jupyter page.</li>
+<li>A <strong>tensor</strong> is a grid of numbers. Its <strong>shape</strong> says how many numbers there are in each direction.</li>
+<li>A colour picture is three grids, one each for red, green and blue. A face has shape <strong>(3, 32, 32)</strong>: 3 colours, 32 rows, 32 columns.</li>
+<li>Square brackets pick out numbers: <code>picture[colour, row, column]</code>, counting from 0. A colon <code>:</code> means "all of them".</li>
 </ol>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Click the first cell and press <strong>Shift + Enter</strong>. It should print a PyTorch version of 2.6 or higher.</p>
 </div>
-<details>
-<summary>Reading the code: your first cell</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"PyTorch version:"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-</code></pre></div>
+<div class="dl"><a href="downloads/session2.ipynb" download>session2.ipynb</a></div>
 
-<ul>
-<li><code>import torch</code> loads PyTorch. Every notebook starts with an import cell, and you run it first.</li>
-<li><code>print(...)</code> shows what's in the brackets. Text in quote marks is printed as it is; the comma adds the next thing after a space.</li>
-<li><code>torch.__version__</code> means "the part of <code>torch</code> called <code>__version__</code>". The dot always means "the part of the thing on the left".</li>
-</ul>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_2.jpg" src="videos/t_2.mp4"></video><p class="vcap">Today's part: a face is numbers</p></div>
+
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>torch.tensor([2.1, -0.4, 0.3])</code></p>
+<p>Makes a tensor from a list of numbers. A list of lists makes a table: each inner list is one row.</p>
 </div>
-</details>
-<h2 id="making-tensors">Making Tensors</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_2.jpg" src="videos/s2_2.mp4"></video></div>
-
-<p>A <strong>tensor</strong> is a grid of numbers. In PyTorch, everything is a tensor: every face, every label, every weight and every guess.</p>
-<p>Tensors can have any number of <strong>dimensions</strong>:</p>
-<table>
-<thead>
-<tr>
-<th>Dimensions</th>
-<th>Example</th>
-<th>Shape</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>a list of 3 scores</td>
-<td><code>(3)</code></td>
-</tr>
-<tr>
-<td>2</td>
-<td>a table with 2 rows and 3 columns</td>
-<td><code>(2, 3)</code></td>
-</tr>
-<tr>
-<td>3</td>
-<td>one colour picture: 3 colours, 4 rows, 4 columns</td>
-<td><code>(3, 4, 4)</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td>a batch of 64 face pictures</td>
-<td><code>(64, 3, 32, 32)</code></td>
-</tr>
-</tbody>
-</table>
-<p>PyTorch prints a shape like <code>(3)</code> as <code>torch.Size([3])</code>.</p>
-<p>Every tensor carries three facts you'll check again and again:</p>
-<ul>
-<li><strong>shape</strong>: how many numbers in each direction</li>
-<li><strong>dtype</strong>: what kind of numbers. We use <code>float32</code>, which means decimals.</li>
-<li><strong>device</strong>: where it lives. <code>cpu</code> is the PC's main processor.</li>
-</ul>
-<div class="hl"><pre><span></span><code><span class="n">blank</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>     <span class="c1"># a tiny 4 x 4 colour picture, all black</span>
-<span class="n">noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>      <span class="c1"># the same size, filled with random numbers</span>
-</code></pre></div>
-
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 1</strong>. Before you run the first cell in it, type your PREDICT guess: what shape will each tensor print? In the YOUR TURN cell, make a tensor with 2 rows and 4 columns holding the numbers 1 to 8, then add up its second row.</p>
+<div class="cc">
+<p><code>torch.zeros(3, 4, 4)</code></p>
+<p>Makes a tensor full of 0s with that shape: a tiny 4 × 4 picture, all black.</p>
 </div>
-<details>
-<summary>Reading the code: making tensors</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">scores</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">2.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">])</span>        <span class="c1"># one row of 3 numbers</span>
-<span class="n">tiny</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
-                     <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>         <span class="c1"># 2 rows of 3</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">tiny</span><span class="p">,</span> <span class="n">tiny</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                        <span class="c1"># shape: torch.Size([2, 3])</span>
-</code></pre></div>
-
-<ul>
-<li><code>name = ...</code> <strong>stores</strong> something under a name.</li>
-<li>A list is numbers in <strong>square brackets</strong> with <strong>commas</strong> between. A list of lists is a table: each inner list is one row.</li>
-<li><code>.shape</code> gives the size: rows first, then columns.</li>
-</ul>
-<p><strong>For the YOUR TURN cell</strong> you need a table with 2 rows of 4, then the second row added up:</p>
-<table>
-<thead>
-<tr>
-<th>You need to</th>
-<th>Syntax</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>pick a row</td>
-<td><code>grid[0]</code> is the first row, <code>grid[1]</code> the second: counting starts at 0</td>
-</tr>
-<tr>
-<td>add up numbers</td>
-<td><code>.sum()</code></td>
-</tr>
-<tr>
-<td>get an ordinary number back</td>
-<td><code>.item()</code></td>
-</tr>
-</tbody>
-</table>
-<p>For example, <code>grid[0].sum().item()</code> adds up the <strong>first</strong> row of a tensor called <code>grid</code>.</p>
+<div class="cc">
+<p><code>picture.shape</code></p>
+<p>How big the tensor is in each direction, such as <code>torch.Size([3, 4, 4])</code>.</p>
 </div>
-</details>
-<h2 id="paint-a-tiny-picture">Paint a Tiny Picture</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_3.jpg" src="videos/s2_3.mp4"></video></div>
-
-<p>Square brackets pick out parts of a tensor. Counting starts at 0. A colon <code>:</code> on its own means "all of them".</p>
-<p>For a picture, the first number picks the colour grid: <strong>0 is red, 1 is green, 2 is blue</strong>. The next two pick the row and the column.</p>
-<div class="hl"><pre><span></span><code><span class="n">picture</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>   <span class="c1"># start all black</span>
-<span class="n">picture</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>                 <span class="c1"># the whole red grid, turned up full</span>
-<span class="n">picture</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span>           <span class="c1"># green grid, row 0, every column</span>
-</code></pre></div>
-
-<p>The top row now has red and green turned up, which makes yellow. The rest is red.</p>
-<figure style="max-width:260px"><img src="assets/img/s2_tiny.png" alt="A 4 by 4 picture: a yellow top row and red below"></figure>
-
-<p>To draw a picture, its colour needs to be the <strong>last</strong> dimension, not the first. <code>picture.permute(1, 2, 0)</code> reorders the shape from <code>(3, 4, 4)</code> to <code>(4, 4, 3)</code>.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 2</strong>. In the CHANGE ONE THING cell (which starts from a fresh copy of <code>picture</code> each time), predict which part of the picture will change, then try changing each number in the painting line. In the YOUR TURN cell, make the bottom row white.</p>
+<div class="cc">
+<p><code>picture[1, 0, 2] = 1.0</code></p>
+<p>Sets one number: colour 1 (green), row 0, column 2. Counting starts at 0, so row 0 is the top row.</p>
 </div>
-<p style="margin-bottom:6px"><strong>Read the code with me:</strong> a short video that walks through this code line by line.</p>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_2.jpg" src="videos/rc_2.mp4"></video></div>
-<details>
-<summary>Reading the code: painting the picture</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">picture</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span>
-</code></pre></div>
-
-<p>Read the square brackets as <strong>colour, row, column</strong>:</p>
-<table>
-<thead>
-<tr>
-<th>Position</th>
-<th>Means</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>1</code></td>
-<td>colour 1, which is green (0 is red, 2 is blue)</td>
-</tr>
-<tr>
-<td><code>0</code></td>
-<td>row 0, the top row</td>
-</tr>
-<tr>
-<td><code>:</code></td>
-<td><strong>every</strong> column</td>
-</tr>
-</tbody>
-</table>
-<p>So this line turns the whole top row full green. <code>= 1.0</code> sets those numbers to 1.0, full brightness.</p>
-<ul>
-<li><code>picture[:, 3, :]</code> means every colour, row 3, every column: the bottom row of a 4 × 4 picture. With red, green and blue all at 1.0, it's white.</li>
-<li><code>plt.imshow(picture.permute(1, 2, 0))</code> draws it. <code>.permute</code> moves colour to the end, which is the order the drawing library expects.</li>
-</ul>
+<div class="cc">
+<p><code>picture[1, 0, :] = 1.0</code></p>
+<p>A colon means "all of them": green, row 0, <strong>every</strong> column. The whole top row turns green.</p>
 </div>
-</details>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
-<p>Starting from the original <code>picture</code> (before the CHANGE ONE THING line), what would <code>picture[2, 1, 3] = 1.0</code> change? Say which colour, which row and which column, then try it on a fresh copy.</p>
 </div>
-<details>
-<summary>Answer</summary>
-<div>
-<p>Channel 2 is <strong>blue</strong>, row 1 is the <strong>second row down</strong>, and column 3 is the <strong>rightmost column</strong> (counting from 0). Because red is already 1.0 across the whole picture, adding blue turns that single pixel <strong>magenta</strong>.</p>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/c_2.jpg" src="videos/c_2.mp4"></video><p class="vcap">Code with me: today's code, line by line</p></div>
+
+<p>You'll also see <code>show(picture)</code>, which draws a picture. It's machinery: use it, no need to read inside it yet.</p>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>Make tensors.</strong> Before you run, guess the shape of each one.</p>
+<p class="see">torch.Size([3]) for the list, then torch.Size([2, 3]) for the table.</p>
 </div>
-</details>
-<h2 id="maths-on-tensors-and-batches">Maths on Tensors and Batches</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_4.jpg" src="videos/s2_4.mp4"></video></div>
-
-<p>Maths on a tensor happens to every number at once. <code>picture * 0.5</code> halves the brightness of every pixel in one go.</p>
-<p><code>torch.stack</code> piles pictures of the same shape into one tensor with a new dimension at the front. Three <code>(3, 4, 4)</code> pictures become one <code>(3, 3, 4, 4)</code> tensor: 3 pictures, 3 colours, 4 rows, 4 columns. The Mood Machine learns from batches of 64 faces, shape <code>(64, 3, 32, 32)</code>.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 3</strong>.</p>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>A blank picture.</strong> <code>torch.zeros(3, 4, 4)</code> and <code>show(picture)</code>.</p>
+<p class="see">a black square made of 16 pixels.</p>
 </div>
-<h2 id="meet-the-faces-and-find-the-biggest-score">Meet the Faces and Find the Biggest Score</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s2_5.jpg" src="videos/s2_5.mp4"></video></div>
-
-<p><code>make_face(7)</code> gives you two things: a picture and its mood number. You'll find out exactly how the faces are made in Session 6.</p>
-<p>The Mood Machine will give 10 scores, one per mood. Its guess is whichever score is biggest. <code>argmax</code> finds the <strong>position</strong> of the biggest number:</p>
-<div class="hl"><pre><span></span><code><span class="n">scores</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">])</span>
-<span class="n">best</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>     <span class="c1"># 3, the position of 3.4</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">CLASSES</span><span class="p">[</span><span class="n">best</span><span class="p">])</span>              <span class="c1"># Surprised</span>
-</code></pre></div>
-
-<p><code>.item()</code> turns a one-number tensor into an ordinary Python number.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>sections 4 and 5</strong>. In the last YOUR TURN cell, change the scores so the guess is Laughing.</p>
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>Paint it.</strong> <code>picture[0] = 1.0</code> turns the whole red grid up full. What colour will the picture be? Then the top row gets green too.</p>
+<p class="see">a red picture with a yellow top row (red and green light make yellow).</p>
 </div>
-<details>
-<summary>Reading the code: faces and guesses</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">seed</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">):</span>
-    <span class="n">face</span><span class="p">,</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">make_face</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">face</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">CLASSES</span><span class="p">[</span><span class="n">mood</span><span class="p">])</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
-</code></pre></div>
-
-<p>In plain English: for each of the 10 small drawing spaces, draw face number <code>seed</code>, show it, and write its mood above it.</p>
-<ul>
-<li>The line ending in a <strong>colon</strong> starts a loop. The lines indented by <strong>4 spaces</strong> are the ones that repeat.</li>
-<li><code>enumerate</code> counts as it goes, so <code>seed</code> is 0, 1, 2 ... and <code>ax</code> is the next drawing space.</li>
-<li><code>face, mood = make_face(seed)</code> stores the two things <code>make_face</code> gives back.</li>
-<li><code>CLASSES[mood]</code> turns a mood number into its name.</li>
-</ul>
-<div class="hl"><pre><span></span><code><span class="n">best</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"biggest score is at position"</span><span class="p">,</span> <span class="n">best</span><span class="p">,</span> <span class="s2">"which is"</span><span class="p">,</span> <span class="n">CLASSES</span><span class="p">[</span><span class="n">best</span><span class="p">])</span>
-</code></pre></div>
-
-<ul>
-<li><code>.argmax()</code> gives the <strong>position</strong> of the biggest score. To make the guess Laughing, make the number in Laughing's position the biggest. <code>print(CLASSES)</code> shows the order.</li>
-</ul>
+<div class="step">
+<p><span class="tag change">Change one thing</span> Change the numbers in the painting line one at a time. Then make the bottom row white by changing one number in the last line.</p>
 </div>
-</details>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>A real face.</strong> <code>as_numbers(picture)</code> turns a face into a tensor.</p>
+<p class="see">torch.Size([3, 32, 32]), then the red, green and blue numbers of the pixel in the middle of the face.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> Paint a pixel on the real face, then find a pixel that's part of the mouth.</p>
+</div>
+</div>
 <h2 id="exit-check">Exit Check</h2>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
+<div class="exit">
 <ol>
-<li>A face tensor has shape <code>(3, 32, 32)</code>. What does each number mean?</li>
-<li>What shape is a batch of 64 faces?</li>
+<li>A face tensor has shape (3, 32, 32). What does each number mean? <details><summary>Answer</summary>3 colours (red, green, blue), 32 rows, 32 columns.</details></li>
+<li>A picture is all black. What does <code>picture[2, 0, 0] = 1.0</code> do? <details><summary>Answer</summary>It turns on blue (colour 2) at row 0, column 0: the top-left pixel turns blue.</details></li>
+<li>What does the colon mean in <code>picture[:, 3, :]</code>? <details><summary>Answer</summary>All of them. This picks every colour, row 3, every column: the whole of row 3.</details></li>
 </ol>
 </div>
-<details>
-<summary>Answers</summary>
-<div>
-<ol>
-<li>3 colour channels, 32 rows, 32 columns.</li>
-<li><code>(64, 3, 32, 32)</code>.</li>
-</ol>
-</div>
-</details>
-<div class="box stretch">
-<p><span class="lbl">Stretch</span></p>
-<p>Paint an 8 × 8 smiley face into a new tensor called <code>smiley</code>: yellow background, two dark eyes and a dark mouth. Draw it with <code>plt.imshow(smiley.permute(1, 2, 0))</code>. How many numbers does your face use?</p>
-</div>
-  <div class="prevnext"><a class="pn prev" href="session1.html"><small>Back</small>Can a Computer Read a Face?</a><a class="pn next" href="session3.html"><small>Next</small>Inside a Neuron</a></div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>Why does counting start at 0?</summary><div markdown="1">
+
+Python counts positions from the start: the first item is 0 steps from the start, the second is 1 step. So a 4 × 4 picture has rows 0, 1, 2 and 3. Asking for row 4 gives an `IndexError`.
+</div></details>
+
+<details class="extra"><summary>Two more facts every tensor carries</summary><div markdown="1">
+
+`picture.dtype` says what kind of numbers it holds. We use `float32`, which means numbers with decimals. `picture.device` says where it lives: `cpu` is the computer's main processor.
+</div></details>
+
+<details class="extra"><summary>Maths on a whole tensor at once</summary><div markdown="1">
+
+`picture * 0.5` halves every number in one go, so the whole picture gets darker. No loop needed. You'll use this in Session 3.
+</div></details>
+
+<details class="extra"><summary>What's inside show?</summary><div markdown="1">
+
+Drawing libraries want colour **last**, as (rows, columns, colours), but PyTorch keeps it first. So `show` reorders the shape with `picture.permute(1, 2, 0)`, then calls `plt.imshow`. You can open `emoji_faces.py` in Jupyter to read it.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session1.html"><small>Back</small>Meet the Mood Machine</a><a class="pn next" href="session3.html"><small>Next</small>From Numbers to a Guess</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

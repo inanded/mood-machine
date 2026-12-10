@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python Syntax | The Mood Machine, Year 13</title>
+<title>Python Syntax | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="syntax">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html" class="here" aria-current="page">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html" class="here" aria-current="page">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Reference</div>
   <h1>Python Syntax</h1>
-  <p class="lede">The Python you need for the Mood Machine notebooks, one idea at a time. Each section has a short example and the mistakes people make most often. Keep this page open alongside your notebook.</p>
-  <div class="pills"><span class="pill">Sessions 2 to 11</span><span class="pill">Read with the notebooks</span></div>
+  <p class="lede">Every piece of Python the notebooks use, explained with a short example. Keep it open beside your notebook.</p>
 </div></div>
 <div class="page with-toc p-syntax">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#running-cells-and-reading-errors">Running Cells and Reading Errors</a></li><li><a href="#names-and-values">Names and Values</a></li><li><a href="#printing">Printing</a></li><li><a href="#maths-and-comparisons">Maths and Comparisons</a></li><li><a href="#lists-and-pairs">Lists and Pairs</a></li><li><a href="#tensors-positions-and-slices">Tensors: Positions and Slices</a></li><li><a href="#brackets">Brackets</a></li><li><a href="#the-dot">The Dot</a></li><li><a href="#indentation-and-blocks">Indentation and Blocks</a></li><li><a href="#for-loops">for Loops</a></li><li><a href="#if-elif-and-else">if, elif and else</a></li><li><a href="#functions">Functions</a></li><li><a href="#classes">Classes</a></li><li><a href="#with-blocks">with Blocks</a></li><li><a href="#import">import</a></li><li><a href="#short-forms-you-ll-see">Short Forms You'll See</a></li><li><a href="#common-mistakes">Common Mistakes</a></li></ol></div></aside>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#running-cells-and-reading-errors">Running Cells and Reading Errors</a></li><li><a href="#names-and-values">Names and Values</a></li><li><a href="#printing">Printing</a></li><li><a href="#maths-and-comparisons">Maths and Comparisons</a></li><li><a href="#lists-and-pairs">Lists and Pairs</a></li><li><a href="#tensors-positions-and-slices">Tensors: Positions and Slices</a></li><li><a href="#brackets">Brackets</a></li><li><a href="#the-dot">The Dot</a></li><li><a href="#indentation-and-blocks">Indentation and Blocks</a></li><li><a href="#for-loops">for Loops</a></li><li><a href="#if-elif-and-else">if, elif and else</a></li><li><a href="#functions">Functions</a></li><li><a href="#with-blocks">with Blocks</a></li><li><a href="#import">import</a></li><li><a href="#short-forms-you-ll-see">Short Forms You'll See</a></li><li><a href="#common-mistakes">Common Mistakes</a></li></ol></div></aside>
   <main id="main"><h2 id="running-cells-and-reading-errors">Running Cells and Reading Errors</h2>
 <ul>
 <li>Click a cell and press <strong>Shift + Enter</strong> to run it. Run cells from top to bottom: a cell can only use names made in cells you've already run.</li>
@@ -247,27 +247,6 @@
 <li>Without <code>return</code>, a function gives back <code>None</code>.</li>
 <li><code>my_best = nudge</code> (no brackets) stores the function itself. <code>nudge(...)</code> (brackets) runs it.</li>
 </ul>
-<h2 id="classes">Classes</h2>
-
-<div class="hl"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MoodNet</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>                  <span class="c1"># a recipe for a network</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">256</span><span class="p">):</span>        <span class="c1"># runs once, when you build one</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>                 <span class="c1"># always first</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3072</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">relu</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>                  <span class="c1"># what happens to a batch</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">x</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">MoodNet</span><span class="p">()</span>                          <span class="c1"># build one from the recipe</span>
-<span class="n">guesses</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>                     <span class="c1"># runs forward for you</span>
-</code></pre></div>
-
-<ul>
-<li><code>self</code> means "this network". <code>self.hidden1</code> is a layer that belongs to it.</li>
-<li>Make the layers in <code>__init__</code>; use them in <code>forward</code>.</li>
-<li>You call <code>model(faces)</code>, not <code>model.forward(faces)</code>. PyTorch runs <code>forward</code> for you.</li>
-</ul>
 <h2 id="with-blocks">with Blocks</h2>
 
 <div class="hl"><pre><span></span><code><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
@@ -356,10 +335,10 @@
 </tr>
 </tbody>
 </table>
-  <div class="prevnext"><a class="pn prev" href="glossary.html"><small>Back</small>Glossary</a><a class="pn next" href="cheatsheet.html"><small>Next</small>PyTorch Cheat Sheet</a></div>
+  <div class="prevnext"><a class="pn prev" href="exam.html"><small>Back</small>Exam Terms</a><a class="pn next" href="cheatsheet.html"><small>Next</small>Cheat Sheet</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

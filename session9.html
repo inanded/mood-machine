@@ -3,39 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back Propagation by Hand | The Mood Machine, Year 13</title>
+<title>How the Blame Flows | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="session9">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" class="here" aria-current="page" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" class="here" aria-current="page" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 9</div>
-  <h1>Back Propagation by Hand</h1>
-  <p class="lede">In Session 8, one line, loss.backward(), found the gradient for all 820,874 weights. Today you do the same job yourself on a tiny network, step by step, and check every answer against PyTorch.</p>
-  <div class="pills"><span class="pill">Syllabus: back propagation</span><span class="pill">Starter notebook: session9-starter.ipynb</span></div>
+  <h1>How the Blame Flows</h1>
+  <p class="lede">In Session 8, one line, loss.backward(), found the blame for all 820,874 knobs. Today you do the same job by hand on a tiny network, then PyTorch checks your answers.</p>
 </div></div>
 <div class="page with-toc p-session9">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#a-tiny-mood-machine">A Tiny Mood Machine</a></li><li><a href="#working-backwards">Working Backwards</a></li><li><a href="#the-backward-pass">The Backward Pass</a></li><li><a href="#update-and-check">Update and Check</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main id="main"><div class="dl"><a href="downloads/session9-starter.ipynb" download>session9-starter.ipynb</a></div>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#a-tiny-mood-machine">A Tiny Mood Machine</a></li><li><a href="#working-backwards">Working Backwards</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: find blame" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#F8F6F1" stroke="#C9C2B3" stroke-width="1"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 9:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">find blame</text></svg></figure>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s9_0.jpg" src="videos/s9_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
+<ol>
+<li><strong>Back propagation</strong> works out every weight's <strong>gradient</strong>: how much the loss changes if that weight is nudged up a little.</li>
+<li>It starts at the loss and works <strong>backwards</strong> through the network, <strong>multiplying</strong> the links as it goes. This is the <strong>chain rule</strong>.</li>
+<li>Then every weight takes a step: <strong>new weight = old weight − learning rate × gradient</strong>.</li>
+</ol>
+</div>
+<p>There's no new code today. You work the numbers out in your head using the rules table below, then the notebook checks your answers.</p>
+<div class="dl"><a href="downloads/session9.ipynb" download>session9.ipynb</a></div>
 
-<p><strong>By the end of today you can:</strong></p>
-<ul>
-<li>work out a network's output from its inputs and weights (the forward pass)</li>
-<li>work backwards to find how much each weight caused the error (the backward pass)</li>
-<li>explain back propagation clearly in your own words</li>
-</ul>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_9.jpg" src="videos/t_9.mp4"></video><p class="vcap">Today's part: how the blame flows</p></div>
+
 <h2 id="a-tiny-mood-machine">A Tiny Mood Machine</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s9_1.jpg" src="videos/s9_1.mp4"></video></div>
-
-<p>MoodNet has 3,072 inputs, two hidden layers and 10 outputs. This network has the same parts, just far fewer of them: 2 inputs, 2 hidden neurons with ReLU, and 1 output.</p>
+<p>It has the same parts as the Mood Machine, just far fewer: 2 inputs, 2 hidden neurons with ReLU, and 1 output. There are no biases, to keep the sums short.</p>
 <table>
 <thead>
 <tr>
@@ -70,67 +73,22 @@
 </tr>
 </tbody>
 </table>
-<p>There are no biases, to keep the sums short. The numbers are chosen so you can work everything out in your head.</p>
 <div class="box do">
-<p><span class="lbl">Work it out</span></p>
-<p>Work out the forward pass, one step at a time, using the same three steps as every neuron in Session 3:</p>
+<p><span class="lbl">The forward pass: work it out</span></p>
 <ol>
-<li>z1 = W11 × x1 + W12 × x2, and h1 = ReLU(z1)</li>
-<li>z2 = W21 × x1 + W22 × x2, and h2 = ReLU(z2)</li>
+<li>z1 = W11 × x1 + W12 × x2, then h1 = ReLU(z1)</li>
+<li>z2 = W21 × x1 + W22 × x2, then h2 = ReLU(z2)</li>
 <li>output = v1 × h1 + v2 × h2</li>
 <li>loss = (output − 3)²</li>
 </ol>
-<p>Then run the first two cells of your notebook to check.</p>
 </div>
-<p style="margin-bottom:6px"><strong>Read the code with me:</strong> a short video that walks through this code line by line.</p>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_9.jpg" src="videos/rc_9.mp4"></video></div>
-<details>
-<summary>Reading the code: the forward pass</summary>
-<div>
-<table>
-<thead>
-<tr>
-<th>Code</th>
-<th>Maths</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>z = W @ x</code></td>
-<td>z1 = W11 × x1 + W12 × x2, and the same for z2</td>
-</tr>
-<tr>
-<td><code>h = torch.relu(z)</code></td>
-<td>h1 = ReLU(z1), h2 = ReLU(z2)</td>
-</tr>
-<tr>
-<td><code>output = v @ h</code></td>
-<td>v1 × h1 + v2 × h2</td>
-</tr>
-<tr>
-<td><code>loss = (output - target) ** 2</code></td>
-<td>(output − 3)²</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><code>W</code> is a table with one row per hidden neuron. <code>@</code> does each row times the inputs, added up.</li>
-</ul>
-</div>
-</details>
-<details>
-<summary>Check</summary>
-<div>
-<p>z1 = 0.5 + 0.5 = 1, so h1 = 1. z2 = −0.5 + 1 = 0.5, so h2 = 0.5. Output = 1 + 1 = 2. Loss = (2 − 3)² = 1. The output is too small.</p>
-</div>
-</details>
-<h2 id="working-backwards">Working Backwards</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s9_2.jpg" src="videos/s9_2.mp4"></video></div>
+<details class="extra"><summary>Check your forward pass</summary><div markdown="1">
 
-<p>Back propagation answers one question for every weight: <strong>if I nudge this weight up a little, how much does the loss change?</strong> That number is the weight's <strong>gradient</strong>.</p>
-<p>The loss depends on the output. The output depends on the hidden neurons. The hidden neurons depend on the weights. So you start at the loss and work backwards, one link at a time, <strong>multiplying</strong> as you go. This is called the <strong>chain rule</strong>.</p>
-<p>Think of a row of gears. Turn the first gear and each gear turns the next. If gear A turns gear B twice as fast, and B turns C three times as fast, then A turns C six times as fast. Each link in the network is a gear, and the gradient is how fast the loss turns when you turn one weight.</p>
-<p>These are the only rules you need:</p>
+z1 = 0.5 + 0.5 = 1, so h1 = 1. z2 = −0.5 + 1 = 0.5, so h2 = 0.5. Output = 1 + 1 = 2. Loss = (2 − 3)² = 1. The output is too small.
+</div></details>
+
+<h2 id="working-backwards">Working Backwards</h2>
+<p>Think of a row of gears. If gear A turns gear B twice as fast, and B turns C three times as fast, then A turns C six times as fast. Each link in the network is a gear. A weight's gradient is how fast the loss turns when you turn that weight, so you <strong>multiply</strong> along the path from the loss back to the weight.</p>
 <table>
 <thead>
 <tr>
@@ -153,7 +111,7 @@
 </tr>
 <tr>
 <td>through ReLU</td>
-<td>1 if z was positive, 0 otherwise (0 or negative)</td>
+<td>1 if z was positive, 0 if it was negative</td>
 </tr>
 <tr>
 <td>hidden neuron to an input weight (W)</td>
@@ -161,149 +119,52 @@
 </tr>
 </tbody>
 </table>
-<h2 id="the-backward-pass">The Backward Pass</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s9_3.jpg" src="videos/s9_3.mp4"></video></div>
-
-<div class="box do">
-<p><span class="lbl">Work it out</span></p>
-<p>Before you work anything out, predict which weight will have the biggest gradient. Then work out each gradient, in this order, using the table above, and type each answer into the YOUR TURN cell as you go.</p>
-<ol>
-<li>loss to output</li>
-<li>the two output weights, v1 and v2</li>
-<li>the two hidden neurons, h1 and h2</li>
-<li>through ReLU, for z1 and z2</li>
-<li>the four input weights, W11, W12, W21 and W22</li>
-</ol>
-<p>Only step through the diagram after you've tried each one.</p>
-</div>
-<details>
-<summary>Reading the code: typing your gradients</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">d_v</span> <span class="o">=</span> <span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
-<span class="n">d_W</span> <span class="o">=</span> <span class="p">[[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span>
-</code></pre></div>
-
-<ul>
-<li>Replace each <code>...</code> with a number. Keep the brackets and commas.</li>
-<li><code>d_v</code> has 2 numbers, one per output weight. <code>d_W</code> has 2 rows of 2, the same shape as <code>W</code>: row 1 is for hidden neuron 1.</li>
-</ul>
-</div>
-</details>
+<p>Work out each gradient in this order: the output, v1 and v2, h1 and h2, through ReLU, then the four W weights. Step through the diagram only after you've tried each one.</p>
 <div data-widget="backprop"></div>
 
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run your YOUR TURN cell. Then run the next cell. <code>loss.backward()</code> should give exactly the same numbers:</p>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>The forward pass.</strong> Run it after you've worked it out.</p>
+<p class="see">output 2.0 and loss 1.0.</p>
 </div>
-<pre class="out">PyTorch gradients for v: [-2.0, -1.0]
-PyTorch gradients for W: [[-2.0, -4.0], [-4.0, -8.0]]</pre>
-
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>In the CHANGE ONE THING cell, the first input changes from 1 to 3. Predict first: which gradients will change, and will any become 0? Then run it.</p>
+<div class="step">
+<p><span class="tag turn">Your turn</span> <strong>The backward pass.</strong> Type each gradient you worked out in place of its <code>...</code>.</p>
 </div>
-<details>
-<summary>Reading the code: the copy of W</summary>
-<div>
-<ul>
-<li><code>W.detach().clone().requires_grad_(True)</code> makes a fresh copy of <code>W</code> that can learn. Read it left to right: cut it loose from earlier calculations, copy it, switch on gradients.</li>
-<li>Change the first number in <code>x2 = torch.tensor([3.0, 2.0])</code> to try other inputs.</li>
-</ul>
+<div class="step">
+<p><span class="tag run">Run</span> <strong>PyTorch checks your answers.</strong></p>
+<p class="see">a tick next to each gradient you got right.</p>
 </div>
-</details>
-<details>
-<summary>What happens</summary>
-<div>
-<p>The totals become z1 = 2 and z2 = −0.5. Hidden neuron 2's total is now negative, so ReLU outputs h2 = 0 (making v2's gradient 0) and blocks gradients passing back through it (making W21 and W22's gradients 0 too). The output is still 2 and the loss is still 1, so only neuron 1's weights would learn from this example: v1's gradient doubles to −4, and W11's grows to −6 because its input is now 3.</p>
+<div class="step">
+<p><span class="tag change">Change one thing</span> Change the first input from 1 to 3. Predict which gradients will change and whether any become 0.</p>
 </div>
-</details>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>One step.</strong> With a learning rate of 0.01 the loss falls from 1 to about 0.22. Try 0.05.</p>
+<p class="see">with 0.05 the loss goes up, to about 2.98: the step overshoots, like 0.8 did for the bounce line.</p>
+</div>
+</div>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
 <ol>
-<li>Every gradient is negative. Which way will each weight move?</li>
-<li>W22's gradient (−8) is the biggest. Why does that weight matter most?</li>
+<li>Explain back propagation in two sentences. <details><summary>Answer</summary>Back propagation works out how much each weight caused the error, starting at the loss and working backwards through the network, multiplying the links along the way. Each weight is then nudged in the direction that lowers the loss.</details></li>
+<li>Every gradient in the tiny network is negative. Which way does each weight move? <details><summary>Answer</summary>Up. The update takes away learning rate × gradient, and taking away a negative number adds. That makes sense: the output (2) is below the target (3).</details></li>
+<li>Why does a hidden neuron with a negative total pass no blame back? <details><summary>Answer</summary>ReLU turned its output to 0, and ReLU's slope there is 0. Multiplying by 0 blocks everything behind it, so its weights don't change for that input.</details></li>
 </ol>
 </div>
-<details>
-<summary>Answers</summary>
-<div>
-<ol>
-<li>The update takes away learning rate × gradient, so every weight goes <strong>up</strong>. That makes sense: the output (2) is below the target (3), and every weight here pushes the output up.</li>
-<li>It's on the path with the biggest numbers: its input is x2 = 2, and the next weight along is v2 = 2.</li>
-</ol>
-</div>
-</details>
-<h2 id="update-and-check">Update and Check</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s9_4.jpg" src="videos/s9_4.mp4"></video></div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>Where gradients come from: the bounce line</summary><div markdown="1">
 
-<p>Each weight now takes a step: <strong>new weight = old weight − learning rate × gradient</strong>. With a learning rate of 0.01, v1 = 1 − 0.01 × (−2) = 1.02.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 3</strong>. With a learning rate of 0.01, one step brings the loss down from 1 to 0.22. Then do the YOUR TURN cell with a learning rate of 0.05.</p>
-</div>
-<details>
-<summary>Reading the code: one step downhill</summary>
-<div>
-<ul>
-<li><code>loss_after_step(learning_rate)</code> takes one step with that learning rate and gives back the new loss.</li>
-<li>For the YOUR TURN cell: <code>print(loss_after_step(0.05))</code></li>
-</ul>
-</div>
-</details>
-<details>
-<summary>What happens with 0.05?</summary>
-<div>
-<p>The loss goes <strong>up</strong>, to 2.98. The step is so big that the output jumps from 2 to about 4.7: further past the target than it started below it. It's the same overshoot as the bounce line with a learning rate of 0.8.</p>
-</div>
-</details>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 4</strong>. It builds the same shape of network with PyTorch layers, like MoodNet, and prints every gradient. Look for a hidden neuron whose gradients are all 0.</p>
-</div>
-<details>
-<summary>Reading the code: nn.Sequential</summary>
-<div>
-<ul>
-<li><code>nn.Sequential(nn.Linear(2, 2), nn.ReLU(), nn.Linear(2, 1))</code> builds a network from layers in order, without writing a class.</li>
-<li><code>p.grad.flatten().tolist()</code> lays each gradient out as one ordinary list for printing.</li>
-</ul>
-</div>
-</details>
-<details>
-<summary>Why are some gradients 0?</summary>
-<div>
-<p>One of the hidden neurons has a negative total, so ReLU outputs 0 and its slope is 0. Nothing passes back through it, so none of its weights change for this input. If a neuron's total is negative for every input, it never learns again. This is called a <strong>dead neuron</strong>.</p>
-</div>
-</details>
-<h2 id="check-your-understanding">Check Your Understanding</h2>
-<div class="box exam">
-<p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> The Mood Machine guesses a mood that is wrong. Describe how back propagation is used to improve it. <span class="marks">4 marks</span></p>
-<p><strong>2.</strong> Explain what the learning rate does when weights are updated. <span class="marks">2 marks</span></p>
-</div>
-<details>
-<summary>What a full answer includes</summary>
-<div>
-<p><strong>1</strong> Any 4 of:</p>
-<ul>
-<li>the output is compared with the right answer to work out the loss (error)</li>
-<li>the error is passed backwards through the network, from the output layer towards the input layer</li>
-<li>the chain rule is used to find how much each weight added to the error (its gradient)</li>
-<li>each weight is changed in the direction that reduces the error</li>
-<li>by an amount set by its gradient and the learning rate</li>
-<li>this is repeated for many faces and many epochs until the error is small</li>
-</ul>
-<p><strong>2</strong> It sets how big each change to the weights is. Too big and the changes overshoot, so the error can go up. Too small and learning is very slow.</p>
-</div>
-</details>
-<div class="box stretch">
-<p><span class="lbl">Stretch</span></p>
-<p>Change W21 from −0.5 to −2 and work out the forward and backward passes again. Which gradients become 0? Check in a new cell.</p>
-</div>
-  <div class="prevnext"><a class="pn prev" href="session8.html"><small>Back</small>Train the Mood Machine</a><a class="pn next" href="session10.html"><small>Next</small>Catch It Out</a></div>
+For the bounce line, the loss is the mean of (w × drop + b − bounce)². Using the same rules: the gradient for w is the mean of 2 × error × drop, and for b it's the mean of 2 × error. With w = 0 and b = 0, these give the −2.14 and −1.48 you saw in Session 5.
+</div></details>
+
+<details class="extra"><summary>Dead neurons</summary><div markdown="1">
+
+If a hidden neuron's total is negative for every face, ReLU always outputs 0, no blame ever reaches it, and its weights never change again. It's called a dead neuron. A learning rate that's too big can push neurons into this state.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session8.html"><small>Back</small>Train It</a><a class="pn next" href="session10.html"><small>Next</small>Catch It Out</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

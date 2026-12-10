@@ -3,491 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gradient Descent | The Mood Machine, Year 13</title>
+<title>Walking Downhill | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="session5">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" class="here" aria-current="page" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" class="here" aria-current="page" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 5</div>
-  <h1>Gradient Descent</h1>
-  <p class="lede">Last session you turned the knobs by guessing. Today the computer turns them itself, step by step downhill, using gradient descent: the method that trains every neural network in this unit, including the Mood Machine.</p>
-  <div class="pills"><span class="pill">Syllabus: regression methods</span><span class="pill">Starter notebook: session5-starter.ipynb</span></div>
+  <h1>Walking Downhill</h1>
+  <p class="lede">Turning knobs by hand is slow. Today the computer works out which way to turn each knob and walks the loss downhill by itself.</p>
 </div></div>
 <div class="page with-toc p-session5">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#walking-downhill-in-the-fog">Walking Downhill in the Fog</a></li><li><a href="#watch-it-learn">Watch It Learn</a></li><li><a href="#where-the-gradients-come-from">Where the Gradients Come From</a></li><li><a href="#let-pytorch-do-the-calculus">Let PyTorch Do the Calculus</a></li><li><a href="#check-against-the-exact-answer">Check Against the Exact Answer</a></li><li><a href="#write-it-yourself">Write It Yourself</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main id="main"><div class="dl"><a href="downloads/session5-starter.ipynb" download>session5-starter.ipynb</a></div>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#downhill-in-the-fog">Downhill in the Fog</a></li><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: find blame, nudge knobs" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#F8F6F1" stroke="#C9C2B3" stroke-width="1"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 5:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">find blame, nudge knobs</text></svg></figure>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s5_0.jpg" src="videos/s5_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
-
-<p><strong>By the end of today you can:</strong></p>
-<ul>
-<li>explain what a gradient is and how gradient descent uses it</li>
-<li>explain what the learning rate does, and what goes wrong when it's too big</li>
-<li>train a model with PyTorch's automatic gradients</li>
-<li>describe how regression is used to make a prediction</li>
-<li>write a training loop yourself, from an outline</li>
-</ul>
-<h2 id="walking-downhill-in-the-fog">Walking Downhill in the Fog</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_1.jpg" src="videos/s5_1.mp4"></video></div>
-
-<p>Imagine you're on a hillside in thick fog, and you want to reach the bottom of the valley. You can't see the bottom. But you can feel which way the ground slopes under your feet. So you take a small step downhill, feel the slope again, and take another step.</p>
-<table>
-<thead>
-<tr>
-<th>On the hill</th>
-<th>In machine learning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>How high you are</td>
-<td>the <strong>loss</strong></td>
-</tr>
-<tr>
-<td>Where you're standing</td>
-<td>the values of the <strong>weights</strong></td>
-</tr>
-<tr>
-<td>The slope under your feet</td>
-<td>the <strong>gradient</strong></td>
-</tr>
-<tr>
-<td>How big your steps are</td>
-<td>the <strong>learning rate</strong></td>
-</tr>
-</tbody>
-</table>
-<p>For each weight, the <strong>gradient</strong> says two things: which direction makes the loss go <strong>up</strong>, and how steep the slope is. So to go downhill, you step the <strong>opposite</strong> way:</p>
-<div class="hl"><pre><span></span><code>new weight = old weight − learning rate × gradient
-</code></pre></div>
-
-<p>This is <strong>gradient descent</strong>.</p>
-<h2 id="watch-it-learn">Watch It Learn</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_2.jpg" src="videos/s5_2.mp4"></video></div>
-
-<p>Your data (or the backup data) is already in the explorer. Change it to your own if you like.</p>
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
 <ol>
-<li>Press <strong>1 step</strong> five times. Each time, watch the line move, the red errors shrink and the loss fall. The <strong>Last step</strong> box shows the exact calculation.</li>
-<li>Press <strong>100 steps</strong>. Then tick <em>Show the least-squares line</em> (see Check Against the Exact Answer below).</li>
-<li>Press <strong>0.01 slow</strong>, then <strong>100 steps</strong>, and compare how far the line gets. Try <strong>0.35 wobbly</strong> too to see the line overshoot back and forth before settling.</li>
-<li>Press <strong>0.8 too big</strong>, then <strong>1 step</strong> a few times. Watch what happens.</li>
+<li>A knob's <strong>gradient</strong> says what happens to the loss if you turn that knob up a little. A negative gradient means turning it up makes the loss go down.</li>
+<li><strong>Gradient descent</strong> repeats one move: find the gradients, then take a small step downhill. Again and again, until the loss stops falling.</li>
+<li>The <strong>learning rate</strong> sets the size of each step. Too small is slow. Too big jumps past the bottom and the loss blows up.</li>
 </ol>
+</div>
+<div class="dl"><a href="downloads/session5.ipynb" download>session5.ipynb</a></div>
+
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_5.jpg" src="videos/t_5.mp4"></video><p class="vcap">Today's part: walking downhill</p></div>
+
+<h2 id="downhill-in-the-fog">Downhill in the Fog</h2>
+<p>Imagine standing on a hillside in thick fog, trying to reach the bottom of the valley. You can't see the valley, but you can feel which way the ground slopes under your feet. So you take a small step downhill, feel the slope again, and repeat. The height is the loss, your position is the knob settings, and the slope is the gradient.</p>
+<p>Try it. Each click takes one step. Change the learning rate and watch what happens.</p>
 <div data-widget="gd"></div>
 
-<div class="box think">
-<p><span class="lbl">Think</span></p>
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>w = torch.tensor(0.0, requires_grad=True)</code></p>
+<p>A knob PyTorch keeps track of, so it can work out its gradient later.</p>
+</div>
+<div class="cc">
+<p><code>loss.backward()</code></p>
+<p>Works out the gradient of the loss for every knob that has <code>requires_grad=True</code>.</p>
+</div>
+<div class="cc">
+<p><code>w.grad</code></p>
+<p>The gradient for knob <code>w</code>, stored after <code>.backward()</code>.</p>
+</div>
+<div class="cc">
+<p><code>learning_rate = 0.1</code></p>
+<p>The size of each step. You'll try several.</p>
+</div>
+<div class="cc">
+<p><code>for step in range(200):</code></p>
+<p>Repeats the indented lines 200 times, with <code>step</code> counting 0, 1, 2 and so on.</p>
+</div>
+</div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/c_5.jpg" src="videos/c_5.mp4"></video><p class="vcap">Code with me: today's code, line by line</p></div>
+
+<p>You'll also use <code>step_downhill([w, b], learning_rate)</code>, which moves each knob one small step downhill.</p>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag read">Read</span> <strong>Which way is downhill?</strong> Start both knobs at 0 and ask PyTorch for the gradients.</p>
+<p class="see">two negative gradients, about -2.14 for w and -1.48 for b. Negative means: turn the knob up.</p>
+</div>
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>One step downhill.</strong> Will the loss go up or down?</p>
+<p class="see">the loss drops from 0.63 to about 0.14.</p>
+</div>
+<div class="step">
+<p><span class="tag gap">Finish the line</span> <strong>Again and again.</strong> The loop is ready except step 2. Fill it in.</p>
+<p class="see">the loss falling every 40 steps, ending with w about 0.57, b about 0.03, and a line through the dots.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>The learning rate.</strong> Try 0.01, 0.3 and 0.8. Predict each one first.</p>
+<p class="see">0.01 is slow. 0.3 is fast. 0.8 blows up: the loss becomes <code>inf</code>, then <code>nan</code> (not a number).</p>
+</div>
+</div>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
 <ol>
-<li>On the first step, both gradients are negative. Why does that make <code>w</code> and <code>b</code> go <strong>up</strong>?</li>
-<li>The learning rate stays the same, but the steps get smaller as the line gets close. Why?</li>
-<li>What went wrong with a learning rate of 0.8?</li>
+<li>A knob's gradient is +3. Should you turn it up or down to lower the loss? <details><summary>Answer</summary>Down. A positive gradient means turning the knob up makes the loss go up, so go the other way.</details></li>
+<li>What are the steps of gradient descent? <details><summary>Answer</summary>Work out the loss, find the gradients, take a small step downhill. Repeat many times.</details></li>
+<li>What goes wrong if the learning rate is too big? <details><summary>Answer</summary>Each step jumps past the bottom of the valley and lands higher up the other side, so the loss grows until it blows up.</details></li>
 </ol>
 </div>
-<details>
-<summary>Answers</summary>
-<div>
-<ol>
-<li>The update takes away learning rate × gradient. Taking away a negative number makes the value bigger.</li>
-<li>Each step is learning rate × gradient. Near the bottom of the valley the ground is almost flat, so the gradient is small, and so is the step.</li>
-<li>Each step jumped right over the bottom of the valley and landed higher up the other side. Every step made it worse, so the loss grew and grew. A learning rate that's too big is one of the most common reasons training fails.</li>
-</ol>
-</div>
-</details>
-<h2 id="where-the-gradients-come-from">Where the Gradients Come From</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_3.jpg" src="videos/s5_3.mp4"></video></div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>What's inside step_downhill?</summary><div markdown="1">
 
-<p>For our line and the mean squared error, the gradients are:</p>
-<ul>
-<li>gradient for <code>w</code> = mean of 2 × error × drop height</li>
-<li>gradient for <code>b</code> = mean of 2 × error</li>
-</ul>
-<p>where error = prediction − measurement. You don't need to work these out yourself: they come from differentiating the loss. But it's worth checking one step by hand.</p>
-<p><strong>Worked example.</strong> Start at w = 0 and b = 0 with the backup data. The gradients are −2.1386 and −1.48. With a learning rate of 0.1:</p>
-<ul>
-<li>new w = 0 − 0.1 × (−2.1386) = 0.2139</li>
-<li>new b = 0 − 0.1 × (−1.48) = 0.148</li>
-</ul>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Put your own measurements in the first cell and run it, then run <strong>section 1</strong>. It does exactly this step. Check it against the explorer after 1 step at learning rate 0.1 (if you used your own measurements, paste them into the explorer too so they match).</p>
-</div>
-<details>
-<summary>Reading the code: one step by hand</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">error</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="n">y</span>
-<span class="n">grad_w</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">error</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-<span class="n">grad_b</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-<span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_w</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_b</span>
+
+<div class="hl"><pre><span></span><code><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">knob</span> <span class="ow">in</span> <span class="n">knobs</span><span class="p">:</span>
+        <span class="n">knob</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">knob</span><span class="o">.</span><span class="n">grad</span>
+        <span class="n">knob</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
 </code></pre></div>
 
-<table>
-<thead>
-<tr>
-<th>Code</th>
-<th>In plain English</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>error = (w * x + b) - y</code></td>
-<td>the line's prediction for every drop, minus the measured bounce</td>
-</tr>
-<tr>
-<td><code>(2 * error * x).mean()</code></td>
-<td>the gradient for <code>w</code>: 2 × error × drop, averaged over the dots</td>
-</tr>
-<tr>
-<td><code>(2 * error).mean()</code></td>
-<td>the gradient for <code>b</code>: 2 × error, averaged</td>
-</tr>
-<tr>
-<td><code>.item()</code></td>
-<td>turn the answer into an ordinary number</td>
-</tr>
-<tr>
-<td><code>w = w - learning_rate * grad_w</code></td>
-<td>take a small step the <strong>opposite</strong> way to the gradient, and store the new <code>w</code></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><code>=</code> stores, so <code>w = w - ...</code> means "work out the right-hand side using the old <code>w</code>, then store the answer as the new <code>w</code>".</li>
-<li>Run the cell several times: each run is one more step downhill.</li>
-</ul>
-</div>
-</details>
-<h2 id="let-pytorch-do-the-calculus">Let PyTorch Do the Calculus</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_4.jpg" src="videos/s5_4.mp4"></video></div>
 
-<p>A neural network has hundreds of thousands of weights, so nobody works out gradients by hand. If you make a value with <code>requires_grad=True</code>, PyTorch records every calculation done with it. Then <code>loss.backward()</code> works backwards through that record and puts each gradient in <code>.grad</code>.</p>
-<p>Training repeats four steps:</p>
-<div class="hl"><pre><span></span><code><span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>     <span class="c1"># 1. how wrong are we?</span>
-<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                          <span class="c1"># 2. find the gradients</span>
-<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-    <span class="n">w</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">w</span><span class="o">.</span><span class="n">grad</span>          <span class="c1"># 3. step downhill</span>
-    <span class="n">b</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">b</span><span class="o">.</span><span class="n">grad</span>
-<span class="n">w</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>                           <span class="c1"># 4. wipe the gradients</span>
-<span class="n">b</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
-</code></pre></div>
 
-<ul>
-<li><code>torch.no_grad()</code> tells PyTorch not to record the update itself as part of the calculation.</li>
-<li>Step 4 matters: each <code>backward()</code> <strong>adds</strong> to whatever gradient is already stored. Without the wipe, old gradients pile up and the steps get bigger and bigger. Section 6 of the notebook shows it happening.</li>
-</ul>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>sections 2 and 3</strong>. Watch PyTorch find the same gradients, then watch the loss fall and <code>w</code> and <code>b</code> settle.</p>
-</div>
-<p style="margin-bottom:6px"><strong>Read the code with me:</strong> a short video that walks through this code line by line.</p>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_5.jpg" src="videos/rc_5.mp4"></video></div>
-<details>
-<summary>Reading the code: PyTorch and the loop</summary>
-<div>
-<p><strong>Section 2: PyTorch finds the gradients</strong></p>
-<div class="hl"><pre><span></span><code><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-<span class="n">w</span><span class="o">.</span><span class="n">grad</span>
-</code></pre></div>
+`knob -= learning_rate * knob.grad` takes away a small amount of the gradient: a step downhill. `with torch.no_grad():` tells PyTorch not to treat this change as part of the maths it's learning from. `knob.grad.zero_()` wipes the gradient, because PyTorch adds new gradients to old ones. In Session 8, an optimiser does all of this for you.
+</div></details>
 
-<ul>
-<li><code>requires_grad=True</code> tells PyTorch: "keep track of every calculation that uses <code>w</code>".</li>
-<li><code>loss.backward()</code> works backwards through those calculations and stores the gradient in <code>w.grad</code>. It should match your gradient from section 1.</li>
-</ul>
-<p><strong>Section 3: the training loop inside <code>fit</code></strong></p>
-<p>In plain English, <code>fit</code> does this:</p>
-<ol>
-<li>Start <code>w</code> and <code>b</code> at 0, tracked by PyTorch.</li>
-<li>Repeat <code>steps</code> times:<ol>
-<li>Work out the loss.</li>
-<li>Every <code>show_every</code> steps, print how it's going.</li>
-<li>Find the gradients with <code>loss.backward()</code>.</li>
-<li>Step <code>w</code> and <code>b</code> downhill, inside <code>with torch.no_grad():</code> so PyTorch doesn't track the step itself.</li>
-<li>Wipe both gradients with <code>.zero_()</code>.</li>
-</ol>
-</li>
-<li>Send back the final <code>w</code> and <code>b</code> as ordinary numbers.</li>
-</ol>
-<p>Syntax to look out for:</p>
-<ul>
-<li><code>def fit(learning_rate, steps=200, show_every=40):</code> <code>steps</code> and <code>show_every</code> have <strong>defaults</strong>. If you leave them out, it uses 200 and 40.</li>
-<li><code>for step in range(steps + 1):</code> repeats the indented lines. <code>range(n)</code> counts 0, 1, 2 ... up to n − 1.</li>
-<li><code>step % show_every == 0</code> is true every 40th step. <code>%</code> is the remainder after dividing, and <code>==</code> asks "is it equal?"</li>
-<li><code>w -= learning_rate * w.grad</code> is short for <code>w = w - learning_rate * w.grad</code>.</li>
-<li><strong>Follow the indentation</strong>: it shows which lines belong to the <code>for</code>, which to each <code>if</code>, and which to the <code>with</code>.</li>
-<li><code>w_learned, b_learned = fit(...)</code> stores the two numbers <code>fit</code> sends back.</li>
-</ul>
-</div>
-</details>
-<h2 id="check-against-the-exact-answer">Check Against the Exact Answer</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_5.jpg" src="videos/s5_5.mp4"></video></div>
+<details class="extra"><summary>Where do the gradients come from?</summary><div markdown="1">
 
-<p>For a straight line there's a formula, <strong>least squares</strong>, that gives the best <code>w</code> and <code>b</code> straight away. If gradient descent worked, it should land on the same values. With the backup data, both give <strong>w = 0.5771 and b = 0.0186</strong>.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 4</strong> to check against least squares. Then work through <strong>section 5</strong> (predict what <code>fit()</code> will print for 0.3 and 0.8, then try 0.01, 0.3 and 0.8 and write one sentence about each), <strong>section 6</strong> (to see gradients pile up), and the YOUR TURN cell below it: predict the bounce from a 3 m drop using <code>w_learned</code> and <code>b_learned</code>.</p>
-</div>
-<details>
-<summary>Reading the code: learning rates and your prediction</summary>
-<div>
-<p><strong>Section 5: trying learning rates</strong></p>
-<ul>
-<li><code>fit(learning_rate=0.01)</code> calls the function with a different learning rate. Change the number and run again.</li>
-<li><code>fit(learning_rate=0.8, steps=10, show_every=1)</code> also changes the number of steps and prints every step.</li>
-<li><code>inf</code> means a number grew too big to store, and <code>nan</code> means "not a number". Both tell you the learning rate is too big.</li>
-</ul>
-<p><strong>Section 6: gradients pile up</strong></p>
-<ul>
-<li><code>for i in range(3):</code> runs the indented lines 3 times. There's no <code>.zero_()</code>, so each <code>backward()</code> <strong>adds</strong> to the stored gradient.</li>
-</ul>
-<p><strong>The YOUR TURN cell: predict a 3 m drop</strong></p>
-<p>The model is <code>w × drop + b</code>. In code, use your learned numbers:</p>
-<div class="hl"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">w_learned</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">b_learned</span><span class="p">)</span>
-</code></pre></div>
+They come from calculus: the slope of the loss as you change one knob. PyTorch works them out for you with `.backward()`. In Session 9 you'll work one out by hand, on a tiny network, and see how the blame flows backwards through the layers.
+</div></details>
 
-<ul>
-<li>Use <code>w_learned</code> and <code>b_learned</code>, not <code>w</code> and <code>b</code>: section 6 reset <code>w</code> to 0.</li>
-</ul>
-</div>
-</details>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
-<ol>
-<li>If a formula gives the exact answer, why do neural networks use gradient descent?</li>
-<li>Why should you trust your 3 m prediction less than one for 1.5 m?</li>
-</ol>
-</div>
-<details>
-<summary>Answers</summary>
-<div>
-<ol>
-<li>The formula only exists for simple models like a straight line. A neural network has far too many weights, joined in complicated ways, for any formula. Gradient descent works for any model whose gradients can be worked out.</li>
-<li>You only measured drops from 0.5 m to 2 m. At 3 m the model assumes the line carries on, with no evidence. Predicting outside your data is called <strong>extrapolation</strong>. The Mood Machine has the same problem with faces unlike its training faces.</li>
-</ol>
-</div>
-</details>
-<h2 id="write-it-yourself">Write It Yourself</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s5_6.jpg" src="videos/s5_6.mp4"></video></div>
+<details class="extra"><summary>Using the model to predict</summary><div markdown="1">
 
-<p>So far <code>fit()</code> has done the training for you. Now you write the training loop yourself, in an empty cell. The notebook gives you an outline in comments: each comment is one step, and you write the code for it. You have seen every step already in <strong>section 3</strong>, and the <a href="cheatsheet.html">cheat sheet</a> has them all in one place.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Go to <strong>section 7</strong>. Write code under each comment. Then run the <strong>CHECK</strong> cell. It tells you if your line matches least squares, and what to look at if it doesn't.</p>
-<p>Try each step yourself first. Open a hint only when you're stuck, and open them in order.</p>
-</div>
-<details>
-<summary>Reading the code: pieces for your loop</summary>
-<div>
-<p>Each numbered comment becomes one or two lines. These pieces use different names from the ones you need, so you still put the loop together yourself:</p>
-<table>
-<thead>
-<tr>
-<th>You need to</th>
-<th>Syntax that does it</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>make a value that learns</td>
-<td><code>speed = torch.tensor(0.0, requires_grad=True)</code></td>
-</tr>
-<tr>
-<td>repeat 1000 times</td>
-<td><code>for step in range(1000):</code> then indent the next lines by 4 spaces</td>
-</tr>
-<tr>
-<td>work out the mean squared error</td>
-<td><code>((prediction - y) ** 2).mean()</code></td>
-</tr>
-<tr>
-<td>find the gradients</td>
-<td><code>loss.backward()</code></td>
-</tr>
-<tr>
-<td>step downhill without tracking</td>
-<td><code>with torch.no_grad():</code> then, indented again, <code>speed -= learning_rate * speed.grad</code></td>
-</tr>
-<tr>
-<td>wipe a gradient</td>
-<td><code>speed.grad.zero_()</code></td>
-</tr>
-<tr>
-<td>turn a tensor into an ordinary number</td>
-<td><code>speed.item()</code></td>
-</tr>
-</tbody>
-</table>
-<p>How the indentation should look:</p>
-<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
-    <span class="c1"># a, b and d go here, indented once</span>
-    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-        <span class="c1"># c goes here, indented twice</span>
-</code></pre></div>
-
-<p><strong>What the CHECK cell tells you:</strong></p>
-<table>
-<thead>
-<tr>
-<th>CHECK says</th>
-<th>Look at</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>"Run section 4 first"</td>
-<td>run the least squares cell, then CHECK again</td>
-</tr>
-<tr>
-<td>"Set w_mine and b_mine to your answers"</td>
-<td>replace the <code>...</code> with <code>w.item()</code> and <code>b.item()</code></td>
-</tr>
-<tr>
-<td>"Close, but not there yet"</td>
-<td>the number of steps and the learning rate</td>
-</tr>
-<tr>
-<td>"Not yet"</td>
-<td>the minus sign in the step, and that both gradients are wiped</td>
-</tr>
-</tbody>
-</table>
-</div>
-</details>
-<details>
-<summary>Hint for step 1: make w and b</summary>
-<div>
-<p><code>requires_grad=True</code> tells PyTorch to track gradients. Look at the first line of <strong>section 2</strong>.</p>
-<details>
-<summary>Show the code</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</code></pre></div>
-
-</div>
-</details>
-</div>
-</details>
-<details>
-<summary>Hint for step 2: learning rate</summary>
-<div>
-<p>Name it <code>learning_rate</code> so it matches the rest of the loop: <code>learning_rate = 0.1</code>.</p>
-</div>
-</details>
-<details>
-<summary>Hint for step 3a: the loss</summary>
-<div>
-<p>The prediction is <code>w * x + b</code>. Take away <code>y</code>, square it, then take the mean.</p>
-<details>
-<summary>Show the code</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
-    <span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-</code></pre></div>
-
-</div>
-</details>
-</div>
-</details>
-<details>
-<summary>Hint for steps 3b to 3d: gradients, step, wipe</summary>
-<div>
-<p>One method finds the gradients. Then each weight goes down by <code>learning_rate * its gradient</code>, inside <code>with torch.no_grad():</code>. Finally <code>.grad.zero_()</code> wipes each gradient. Everything is indented inside the <code>for</code> loop.</p>
-<details>
-<summary>Show the code</summary>
-<div>
-<div class="hl"><pre><span></span><code>    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-        <span class="n">w</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">w</span><span class="o">.</span><span class="n">grad</span>
-        <span class="n">b</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">b</span><span class="o">.</span><span class="n">grad</span>
-    <span class="n">w</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
-    <span class="n">b</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
-</code></pre></div>
-
-</div>
-</details>
-</div>
-</details>
-<details>
-<summary>Hint for step 4: save the answers</summary>
-<div>
-<p><code>.item()</code> turns a one-number tensor into an ordinary number. Put these after the loop, not inside it.</p>
-<details>
-<summary>Show the code</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">w_mine</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-<span class="n">b_mine</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-</code></pre></div>
-
-</div>
-</details>
-</div>
-</details>
-<div class="box think">
-<p><span class="lbl">If it doesn't work</span></p>
-<table>
-<thead>
-<tr>
-<th>What you see</th>
-<th>Likely cause</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>w</code> and <code>b</code> grow huge, or become <code>nan</code></td>
-<td>You forgot to wipe the gradients, the learning rate is too big, or you wrote <code>+</code> instead of <code>-</code></td>
-</tr>
-<tr>
-<td><code>w</code> and <code>b</code> never change</td>
-<td>The update lines are missing, <code>learning_rate</code> is <code>0</code>, or the update is outside the loop so it only ran once</td>
-</tr>
-<tr>
-<td><code>AttributeError: 'NoneType' object has no attribute 'zero_'</code></td>
-<td>You wrote <code>w = w - ...</code> instead of in-place <code>w -= ...</code> inside <code>with torch.no_grad():</code></td>
-</tr>
-<tr>
-<td><code>IndentationError</code></td>
-<td>The lines inside the loop need four spaces at the start</td>
-</tr>
-<tr>
-<td><code>element 0 of tensors does not require grad</code></td>
-<td>You forgot <code>requires_grad=True</code></td>
-</tr>
-</tbody>
-</table>
-</div>
-<h2 id="check-your-understanding">Check Your Understanding</h2>
-<div class="box exam">
-<p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> A garden centre has records of each day's temperature and how many bags of compost it sold. Describe how regression could be used to predict sales from the weather forecast. <span class="marks">4 marks</span></p>
-<p><strong>2.</strong> Explain what happens if the learning rate is too big. <span class="marks">2 marks</span></p>
-</div>
-<details>
-<summary>What a full answer includes</summary>
-<div>
-<p><strong>1</strong> Any 4 of:</p>
-<ul>
-<li>the link between temperature (input) and sales (output) is modelled, for example as a line y = wx + b</li>
-<li>the model's predictions for past days are compared with the real sales</li>
-<li>the errors are measured with a loss function, such as the mean squared error</li>
-<li>the weights are changed to make the loss smaller, using gradient descent</li>
-<li>this is repeated until the loss stops going down</li>
-<li>the finished model is given the forecast temperature to predict sales</li>
-</ul>
-<p><strong>2</strong> Each step jumps past the lowest point of the loss. The loss gets bigger instead of smaller, and the model never settles on good weights.</p>
-</div>
-</details>
-  <div class="prevnext"><a class="pn prev" href="session4.html"><small>Back</small>The Ball Drop</a><a class="pn next" href="session6.html"><small>Next</small>The Faces Become Data</a></div>
+Once trained, the line can predict the bounce from a height you didn't measure. Trust a prediction inside your measured range (0.5 m to 2 m) more than one outside it: nobody checked that a 5 m drop still behaves like a straight line.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session4.html"><small>Back</small>How Wrong Was It?</a><a class="pn next" href="session6.html"><small>Next</small>Feeding the Machine</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

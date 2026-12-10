@@ -3,299 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Faces Become Data | The Mood Machine, Year 13</title>
+<title>Feeding the Machine | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="session6">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" class="here" aria-current="page" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" class="here" aria-current="page" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 6</div>
-  <h1>The Faces Become Data</h1>
-  <p class="lede">Back to the Mood Machine. Today you find out exactly where the faces come from, turn them into a dataset, split them into training and test faces, and get them ready to feed to a network in batches.</p>
-  <div class="pills"><span class="pill">Syllabus: machine learning</span><span class="pill">Starter notebook: session6-starter.ipynb</span></div>
+  <h1>Feeding the Machine</h1>
+  <p class="lede">A machine learns from thousands of labelled faces. Today you make them, split them into two piles and serve them in batches.</p>
 </div></div>
 <div class="page with-toc p-session6">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#where-the-faces-come-from-seeds">Where the Faces Come From: Seeds</a></li><li><a href="#a-dataset">A Dataset</a></li><li><a href="#getting-pictures-ready">Getting Pictures Ready</a></li><li><a href="#batches-and-epochs">Batches and Epochs</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main id="main"><div class="dl"><a href="downloads/session6-starter.ipynb" download>session6-starter.ipynb</a></div>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#getting-pictures-ready">Getting Pictures Ready</a></li><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: faces in" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#F8F6F1" stroke="#C9C2B3" stroke-width="1"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 6:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">faces in</text></svg></figure>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s6_0.jpg" src="videos/s6_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
-
-<p><strong>By the end of today you can:</strong></p>
-<ul>
-<li>explain what a seed is and why it makes the faces repeatable</li>
-<li>explain why training faces and test faces are kept apart</li>
-<li>explain what the three transforms do to each face, and why</li>
-<li>explain what a batch and an epoch are</li>
-</ul>
-<h2 id="where-the-faces-come-from-seeds">Where the Faces Come From: Seeds</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s6_1.jpg" src="videos/s6_1.mp4"></video></div>
-
-<p>The faces aren't photos. <code>emoji_faces.py</code> <strong>draws</strong> each one, making random choices as it goes: the face colour, its size, how far it tilts, whether it has rosy cheeks, the background colour.</p>
-<p>But computers can't make truly random numbers. They use a recipe that turns one starting number into a long list of numbers that look random. That starting number is called the <strong>seed</strong>.</p>
-<ul>
-<li><strong>The same seed always gives the same list</strong>, so the same choices, so the same face. <code>make_face(42)</code> is the same face on every computer in the room, today and next year.</li>
-<li><strong>A different seed gives a different list</strong>, so a different face.</li>
-</ul>
-<p>The seed also decides the mood. The mood is the seed's last digit: the remainder when you divide by 10.</p>
-<table>
-<thead>
-<tr>
-<th>Seed</th>
-<th>Seed ÷ 10 leaves</th>
-<th>Mood</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>7</td>
-<td>7</td>
-<td>Worried</td>
-</tr>
-<tr>
-<td>17</td>
-<td>7</td>
-<td>Worried</td>
-</tr>
-<tr>
-<td>1,007</td>
-<td>7</td>
-<td>Worried</td>
-</tr>
-<tr>
-<td>40</td>
-<td>0</td>
-<td>Happy</td>
-</tr>
-</tbody>
-</table>
-<p>So any 10 seeds in a row give one face of each mood.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 1</strong>. The first cell makes two lists from seed 42: they're identical. Seed 43 gives a different list. Then check that <code>make_face(42)</code> gives the same face twice. In the YOUR TURN cell, work out the mood of seed 123 before you check.</p>
-</div>
-<details>
-<summary>Reading the code: seeds</summary>
-<div>
-<ul>
-<li><code>make_face(42)</code> always draws the same face, because 42 is its <strong>seed</strong>.</li>
-<li><code>face.tobytes() == again.tobytes()</code> asks "are these two pictures identical?" and prints <code>True</code> or <code>False</code>. <code>==</code> compares; <code>=</code> stores.</li>
-<li><code>seed % 10</code> is the remainder when the seed is divided by 10. That remainder is the mood number.</li>
-</ul>
-<p>For the YOUR TURN cell: <code>print(123 % 10)</code> gives the mood number, and <code>CLASSES[...]</code> turns a number into a mood name.</p>
-</div>
-</details>
-<details>
-<summary>Check: seed 123</summary>
-<div>
-<p>123 ÷ 10 leaves remainder 3, and <code>CLASSES[3]</code> is <strong>Surprised</strong>.</p>
-</div>
-</details>
-<div class="box key">
-<p><span class="lbl">Key idea</span></p>
-<p>Seeds make the whole project <strong>repeatable</strong>. Everyone in the class trains on exactly the same faces and is tested on exactly the same faces, so results can be compared fairly.</p>
-</div>
-<h2 id="a-dataset">A Dataset</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s6_2.jpg" src="videos/s6_2.mp4"></video></div>
-
-<p>A <strong>Dataset</strong> holds the examples in a numbered list. Ask it for example number 3, and it hands you a pair: (picture, mood).</p>
-<div class="hl"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">EmojiFaces</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">how_many</span><span class="p">,</span> <span class="n">first_seed</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">first_seed</span><span class="p">,</span> <span class="n">first_seed</span> <span class="o">+</span> <span class="n">how_many</span><span class="p">):</span>
-            <span class="n">picture</span><span class="p">,</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">make_face</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">transform</span><span class="p">:</span>
-                <span class="n">picture</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">picture</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">picture</span><span class="p">,</span> <span class="n">mood</span><span class="p">))</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
-</code></pre></div>
-
-<ul>
-<li><code>__init__</code> draws all the faces once and stores them.</li>
-<li><code>__len__</code> says how many there are.</li>
-<li><code>__getitem__</code> hands over face number <code>idx</code>.</li>
-</ul>
-<p>We make two datasets that are never mixed:</p>
-<ul>
-<li><strong>Training faces</strong>: 12,000, from seeds 0 to 11,999. The Mood Machine learns from these.</li>
-<li><strong>Test faces</strong>: 3,000, from seeds 1,000,000 to 1,002,999. They're kept back and only used to mark it.</li>
-</ul>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
-<p>Why not test the Mood Machine on the faces it learned from? What would go wrong if the test faces used seeds 0 to 2,999?</p>
-</div>
-<details>
-<summary>Answer</summary>
-<div>
-<p>Seeds 0 to 2,999 are already training faces, so the test would use exact copies of faces the model learned from. It could score well just by remembering them. Think of a student who memorises last year's exam paper: full marks on that paper, but it proves nothing. A fair test uses questions they've never seen.</p>
-</div>
-</details>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 2</strong>.</p>
-</div>
-<p style="margin-bottom:6px"><strong>Read the code with me:</strong> a short video that walks through this code line by line.</p>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_6.jpg" src="videos/rc_6.mp4"></video></div>
-<details>
-<summary>Reading the code: the EmojiFaces class</summary>
-<div>
-<p>In plain English, the class is a recipe for a dataset:</p>
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
 <ol>
-<li><code>__init__</code> runs once, when you make the dataset. It draws <code>how_many</code> faces, one per seed, and keeps them in a list called <code>self.faces</code>.</li>
-<li><code>__len__</code> says how many faces there are.</li>
-<li><code>__getitem__</code> hands back face number <code>idx</code>, with its mood.</li>
+<li>Every face comes from a <strong>seed</strong>. The same seed always gives the same face, so everyone's faces match and results can be repeated.</li>
+<li><strong>Training faces</strong> and <strong>test faces</strong> are kept apart. The test checks the machine on faces it has never seen, like an exam with new questions.</li>
+<li>The machine learns from <strong>batches</strong> of 64 faces at a time. One pass through all the training faces is an <strong>epoch</strong>.</li>
 </ol>
-<p>Syntax to look out for:</p>
-<ul>
-<li><code>class EmojiFaces(Dataset):</code> builds on PyTorch's <code>Dataset</code>, which is why PyTorch knows how to use it.</li>
-<li><code>self</code> means "this dataset". <code>self.faces</code> is a list that belongs to it.</li>
-<li><code>self.faces = []</code> starts an empty list, and <code>.append(...)</code> adds to the end.</li>
-<li><code>transform=None</code> is a default: no transform unless you give one. <code>if transform:</code> only runs the next line when you did.</li>
-<li><code>EmojiFaces(10, first_seed=0)</code> makes a dataset of 10 faces; <code>sample[3]</code> gets face 3.</li>
-</ul>
 </div>
-</details>
+<div class="dl"><a href="downloads/session6.ipynb" download>session6.ipynb</a></div>
+
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_6.jpg" src="videos/t_6.mp4"></video><p class="vcap">Today's part: feeding the machine</p></div>
+
 <h2 id="getting-pictures-ready">Getting Pictures Ready</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s6_3.jpg" src="videos/s6_3.mp4"></video></div>
-
-<p><code>make_face</code> gives an ordinary picture, with each colour stored as a whole number from 0 to 255. The network needs a tensor of small decimals. Three <strong>transforms</strong> do this, one after another:</p>
-<div class="hl"><pre><span></span><code><span class="n">get_ready</span> <span class="o">=</span> <span class="n">v2</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
-    <span class="n">v2</span><span class="o">.</span><span class="n">ToImage</span><span class="p">(),</span>                                              <span class="c1"># 1</span>
-    <span class="n">v2</span><span class="o">.</span><span class="n">ToDtype</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>                     <span class="c1"># 2</span>
-    <span class="n">v2</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="n">std</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span>   <span class="c1"># 3</span>
-<span class="p">])</span>
-</code></pre></div>
-
+<p>Before a face goes into the machine, <code>get_ready</code> makes two changes to its numbers:</p>
 <ol>
-<li><strong>ToImage</strong> turns the picture into a tensor of shape <code>(3, 32, 32)</code>.</li>
-<li><strong>ToDtype</strong> turns each whole number from 0 to 255 into a decimal from 0 to 1, by dividing by 255.</li>
-<li><strong>Normalize</strong> works out (value − 0.5) ÷ 0.5 for every number. That moves the range from 0 to 1 into −1 to 1, centred on 0.</li>
+<li><strong>Scale</strong> them. A picture file stores each colour as a whole number from 0 to 255. Dividing by 255 makes every number between 0 and 1.</li>
+<li><strong>Centre</strong> them. Taking away 0.5 and dividing by 0.5 moves the numbers to between -1 and 1, centred round 0. Machines learn faster when their inputs are centred round 0.</li>
 </ol>
-<p><strong>Why?</strong> Each neuron multiplies its inputs by weights and adds them up. If the inputs were as big as 255, those totals and their gradients would be huge, and gradient descent would overshoot, just like a learning rate that's too big. Small numbers centred on 0 keep everything a sensible size.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 3</strong>. Then do the YOUR TURN cell: what do 0, 0.25 and 1 become after Normalize?</p>
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>picture, mood = make_face(42)</code></p>
+<p>Face number 42, and its mood. The same seed gives the same face every time.</p>
 </div>
-<details>
-<summary>Reading the code: get_ready</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">get_ready</span> <span class="o">=</span> <span class="n">v2</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
-    <span class="n">v2</span><span class="o">.</span><span class="n">ToImage</span><span class="p">(),</span>
-    <span class="n">v2</span><span class="o">.</span><span class="n">ToDtype</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">v2</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="n">std</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span>
-<span class="p">])</span>
-</code></pre></div>
+<div class="cc">
+<p><code>training = get_faces(12000, first_seed=0)</code></p>
+<p>A pile of 12,000 faces, made from seeds 0 to 11,999, each already through <code>get_ready</code>.</p>
+</div>
+<div class="cc">
+<p><code>len(training)</code></p>
+<p>How many faces are in the pile.</p>
+</div>
+<div class="cc">
+<p><code>DataLoader(training, batch_size=64, shuffle=True)</code></p>
+<p>Serves the faces 64 at a time, in a new random order every epoch.</p>
+</div>
+<div class="cc">
+<p><code>for batch, moods in loader:</code></p>
+<p>Each time round the loop, <code>batch</code> holds 64 faces and <code>moods</code> holds their 64 labels.</p>
+</div>
+</div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/c_6.jpg" src="videos/c_6.mp4"></video><p class="vcap">Code with me: today's code, line by line</p></div>
 
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Turns</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ToImage()</code></td>
-<td>a picture into a tensor</td>
-</tr>
-<tr>
-<td><code>ToDtype(..., scale=True)</code></td>
-<td>0 to 255 into 0 to 1</td>
-</tr>
-<tr>
-<td><code>Normalize(...)</code></td>
-<td>0 to 1 into −1 to 1, by working out (value − 0.5) / 0.5</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><code>v2.Compose([...])</code> chains the steps, so <code>get_ready(picture)</code> does all three in order.</li>
-<li>For the YOUR TURN cell, Python is a calculator: <code>print((0.25 - 0.5) / 0.5)</code>.</li>
-</ul>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>Seeds.</strong> Make face 42 twice. Will the two faces be the same?</p>
+<p class="see">two identical faces.</p>
 </div>
-</details>
-<details>
-<summary>Check: Normalize</summary>
-<div>
-<p>0 becomes <strong>−1.0</strong>, 0.25 becomes <strong>−0.5</strong>, and 1 becomes <strong>1.0</strong>.</p>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>Getting pictures ready.</strong></p>
+<p class="see">torch.Size([3, 32, 32]), smallest about -1, largest 1.</p>
 </div>
-</details>
-<h2 id="batches-and-epochs">Batches and Epochs</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s6_4.jpg" src="videos/s6_4.mp4"></video></div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>Two piles.</strong> 12,000 training faces and 3,000 test faces, made from seeds far apart.</p>
+<p class="see">12000 training faces and 3000 test faces.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>One batch.</strong></p>
+<p class="see">torch.Size([64, 3, 32, 32]): 64 faces, 3 colours, 32 rows, 32 columns. Then ten faces from the batch.</p>
+</div>
+<div class="step">
+<p><span class="tag gap">Finish the line</span> <strong>Count the batches</strong> in one epoch.</p>
+<p class="see">188 batches. 12,000 ÷ 64 = 187.5, and the last batch has the 32 faces left over.</p>
+</div>
+</div>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
+<ol>
+<li>Why does the Mood Machine use seeds to make its faces? <details><summary>Answer</summary>The same seed always gives the same face, so the faces can be made again exactly, everyone has the same data, and results can be compared.</details></li>
+<li>Why are the test faces kept apart from the training faces? <details><summary>Answer</summary>To check that the machine has learned to read moods, not just remembered the faces it trained on.</details></li>
+<li>There are 6,400 training faces and the batch size is 64. How many batches are in one epoch? <details><summary>Answer</summary>6,400 ÷ 64 = 100 batches.</details></li>
+</ol>
+</div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>Why shuffle?</summary><div markdown="1">
 
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run the first cell of <strong>section 4</strong> now. It draws all 15,000 faces (about a minute) and prints the shape of one batch: <code>(64, 3, 32, 32)</code>.</p>
-</div>
-<p>A <strong>DataLoader</strong> hands the faces to the network in <strong>batches</strong> of 64. The network looks at a whole batch, works out the average loss, and takes one step downhill. Learning from one face at a time would be slow and jumpy. Averaging over 64 gives a steadier direction.</p>
-<p>For the training faces, the DataLoader also <strong>shuffles</strong> them into a new order every time, so the network can't learn anything from the order.</p>
-<p>12,000 ÷ 64 = 187.5, so there are <strong>188 batches</strong> (the last has only 32 faces). One trip through all 188 batches is an <strong>epoch</strong>. The Mood Machine will train for several epochs, seeing every face several times.</p>
-<figure><img src="assets/img/s6_batch.png" alt="Sixteen faces from one shuffled batch with their mood labels"><figcaption>Part of one shuffled batch.</figcaption></figure>
+If the faces always came in the same order, the machine could pick up patterns in the order rather than in the faces. Shuffling gives every batch a fair mix of moods.
+</div></details>
 
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run the rest of <strong>section 4</strong>. In the CHANGE ONE THING cell, predict how many batches there will be with batches of 100, then run it and try other sizes. In the FINISH THE LINE cell, turn shuffling on. Then do the last YOUR TURN cell: count the faces of each mood.</p>
-</div>
-<details>
-<summary>Reading the code: loaders and counting</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_faces</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">faces</span><span class="p">,</span> <span class="n">moods</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">train_loader</span><span class="p">))</span>
-</code></pre></div>
+<details class="extra"><summary>Why learn in batches?</summary><div markdown="1">
 
-<ul>
-<li><code>DataLoader</code> serves the faces in batches. <code>batch_size=64</code> sets the size, and <code>shuffle=True</code> mixes the order every epoch.</li>
-<li><code>next(iter(...))</code> takes the first batch only. It gives back two things: the faces and their moods.</li>
-<li><code>len(train_loader)</code> is the number of batches.</li>
-<li><code>True</code> and <code>False</code> have capital letters and no quote marks.</li>
-</ul>
-<p><strong>Counting moods (YOUR TURN):</strong></p>
-<ul>
-<li><code>counts = [0] * 10</code> makes ten counters, all 0.</li>
-<li><code>for _, mood in train_faces:</code> visits every face. <code>_</code> stands for the picture, which you don't need.</li>
-<li><code>+= 1</code> adds one: <code>score += 1</code> makes <code>score</code> one bigger. <code>counts[3]</code> is the counter for mood 3.</li>
-</ul>
-</div>
-</details>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
-<p>Every mood has exactly 1,200 training faces. Why does that matter? What could a model get away with if 90% of the faces were Happy?</p>
-</div>
-<details>
-<summary>Answer</summary>
-<div>
-<p>If 90% were Happy, a model could score 90% just by always answering "Happy", without learning anything. Equal numbers of each mood stop any answer being a shortcut. Because the mood comes from the seed's last digit, any run of seeds gives equal numbers automatically.</p>
-</div>
-</details>
-<h2 id="check-your-understanding">Check Your Understanding</h2>
-<div class="box exam">
-<p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> A neural network is trained to recognise handwritten digits. Explain why the data is split into a training set and a test set. <span class="marks">2 marks</span></p>
-<p><strong>2.</strong> Give <strong>one</strong> reason why pixel values are scaled before training. <span class="marks">1 mark</span></p>
-<p><strong>3.</strong> Explain what is meant by an epoch. <span class="marks">1 mark</span></p>
-</div>
-<details>
-<summary>What a full answer includes</summary>
-<div>
-<p><strong>1</strong> The training set is used to adjust the weights. The test set is data the network hasn't seen, so it shows whether the network works on new data rather than just remembering the training data.</p>
-<p><strong>2</strong> One of: to keep the totals and gradients inside the network from getting too big / to help training settle on good weights / so no input counts for more just because its numbers are bigger.</p>
-<p><strong>3</strong> One complete pass through all of the training data.</p>
-</div>
-</details>
-  <div class="prevnext"><a class="pn prev" href="session5.html"><small>Back</small>Gradient Descent</a><a class="pn next" href="session7.html"><small>Next</small>Build MoodNet</a></div>
+Working out the gradients for all 12,000 faces before every step would be slow. One face at a time would be jumpy. A batch of 64 gives a good enough idea of which way is downhill, and the machine takes a step after every batch: 188 steps per epoch.
+</div></details>
+
+<details class="extra"><summary>Why does colour come first?</summary><div markdown="1">
+
+PyTorch stores pictures as (colours, rows, columns). Drawing libraries want (rows, columns, colours). That's why `show` uses `.permute(1, 2, 0)` to move colour to the end before drawing.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session5.html"><small>Back</small>Walking Downhill</a><a class="pn next" href="session7.html"><small>Next</small>Build MoodNet</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

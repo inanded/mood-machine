@@ -3,263 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside a Neuron | The Mood Machine, Year 13</title>
+<title>From Numbers to a Guess | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="session3">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" class="here" aria-current="page" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" class="here" aria-current="page" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 3</div>
-  <h1>Inside a Neuron</h1>
-  <p class="lede">The Mood Machine is built from 394 neurons, and every one does the same small job. Today you take one apart: its weights, its bias, and the ReLU switch at the end. Then you see how neurons join into layers.</p>
-  <div class="pills"><span class="pill">Syllabus: artificial neural networks</span><span class="pill">Starter notebook: session3-starter.ipynb</span></div>
+  <h1>From Numbers to a Guess</h1>
+  <p class="lede">A neuron multiplies, adds and switches off. Ten of them give ten scores, and the biggest score is the guess.</p>
 </div></div>
 <div class="page with-toc p-session3">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#the-shape-of-a-neural-network">The Shape of a Neural Network</a></li><li><a href="#what-one-neuron-does">What One Neuron Does</a></li><li><a href="#the-bias">The Bias</a></li><li><a href="#relu">ReLU</a></li><li><a href="#a-layer-of-neurons">A Layer of Neurons</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main id="main"><div class="dl"><a href="downloads/session3-starter.ipynb" download>session3-starter.ipynb</a></div>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#one-neuron">One Neuron</a></li><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: network, scores and guess" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#F8F6F1" stroke="#C9C2B3" stroke-width="1"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="white" stroke="#C9C2B3" stroke-width="1.25"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 3:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">network, scores and guess</text></svg></figure>
 
-<div class="video"><video controls preload="metadata" playsinline poster="videos/s3_0.jpg" src="videos/s3_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each main section below has its own video: the idea first, then the matching notebook steps. Captions are built in.</p></div>
-
-<p><strong>By the end of today you can:</strong></p>
-<ul>
-<li>work out a neuron's output from its inputs, weights and bias</li>
-<li>explain what the bias does</li>
-<li>explain what ReLU does, and why a network needs it</li>
-<li>describe the layers of a neural network and count its weights</li>
-</ul>
-<h2 id="the-shape-of-a-neural-network">The Shape of a Neural Network</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_1.jpg" src="videos/s3_1.mp4"></video></div>
-
-<p>A neural network is made of <strong>neurons</strong> (also called nodes) arranged in <strong>layers</strong>:</p>
-<ul>
-<li>The <strong>input layer</strong> takes in the data. Each number gets its own input. One face is 3,072 numbers, so the Mood Machine has 3,072 inputs.</li>
-<li>The <strong>hidden layers</strong> sit in the middle and do the work. The Mood Machine has two: 256 neurons, then 128.</li>
-<li>The <strong>output layer</strong> gives the answer. The Mood Machine has 10 output neurons, one score for each mood.</li>
-</ul>
-<p>Every neuron in one layer is connected to every neuron in the next. Each connection has a <strong>weight</strong>: a number that says how much that input matters to that neuron. Training means changing the weights until the answers come out right.</p>
-<h2 id="what-one-neuron-does">What One Neuron Does</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_2.jpg" src="videos/s3_2.mp4"></video></div>
-
-<p>Every neuron does three steps:</p>
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
 <ol>
-<li><strong>Multiply</strong> each input by the weight on its connection.</li>
-<li><strong>Add</strong> them all up, then add the neuron's <strong>bias</strong>.</li>
-<li>Put the total through the <strong>activation function</strong>. Ours is <strong>ReLU</strong>. (Hidden neurons use ReLU; the final 10 output neurons skip it so mood scores can be negative.)</li>
+<li>A <strong>neuron</strong> multiplies each input by a <strong>weight</strong>, adds them up, then adds a <strong>bias</strong>.</li>
+<li><strong>ReLU</strong> switches off anything negative: a negative number becomes 0, a positive number passes through.</li>
+<li>The Mood Machine ends with ten neurons, giving <strong>ten scores</strong>, one per mood. Its guess is the mood with the biggest score.</li>
 </ol>
-<p>Here's a neuron with two inputs, worked through:</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Working</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Multiply</td>
-<td>0.4 × 0.5 and −0.6 × 0.8</td>
-<td>0.20 and −0.48</td>
-</tr>
-<tr>
-<td>Add up</td>
-<td>0.20 + (−0.48)</td>
-<td>−0.28</td>
-</tr>
-<tr>
-<td>Add the bias</td>
-<td>−0.28 + 0.1</td>
-<td>−0.18</td>
-</tr>
-<tr>
-<td>ReLU</td>
-<td>−0.18 is negative, so it becomes 0</td>
-<td><strong>0</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Move the sliders in the calculator and watch each step change.</p>
+</div>
+<div class="dl"><a href="downloads/session3.ipynb" download>session3.ipynb</a></div>
+
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_3.jpg" src="videos/t_3.mp4"></video><p class="vcap">Today's part: from numbers to a guess</p></div>
+
+<h2 id="one-neuron">One Neuron</h2>
+<p>A neuron takes some numbers in and gives one number out. Each input has a weight that says how much it matters, and the bias shifts the total up or down.</p>
+<div class="box key">
+<p><span class="lbl">Worked example</span></p>
+<p>Inputs 0.5 and 0.8, weights 2 and -1, bias 0.1:</p>
+<p>0.5 × 2 + 0.8 × -1 + 0.1 = 1.0 - 0.8 + 0.1 = <strong>0.3</strong></p>
+</div>
+<p>Move the sliders to see how each weight and the bias change the output.</p>
 <div data-widget="neuron"></div>
 
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run the top imports cell, then go to <strong>section 1</strong>. Before you run the neuron cell, type your PREDICT guess: will it switch on? Run it and check the notebook gives the same answer as the calculator. Then, in the CHANGE ONE THING cell, change one weight. Predict whether the output goes up or down before you run it.</p>
+<p>The Mood Machine's first layer has 256 neurons, and every one of them gets all 3,072 numbers of the face.</p>
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>inputs * weights</code></p>
+<p>Multiplies matching numbers: first by first, second by second. Every pair at once.</p>
 </div>
-<p style="margin-bottom:6px"><strong>Read the code with me:</strong> a short video that walks through this code line by line.</p>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/rc_3.jpg" src="videos/rc_3.mp4"></video></div>
-<details>
-<summary>Reading the code: one neuron</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">weighted</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">x</span>
-<span class="n">total</span> <span class="o">=</span> <span class="n">weighted</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">b</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"after ReLU:"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
-</code></pre></div>
-
-<table>
-<thead>
-<tr>
-<th>Line</th>
-<th>In plain English</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>w * x</code></td>
-<td>multiply each input by its weight, position by position</td>
-</tr>
-<tr>
-<td><code>.sum() + b</code></td>
-<td>add those up, then add the bias</td>
-</tr>
-<tr>
-<td><code>torch.relu(total)</code></td>
-<td>keep the total if it's positive, otherwise give 0</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><code>x</code>, <code>w</code> and <code>b</code> are stored at the top of the cell. Change a number there and run the cell again to see the effect.</li>
-<li><code>[round(v, 2) for v in weighted.tolist()]</code> only tidies the printout: it rounds each value to 2 decimal places.</li>
-</ul>
+<div class="cc">
+<p><code>.sum()</code></p>
+<p>Adds up every number in a tensor. <code>(inputs * weights).sum() + bias</code> is one neuron.</p>
 </div>
-</details>
-<h2 id="the-bias">The Bias</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_3.jpg" src="videos/s3_3.mp4"></video></div>
-
-<p>The weights decide how much each input matters. The <strong>bias</strong> is one extra number that belongs to the neuron itself, added after the inputs. It sets how easily the neuron switches on.</p>
-<ul>
-<li>A <strong>positive</strong> bias gives the neuron a head start. It can switch on even when its inputs are weak.</li>
-<li>A <strong>negative</strong> bias holds it back. The inputs have to add up to more before it switches on.</li>
-</ul>
-<p>Think of a smoke alarm. The inputs are the amount of smoke. The bias is how sensitive the alarm is set to be. Turn the sensitivity up and a little smoke sets it off. Turn it down and it needs a lot.</p>
-<p>Without a bias, a neuron whose inputs are all 0 would always output 0, whatever its weights. The bias lets it respond even then. Like the weights, every bias is learned during training.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run <strong>section 2</strong> to see the same inputs with three different biases. Then do the YOUR TURN cell: find the smallest bias (to 2 decimal places) that switches this neuron on.</p>
+<div class="cc">
+<p><code>torch.relu(x)</code></p>
+<p>ReLU: negative numbers become 0, everything else stays the same.</p>
 </div>
-<details>
-<summary>Reading the code: trying biases</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="k">for</span> <span class="n">bias</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]:</span>
-    <span class="n">total</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">bias</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"bias"</span><span class="p">,</span> <span class="n">bias</span><span class="p">,</span> <span class="s2">" total"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">" output"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
-</code></pre></div>
-
-<ul>
-<li>The loop runs the two indented lines once for each bias in the list.</li>
-<li><code>(w * x).sum() + bias</code> is the whole neuron total in one line. The brackets make Python multiply and add up first, then add the bias.</li>
-</ul>
-<p>For the YOUR TURN cell, change the number in <code>bias = ...</code>, run, and repeat until the output is just above 0.</p>
+<div class="cc">
+<p><code>scores.argmax()</code></p>
+<p>The <strong>position</strong> of the biggest number, not the number itself. Add <code>.item()</code> to get an ordinary number.</p>
 </div>
-</details>
-<h2 id="relu">ReLU</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_4.jpg" src="videos/s3_4.mp4"></video></div>
-
-<p><strong>ReLU</strong> stands for <strong>rectified linear unit</strong>. Its rule is simple:</p>
-<ul>
-<li>If the total is <strong>0 or negative</strong>, the output is <strong>0</strong>. The neuron stays switched off.</li>
-<li>If the total is <strong>positive</strong>, it passes <strong>straight through</strong> unchanged.</li>
-</ul>
-<figure style="max-width:480px"><img src="assets/img/s3_relu.png" alt="Graph of ReLU: flat at zero for negative totals, then a straight diagonal line for positive totals"><figcaption>ReLU: flat at 0 for negative totals, a straight diagonal for positive ones.</figcaption></figure>
-
-<p><strong>Why does a network need it?</strong> Without an activation function, every neuron just multiplies and adds. Put one multiply-and-add layer after another and you still only get a multiply-and-add: one straight-line relationship, however many layers you stack. The notebook proves it: two layers with nothing between them give exactly the same answer as one combined layer.</p>
-<p>ReLU puts a bend in the line. With thousands of neurons each bending at a different point, the network can build up complicated shapes, like the difference between a smile and a frown. This is what lets a deep network learn things a straight line never could.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run the first cell of <strong>section 3</strong>, then do the FINISH THE LINE cell: replace <code>______</code> so the total goes through ReLU. Then run <strong>section 4</strong>. In section 4, compare "two layers, no ReLU" with "one combined layer". They give the same answer. Then look at the answer with ReLU in between.</p>
+<div class="cc">
+<p><code>CLASSES[3]</code></p>
+<p>The mood name at position 3: <code>'Surprised'</code>. Positions start at 0, with Happy.</p>
 </div>
-<details>
-<summary>Reading the code: layers</summary>
-<div>
-<p><strong>The FINISH THE LINE cell.</strong> <code>torch.something(total)</code> uses a function that lives in <code>torch</code>. The gap is the name of the function that applies ReLU: you used it in section 1.</p>
-<p><strong>Section 4:</strong></p>
-<div class="hl"><pre><span></span><code><span class="n">layer1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-<span class="n">layer2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"two layers, no ReLU:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">layer2</span><span class="p">(</span><span class="n">layer1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
-</code></pre></div>
-
-<ul>
-<li><code>nn.Linear(2, 3)</code> is a layer of 3 neurons, each with 2 inputs. It makes its own weights and biases.</li>
-<li><code>layer2(layer1(x))</code> reads from the <strong>inside out</strong>: through layer 1 first, then layer 2.</li>
-<li><code>@</code> multiplies a table of weights by the inputs: each row times the inputs, added up. It does a whole layer at once.</li>
-</ul>
 </div>
-</details>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/c_3.jpg" src="videos/c_3.mp4"></video><p class="vcap">Code with me: today's code, line by line</p></div>
+
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>One neuron, by hand.</strong> Work out the answer before you run the cell.</p>
+<p class="see">0.3, the same as the worked example.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>The same neuron with tensors.</strong></p>
+<p class="see">tensor(0.3000)</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> Change the weights so the neuron gives a negative answer.</p>
+</div>
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>ReLU.</strong> What will <code>torch.relu</code> do to -2, 0 and 3?</p>
+<p class="see">tensor([0., 0., 3.]), then a graph that's flat at 0 on the left and rises on the right.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>Ten scores, one guess.</strong> Change one score so the guess becomes Laughing.</p>
+<p class="see">Laughing printed as the guess.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>The real machine.</strong> Load the machine you saved in Session 1 and look at its ten scores for one face.</p>
+<p class="see">ten numbers, then the mood with the biggest one, which should match the face.</p>
+</div>
+</div>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
 <ol>
-<li>Use the calculator to find settings that output exactly 0. Why do so many different settings give 0?</li>
-<li>A neuron's total is negative for every face it sees. What does it output, and does it help the network at all?</li>
+<li>Inputs 2 and 3, weights 0.5 and -1, bias 1. What does the neuron give, and what is it after ReLU? <details><summary>Answer</summary>2 × 0.5 + 3 × -1 + 1 = 1 - 3 + 1 = -1. After ReLU it's 0.</details></li>
+<li>What does ReLU do to -4 and to 2.5? <details><summary>Answer</summary>-4 becomes 0. 2.5 stays 2.5.</details></li>
+<li>The scores are [0.2, 1.5, -0.3, 4.1, 0.0, 0.7, 1.1, -0.2, 0.5, 0.9]. What does <code>argmax</code> give, and which mood is that? <details><summary>Answer</summary>3, because 4.1 is biggest and it's in position 3. <code>CLASSES[3]</code> is Surprised.</details></li>
 </ol>
 </div>
-<details>
-<summary>Answers</summary>
-<div>
-<ol>
-<li>ReLU turns every negative total into 0, so any settings that make the total negative give 0.</li>
-<li>It always outputs 0, so it adds nothing. You'll meet this "dead neuron" again in Session 9.</li>
-</ol>
-</div>
-</details>
-<h2 id="a-layer-of-neurons">A Layer of Neurons</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s3_5.jpg" src="videos/s3_5.mp4"></video></div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>Why does a network need ReLU?</summary><div markdown="1">
 
-<p>A <strong>layer</strong> is a group of neurons that all read the same inputs. Put each neuron's weights in one row of a table <code>W</code>, and one line works out the whole layer:</p>
-<div class="hl"><pre><span></span><code><span class="n">layer_out</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">W</span> <span class="o">@</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
-</code></pre></div>
+Without ReLU, every layer only multiplies and adds. Stacking layers that multiply and add gives you... another multiply and add, so many layers would be no better than one. ReLU bends the line, which lets the layers build up curved, complicated patterns.
+</div></details>
 
-<p><code>@</code> is <strong>matrix multiplication</strong>. For each row of <code>W</code>, it multiplies by the inputs and adds up: steps 1 and 2 for every neuron at once. <code>b</code> holds one bias per neuron.</p>
-<p>In practice, <code>nn.Linear(inputs, neurons)</code> makes the weights and biases for you, starting them at small random numbers. Each layer has <strong>one weight for every connection</strong> and <strong>one bias for every neuron</strong>. <code>nn.Linear(2, 3)</code> has 2 × 3 = 6 weights and 3 biases.</p>
-<div class="box do">
-<p><span class="lbl">In your notebook</span></p>
-<p>Run the first cell of <strong>section 5</strong>. In the last YOUR TURN cell, work out how many numbers <code>nn.Linear(3072, 256)</code> has, then replace <code>...</code> to check.</p>
-</div>
-<details>
-<summary>Reading the code: counting numbers</summary>
-<div>
-<div class="hl"><pre><span></span><code><span class="n">big</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3072</span><span class="p">,</span> <span class="mi">256</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">big</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">+</span> <span class="o">...</span><span class="p">)</span>
-</code></pre></div>
+<details class="extra"><summary>What does the bias do?</summary><div markdown="1">
 
-<ul>
-<li><code>big.weight</code> is the table of weights, and <code>big.bias</code> the biases.</li>
-<li><code>.numel()</code> counts how many numbers are in a tensor.</li>
-<li>Replace the <code>...</code> with the bias count, written the same way as the weight count.</li>
-</ul>
-</div>
-</details>
-<h2 id="check-your-understanding">Check Your Understanding</h2>
-<div class="box exam">
-<p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> Describe the structure of an artificial neural network. <span class="marks">3 marks</span></p>
-<p><strong>2.</strong> A neuron has inputs 1 and 2, weights 0.5 and −0.5, and a bias of 0.2. Work out its output after ReLU. <span class="marks">2 marks</span></p>
-<p><strong>3.</strong> Explain why a neural network uses an activation function such as ReLU. <span class="marks">2 marks</span></p>
-</div>
-<details>
-<summary>What a full answer includes</summary>
-<div>
-<p><strong>1</strong> Any 3 of:</p>
-<ul>
-<li>an input layer, one or more hidden layers and an output layer</li>
-<li>the layers are made of neurons (nodes)</li>
-<li>neurons in neighbouring layers are connected, and each connection has a weight</li>
-<li>each neuron adds up its weighted inputs and a bias, then applies an activation function</li>
-<li>the output layer gives the answer, for example one score per category</li>
-</ul>
-<p><strong>2</strong> 1 × 0.5 + 2 × (−0.5) + 0.2 = −0.3. ReLU turns a negative total into 0, so the output is <strong>0</strong>.</p>
-<p><strong>3</strong> Without it, every layer only multiplies and adds, so any number of layers behaves like one straight-line calculation. The activation function adds a bend, so the network can learn complicated, non-linear patterns.</p>
-</div>
-</details>
-  <div class="prevnext"><a class="pn prev" href="session2.html"><small>Back</small>Set Up and Tensors</a><a class="pn next" href="session4.html"><small>Next</small>The Ball Drop</a></div>
+The bias moves the total up or down before ReLU. A big negative bias makes a neuron hard to switch on: it only fires when its inputs are strong. A positive bias makes it switch on easily.
+</div></details>
+
+<details class="extra"><summary>The shape of the whole network</summary><div markdown="1">
+
+The Mood Machine has an **input layer** (the 3,072 numbers), two **hidden layers** (256 neurons, then 128), and an **output layer** of 10 neurons. Every neuron in one layer is connected to every neuron in the next. You'll build it in Session 7.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="session2.html"><small>Back</small>A Face Is Numbers</a><a class="pn next" href="session4.html"><small>Next</small>How Wrong Was It?</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

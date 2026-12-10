@@ -3,190 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can a Computer Read a Face? | The Mood Machine, Year 13</title>
+<title>Meet the Mood Machine | The Mood Machine</title>
 <link rel="icon" href="assets/img/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 </head>
 <body data-page="session1">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Year 13 · AILitKit</small></span></a>
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
   <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" class="here" aria-current="page" aria-label="Session 1" title="Session 1">1</a><a href="session2.html" aria-label="Session 2" title="Session 2">2</a><a href="session3.html" aria-label="Session 3" title="Session 3">3</a><a href="session4.html" aria-label="Session 4" title="Session 4">4</a><a href="session5.html" aria-label="Session 5" title="Session 5">5</a><a href="session6.html" aria-label="Session 6" title="Session 6">6</a><a href="session7.html" aria-label="Session 7" title="Session 7">7</a><a href="session8.html" aria-label="Session 8" title="Session 8">8</a><a href="session9.html" aria-label="Session 9" title="Session 9">9</a><a href="session10.html" aria-label="Session 10" title="Session 10">10</a><a href="session11.html" aria-label="Session 11" title="Session 11">11</a><a href="glossary.html">Glossary</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" class="here" aria-current="page" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
 </header>
 <div class="hero"><div class="hero-in">
   <div class="kicker">Session 1</div>
-  <h1>Can a Computer Read a Face?</h1>
-  <p class="lede">Over this unit you will build the Mood Machine: an AI that looks at a cartoon face and says what mood it shows. Today there's no code. You'll find out why a computer has to learn this instead of following rules, how it sees a picture, and the three ways a machine can learn.</p>
-  <div class="pills"><span class="pill">Syllabus: machine learning, deep learning, reinforcement learning</span><span class="pill">No notebook today</span></div>
+  <h1>Meet the Mood Machine</h1>
+  <p class="lede">Today you train a machine to read moods from faces in a couple of minutes, then try to catch it out.</p>
 </div></div>
 <div class="page with-toc p-session1">
-  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#rules-or-examples">Rules or Examples?</a></li><li><a href="#a-picture-is-just-numbers">A Picture Is Just Numbers</a></li><li><a href="#three-ways-a-machine-can-learn">Three Ways a Machine Can Learn</a></li><li><a href="#check-your-understanding">Check Your Understanding</a></li></ol></div></aside>
-  <main id="main"><div class="video"><video controls preload="metadata" playsinline poster="videos/s1_0.jpg" src="videos/s1_0.mp4"></video><p style="margin:8px 0 0">A short introduction. Each section below has its own video with built-in captions.</p></div>
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#before-you-start">Before You Start</a></li><li><a href="#rules-or-examples">Rules or Examples?</a></li><li><a href="#code-you-need-today">Code You Need Today</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#what-just-happened">What Just Happened?</a></li><li><a href="#exit-check">Exit Check</a></li><li><a href="#extra">Extra</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: the whole machine" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#E6F5F3" stroke="#079D8F" stroke-width="2"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 1:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">the whole machine</text></svg></figure>
 
-<p><strong>By the end of today you can:</strong></p>
-<ul>
-<li>explain why the Mood Machine learns from examples instead of following rules</li>
-<li>explain how a computer sees a colour picture as numbers</li>
-<li>say whether a task uses supervised, unsupervised or reinforcement learning, and why each is used</li>
-<li>explain what deep learning is and why it suits tasks like reading images</li>
-</ul>
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
+<ol>
+<li>In normal programming, a person writes the rules. In <strong>machine learning</strong>, the computer finds its own rules from examples.</li>
+<li>The Mood Machine learns from faces that come with the right answer, called a <strong>label</strong>. Learning from labelled examples is <strong>supervised learning</strong>.</li>
+<li>To a computer, a face is <strong>3,072 numbers</strong>. The machine never sees eyes or a mouth.</li>
+</ol>
+</div>
+<h2 id="before-you-start">Before You Start</h2>
+<p>Follow the <a href="setup.html">Setup page</a> to make your <code>mood-machine</code> folder and start Jupyter. Then download today's notebook into that folder and open it.</p>
+<div class="dl"><a href="downloads/session1.ipynb" download>session1.ipynb</a></div>
+
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_1.jpg" src="videos/t_1.mp4"></video><p class="vcap">Today's part: meet the Mood Machine</p></div>
+
 <h2 id="rules-or-examples">Rules or Examples?</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s1_1.jpg" src="videos/s1_1.mp4"></video></div>
-
-<p>These are the faces the Mood Machine will learn to read. There are ten moods.</p>
-<figure><img src="assets/img/s2_faces.png" alt="Ten cartoon faces labelled Happy, Sad, Angry, Surprised, Sleepy, Winking, Laughing, Worried, Cool and Neutral"></figure>
-
 <div class="box think">
-<p><span class="lbl">Try this</span></p>
-<p>Write a rule that a computer could follow to decide if a face is <strong>Happy</strong>. Plain English is fine.</p>
-<p>Then test it against the other faces:</p>
+<p><span class="lbl">Try this first</span></p>
+<p>Write a rule a computer could follow to decide if a face is <strong>Happy</strong>. Plain English is fine. Then think: does your rule also say "Happy" for a Laughing face? What if the face is tilted?</p>
+</div>
+<p>It's harder than it looks. A computer doesn't know which dots are the mouth. So instead of writing rules, we give the computer thousands of faces with the right mood attached and let it find its own rules. That's what you'll watch happen today.</p>
+<h2 id="code-you-need-today">Code You Need Today</h2>
+<div class="codecards">
+<div class="cc">
+<p><code>Shift + Enter</code></p>
+<p>Runs the cell you've clicked on, then moves to the next one. Work from the top down.</p>
+</div>
+<div class="cc">
+<p><code>machine = quick_machine()</code></p>
+<p>Makes 8,000 faces, builds a Mood Machine and trains it. <code>machine =</code> keeps the trained machine under that name.</p>
+</div>
+<div class="cc">
+<p><code>show_guesses(machine)</code></p>
+<p>Shows ten faces the machine has never seen, with its guesses. Green is right, red is wrong.</p>
+</div>
+<div class="cc">
+<p><code>picture, mood = make_face(42)</code></p>
+<p>Makes face number 42. You get two things back: the picture and its mood number.</p>
+</div>
+<div class="cc">
+<p><code>read_mood(machine, picture)</code></p>
+<p>The machine's guess for one picture, and how sure it is, such as <code>('Happy', 0.93)</code>.</p>
+</div>
+</div>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/c_1.jpg" src="videos/c_1.mp4"></video><p class="vcap">Code with me: today's code, line by line</p></div>
+
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag run">Run</span> the first cell. It turns on friendly feedback.</p>
+<p class="see">a green tick under the cell.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>Meet the faces.</strong> There are ten moods.</p>
+<p class="see">ten faces, each with its mood above it.</p>
+</div>
+<div class="step">
+<p><span class="tag predict">Predict</span> <strong>Train a Mood Machine.</strong> Before you run it, guess: how many faces out of 100 will it get right after training? Then run it and watch. It takes a minute or two.</p>
+<p class="see">about 10% right before training (just guessing), climbing to about 85% after 10 rounds.</p>
+</div>
+<div class="step">
+<p><span class="tag read">Read</span> <strong>Test it on new faces.</strong> These faces weren't used in training.</p>
+<p class="see">ten faces with guesses: mostly green, one or two red.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>Catch it out.</strong> Change the face number to find faces it gets wrong. Then make a face with the mood you choose: <code>make_face(77, label=7)</code> makes a Worried face. Which moods fool it most?</p>
+</div>
+<div class="step">
+<p><span class="tag run">Run</span> <strong>Save your machine.</strong> You'll use it again in Session 3.</p>
+<p class="see">Saved as first_machine.pth</p>
+</div>
+</div>
+<h2 id="what-just-happened">What Just Happened?</h2>
+<p>The machine turned each face into numbers, pushed the numbers through a <strong>network</strong>, and got <strong>ten scores</strong>, one per mood. Its guess was the biggest score. Then it checked how wrong it was and nudged its numbers to do better. It did that thousands of times. The map at the top shows those parts. Over the next 11 sessions you'll build every one of them yourself.</p>
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
 <ol>
-<li>Does your rule also say "Happy" for the Winking and Laughing faces? They smile too.</li>
-<li>Would it still work if the face were tilted, or on a different coloured background?</li>
-<li>Now write a rule for <strong>Worried</strong>. Is it easier or harder?</li>
+<li>What is the difference between normal programming and machine learning? <details><summary>Answer</summary>In normal programming a person writes the rules. In machine learning the computer finds its own rules from lots of examples.</details></li>
+<li>What is a label, and why does the Mood Machine need them? <details><summary>Answer</summary>A label is the right answer attached to an example, such as "Sad" on a sad face. The machine learns by comparing its guesses with the labels. This is supervised learning.</details></li>
+<li>Where does the number 3,072 come from? <details><summary>Answer</summary>Each face is 32 × 32 = 1,024 tiny squares (pixels), and each pixel has 3 numbers: red, green and blue. 1,024 × 3 = 3,072.</details></li>
 </ol>
 </div>
-<details>
-<summary>What usually happens</summary>
-<div>
-<p>"If the mouth curves up, it's happy" sounds easy. But a computer only sees dots of colour. It doesn't know which dots are the mouth. Winking and Laughing faces smile too, and tilting a face moves every dot. Nobody could write a rule for every possible face.</p>
-<p><strong>Machine learning</strong> turns this round. You don't write the rules. You give the computer thousands of example faces, each with the right answer attached, and it works out its own rules by spotting patterns. The right answer attached to each example is called a <strong>label</strong>.</p>
-</div>
-</details>
-<p>You have probably used machine learning today without noticing: a phone unlocking when it sees your face, an email service catching junk mail, a video app choosing what to show you next.</p>
-<h2 id="a-picture-is-just-numbers">A Picture Is Just Numbers</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s1_2.jpg" src="videos/s1_2.mp4"></video></div>
+<h2 id="extra">Extra</h2>
+<details class="extra"><summary>How a computer stores colour</summary><div markdown="1">
 
-<p>To you, a picture is a face. To a computer, it's a grid of tiny squares called <strong>pixels</strong>. Every face in this project is 32 pixels wide and 32 pixels tall: 1,024 pixels.</p>
-<p>Each pixel's colour is a mix of three amounts of light: <strong>red</strong>, <strong>green</strong> and <strong>blue</strong>. Each amount is a number from 0 (none) to 1 (full). (Image files store whole numbers from 0 to 255; we scale them to 0 to 1 for the maths, as you'll see in Session 6.)</p>
-<table>
-<thead>
-<tr>
-<th>Colour</th>
-<th>Red</th>
-<th>Green</th>
-<th>Blue</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Black</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>White</td>
-<td>1</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Pure red</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>Yellow (red + green)</td>
-<td>1</td>
-<td>1</td>
-<td>0</td>
-</tr>
-<tr>
-<td>Pink, like the Happy face above</td>
-<td>0.93</td>
-<td>0.58</td>
-<td>0.77</td>
-</tr>
-</tbody>
-</table>
-<p>So a colour picture is <strong>three grids</strong> of numbers, one for each colour. These are called <strong>colour channels</strong>.</p>
-<div class="box key">
-<p><span class="lbl">Key idea</span></p>
-<p>One face = 32 × 32 pixels × 3 colours = <strong>3,072 numbers</strong>. When the Mood Machine "looks at" a face, it does maths on 3,072 numbers. It never sees eyes or a mouth: only numbers in positions.</p>
-</div>
-<div class="box think">
-<p><span class="lbl">Think</span></p>
-<ol>
-<li>What are the red, green and blue numbers for a grey pixel halfway between black and white?</li>
-<li>A colour photo is 100 pixels wide and 50 pixels tall. How many numbers describe it?</li>
-<li>Two faces are identical except that one is shifted one pixel to the right. To you they look the same. To the computer, how many of the 3,072 numbers might have changed?</li>
-</ol>
-</div>
-<details>
-<summary>Answers</summary>
-<div>
-<ol>
-<li>0.5, 0.5, 0.5.</li>
-<li>100 × 50 × 3 = 15,000.</li>
-<li>Potentially almost all of them, because every number now describes a different spot on the face. This is one reason the Mood Machine finds some faces hard, as you'll see in Session 10.</li>
-</ol>
-</div>
-</details>
-<h2 id="three-ways-a-machine-can-learn">Three Ways a Machine Can Learn</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s1_3.jpg" src="videos/s1_3.mp4"></video></div>
+Each pixel's colour is a mix of red, green and blue light. Each amount is a number from 0 (none) to 1 (full).
 
-<p>The Mood Machine learns from faces that come with the right answer. That's one of three ways a machine can learn.</p>
-<table>
-<thead>
-<tr>
-<th>Kind of learning</th>
-<th>What the data looks like</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Supervised</strong></td>
-<td>Every example has the right answer (a label)</td>
-<td>The Mood Machine: faces labelled with their mood</td>
-</tr>
-<tr>
-<td><strong>Unsupervised</strong></td>
-<td>No answers at all. The system finds patterns or groups (clustering) by itself — useful when labels do not exist</td>
-<td>Sorting shoppers into groups that buy similar things</td>
-</tr>
-<tr>
-<td><strong>Reinforcement</strong></td>
-<td>No step-by-step answers, only a score after actions — useful for sequential decisions where rewards arrive later</td>
-<td>A program learning a game by playing it over and over</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Supervised learning</strong> comes in two types. If the answer is a category, like a mood, it's <strong>classification</strong>. If the answer is a number, like a height, it's <strong>regression</strong>. You'll do regression in Sessions 4 and 5.</p>
-<p><strong>Reinforcement learning</strong> has its own words. The learner is the <strong>agent</strong>. The world it acts in is the <strong>environment</strong>. After each <strong>action</strong> it gets a <strong>reward</strong> (or a penalty), and over time it learns a <strong>policy</strong>: a way of choosing actions that earns the most reward.</p>
-<p>There's one more term you need. A <strong>neural network</strong> is a large calculation made of many simple parts called neurons, and it is what the Mood Machine is. Machine learning that uses neural networks with many layers is called <strong>deep learning</strong>. It works especially well on pictures, sound and text, where the patterns are hard to describe in rules. You'll look inside a neuron in Session 3.</p>
-<div data-widget="sort"></div>
+| Colour | Red | Green | Blue |
+| --- | --- | --- | --- |
+| Black | 0 | 0 | 0 |
+| White | 1 | 1 | 1 |
+| Yellow (red + green) | 1 | 1 | 0 |
 
-<div class="box think">
-<p><span class="lbl">Think</span></p>
-<p>Make up your own example of each kind of learning. For your reinforcement learning example, name the agent, its actions, and what it gets rewarded for.</p>
-</div>
-<h2 id="check-your-understanding">Check Your Understanding</h2>
-<div class="video sm"><video controls preload="metadata" playsinline poster="videos/s1_4.jpg" src="videos/s1_4.mp4"></video></div>
+A grey pixel halfway between black and white is 0.5, 0.5, 0.5. You'll paint pixels yourself in Session 2.
+</div></details>
 
-<div class="box exam">
-<p><span class="lbl">Check your understanding</span></p>
-<p><strong>1.</strong> Explain the difference between normal programming and machine learning. Use the Mood Machine as your example. <span class="marks">2 marks</span></p>
-<p><strong>2.</strong> A robot learns to walk by trying movements. It gets a point each time it moves forward without falling. Which kind of learning is this? Explain how you know. <span class="marks">2 marks</span></p>
-<p><strong>3.</strong> A shop wants to sort its customers into groups with similar buying habits, without deciding the groups in advance. Which kind of learning should it use? Explain why. <span class="marks">2 marks</span></p>
-<p><strong>4.</strong> What is deep learning, and give one reason for using it on tasks such as reading images? <span class="marks">2 marks</span></p>
-</div>
-<details>
-<summary>What a full answer includes</summary>
-<div>
-<p><strong>1</strong> In normal programming a person writes the rules, such as "if the mouth curves up, say Happy". In machine learning the computer works out its own rules from lots of labelled examples, such as thousands of faces with their moods.</p>
-<p><strong>2</strong> Reinforcement learning. The robot (agent) isn't given right answers; it takes actions in its environment and gets a reward (a point) for good ones.</p>
-<p><strong>3</strong> Unsupervised learning (clustering). There are no labels and the groups aren't known in advance, so the system has to find the groups itself.</p>
-<p><strong>4</strong> Deep learning is machine learning using neural networks with many hidden layers. It is used for unstructured, complex data like images, sound or text because it learns its own features automatically instead of needing hand-written rules.</p>
-</div>
-</details>
-  <div class="prevnext"><a class="pn prev" href="setup.html"><small>Back</small>Getting Started with Jupyter</a><a class="pn next" href="session2.html"><small>Next</small>Set Up and Tensors</a></div>
+<details class="extra"><summary>What is deep learning?</summary><div markdown="1">
+
+The Mood Machine is a **neural network**: a big calculation made of many simple parts called neurons, arranged in layers. Machine learning with many layers is called **deep learning**. It works well on pictures, sound and text, where the patterns are too hard to write as rules. The machine you trained today has 820,874 numbers it can adjust.
+</div></details>
+
+<details class="extra"><summary>Where you've met machine learning already</summary><div markdown="1">
+
+A phone unlocking when it sees your face, an email service catching junk mail, and a video app choosing what to show you next all learn from examples rather than hand-written rules.
+</div></details>
+  <div class="prevnext"><a class="pn prev" href="setup.html"><small>Back</small>Getting Started With Jupyter</a><a class="pn next" href="session2.html"><small>Next</small>A Face Is Numbers</a></div>
   </main>
 </div>
-<footer>Cambridge International AS &amp; A Level Computer Science 9618 · Topic 18.1 · Year 13</footer>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Challenge | The Mood Machine</title>
+<link rel="icon" href="assets/img/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
+</head>
+<body data-page="session12">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/img/mark.svg" alt=""><span><b>The Mood Machine</b><small>Build a machine that reads faces</small></span></a>
+  <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" onclick="document.body.classList.toggle('nav-open')">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation"><a href="setup.html">Setup</a><a href="session1.html" aria-label="Session 1" title="Session 1: Meet the Mood Machine">1</a><a href="session2.html" aria-label="Session 2" title="Session 2: A Face Is Numbers">2</a><a href="session3.html" aria-label="Session 3" title="Session 3: From Numbers to a Guess">3</a><a href="session4.html" aria-label="Session 4" title="Session 4: How Wrong Was It?">4</a><a href="session5.html" aria-label="Session 5" title="Session 5: Walking Downhill">5</a><a href="session6.html" aria-label="Session 6" title="Session 6: Feeding the Machine">6</a><a href="session7.html" aria-label="Session 7" title="Session 7: Build MoodNet">7</a><a href="session8.html" aria-label="Session 8" title="Session 8: Train It">8</a><a href="session9.html" aria-label="Session 9" title="Session 9: How the Blame Flows">9</a><a href="session10.html" aria-label="Session 10" title="Session 10: Catch It Out">10</a><a href="session11.html" aria-label="Session 11" title="Session 11: Three Piles of Faces">11</a><a href="session12.html" class="here" aria-current="page" aria-label="Session 12" title="Session 12: The Challenge">12</a><a href="exam.html">Exam Terms</a><a href="syntax.html">Python</a><a href="cheatsheet.html">Cheat Sheet</a><a href="glossary.html">Glossary</a><a href="olympiad.html">Olympiad</a><a href="ioai-task.html">IOAI Task</a></nav>
+</header>
+<div class="hero"><div class="hero-in">
+  <div class="kicker">Session 12</div>
+  <h1>The Challenge</h1>
+  <p class="lede">Make the best Mood Machine you can, with a fair test and one honest final score.</p>
+</div></div>
+<div class="page with-toc p-session12">
+  <aside class="toc"><div class="toc-in"><div class="toc-h">On this page</div><ol><li><a href="#the-rules">The Rules</a></li><li><a href="#in-your-notebook">In Your Notebook</a></li><li><a href="#route-b-early-stopping">Route B: Early Stopping</a></li><li><a href="#exit-check">Exit Check</a></li></ol></div></aside>
+  <main id="main"><figure class="mm-fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Map of the Mood Machine, today: the whole machine" font-family="Lexend, system-ui, sans-serif" class="mm-map"><defs><marker id="mmA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5B6E"/></marker></defs><rect x="0" y="0" width="760" height="320" rx="14" fill="white"/><rect id="mm-loop" x="306" y="184" width="430" height="118" rx="10" fill="#E6F5F3" stroke="#079D8F" stroke-width="2"/><text x="318" y="294" font-size="12" fill="#4A5B6E">Learning loop: repeat for every batch of faces</text><text x="36" y="34" font-size="15" font-weight="600" fill="#0B2A4A">The Mood Machine</text><text x="200" y="34" font-size="12" fill="#4A5B6E">top row: a face becomes a guess · loop: the error tunes the knobs</text><path d="M160 100H177" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M301 100H318" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M442 100H459" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M583 100H600" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M662 136V200" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M600 236H583" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M459 236H442" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><path d="M380 200V136" fill="none" stroke="#4A5B6E" stroke-width="1.5" marker-end="url(#mmA)"/><rect id="mm-faces" x="36" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="98" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Faces in</text><text x="98" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">labelled faces</text><rect id="mm-numbers" x="177" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="239" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Numbers</text><text x="239" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">3,072 per face</text><rect id="mm-network" x="318" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="380" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Network</text><text x="380" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">neurons, layers</text><rect id="mm-scores" x="459" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Ten scores</text><text x="521" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">one per mood</text><rect id="mm-guess" x="600" y="64" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="662" y="95" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">The guess</text><text x="662" y="115" text-anchor="middle" font-size="12" fill="#4A5B6E">biggest score</text><rect id="mm-loss" x="600" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="662" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">How wrong?</text><text x="662" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">the loss</text><rect id="mm-blame" x="459" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="521" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Find blame</text><text x="521" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">gradients</text><rect id="mm-nudge" x="318" y="200" width="124" height="72" rx="10" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="380" y="231" text-anchor="middle" font-size="14" font-weight="600" fill="#0B2A4A">Nudge knobs</text><text x="380" y="251" text-anchor="middle" font-size="12" fill="#4A5B6E">learning rate</text><rect x="36" y="206" width="16" height="16" rx="4" fill="#D7F0EC" stroke="#079D8F" stroke-width="3"/><text x="60" y="219" font-size="13" font-weight="600" fill="#0B2A4A">You are here</text><text x="36" y="244" font-size="12" fill="#4A5B6E">Session 12:</text><text x="36" y="262" font-size="12" fill="#4A5B6E">the whole machine</text></svg></figure>
+
+<div class="three">
+<p><span class="lbl">Three things to know</span></p>
+<ol>
+<li>A <strong>fair test</strong> changes <strong>one</strong> setting at a time and compares runs by their <strong>validation</strong> score.</li>
+<li>The test faces are used <strong>once</strong>, at the very end, for an honest final score.</li>
+<li>Small differences can be luck. Changing only the random seed moves the score too, so a setting has to beat that to count.</li>
+</ol>
+</div>
+<div class="dl"><a href="downloads/session12.ipynb" download>session12.ipynb</a></div>
+
+<div class="video"><video controls preload="metadata" playsinline poster="videos/t_12.jpg" src="videos/t_12.mp4"></video><p class="vcap">Today's part: the challenge</p></div>
+
+<h2 id="the-rules">The Rules</h2>
+<p><code>train_mood_machine</code> has five settings you can change:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Starts at</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hidden</code></td>
+<td>256</td>
+<td>neurons in the first hidden layer</td>
+</tr>
+<tr>
+<td><code>learning_rate</code></td>
+<td>0.001</td>
+<td>how big each step downhill is</td>
+</tr>
+<tr>
+<td><code>epochs</code></td>
+<td>3</td>
+<td>how many times it goes through the training faces</td>
+</tr>
+<tr>
+<td><code>how_many</code></td>
+<td>10000</td>
+<td>how many training faces it learns from</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>1</td>
+<td>the random starting weights</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Change <strong>one</strong> setting at a time, so you know what made the difference.</li>
+<li>Compare runs by their <strong>validation</strong> score.</li>
+<li>Record <strong>every</strong> run, including the ones that made it worse.</li>
+<li>Predict before you run. Each run takes a minute or two.</li>
+</ol>
+<p>There are two routes. <strong>Route A</strong> uses <code>train_mood_machine</code>. <strong>Route B</strong> is harder: you write the whole experiment yourself, including early stopping. Both finish by marking the test faces once.</p>
+<h2 id="in-your-notebook">In Your Notebook</h2>
+<div class="steps">
+<div class="step">
+<p><span class="tag read">Read</span> <strong>The starting score</strong>, with every setting at its start value.</p>
+<p class="see">a validation score of about 80%.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>Your experiments.</strong> One setting per run. Record each one in the table cell.</p>
+</div>
+<div class="step">
+<p><span class="tag change">Change one thing</span> <strong>Mark it once.</strong> Put your best settings in and get your final test score. Don't tune again afterwards.</p>
+</div>
+<div class="step">
+<p><span class="tag turn">Your turn</span> <strong>Route B.</strong> Write the training loop yourself, checking the validation score after every epoch and saving the best one.</p>
+</div>
+</div>
+<details class="extra"><summary>Stuck for ideas?</summary><div markdown="1">
+
+- Does training for more epochs keep helping, or does it stop?
+- Is a bigger hidden layer always better? Is it slower?
+- Can you find a learning rate that's too big for the Mood Machine, like 0.8 was for the bounce line?
+- How much does the score change if you **only** change the seed? If two settings differ by less than that, you can't say one is better.
+</div></details>
+
+<h2 id="route-b-early-stopping">Route B: Early Stopping</h2>
+<p>After every epoch, check the validation score. If it's the best so far, save the machine. If later epochs get worse, you still have the best one. This is <strong>early stopping</strong>. Every line you need is one you've already used: the training loop from Session 8, <code>check_accuracy</code>, and <code>save_mood_machine</code>.</p>
+<div class="video"><video controls preload="metadata" playsinline poster="videos/c_12.jpg" src="videos/c_12.mp4"></video><p class="vcap">Code with me: reading the early stopping loop</p></div>
+
+<h2 id="exit-check">Exit Check</h2>
+<div class="exit">
+<ol>
+<li>Why change only one setting at a time? <details><summary>Answer</summary>So you know which change made the difference. If you change two, you can't tell which one helped.</details></li>
+<li>Your best settings scored 86.0% on validation and 85.1% on test. Why are the two close? <details><summary>Answer</summary>The test faces were kept out of the choosing, so the test score is an honest measure, and the validation score wasn't inflated much by the choosing.</details></li>
+<li>Two settings differ by 0.3%. Changing only the seed moved the score by 1%. Can you say one setting is better? <details><summary>Answer</summary>No. The difference is smaller than the luck of the starting weights.</details></li>
+</ol>
+</div>
+<p>Now revise the exam terms you've met along the way on the <a href="exam.html">Exam Terms page</a>.</p>
+  <div class="prevnext"><a class="pn prev" href="session11.html"><small>Back</small>Three Piles of Faces</a><a class="pn next" href="exam.html"><small>Next</small>Exam Terms</a></div>
+  </main>
+</div>
+<footer>The Mood Machine · an AILitKit course · Cambridge International A Level Computer Science 9618, topic 18.1</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
